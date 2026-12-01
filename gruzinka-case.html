@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gruzinka — Shape of Sense</title>
+<meta name="theme-color" content="#111211">
+<link rel="preload" href="site/assets/fonts/manrope-var.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital@1&display=swap">
+<link rel="stylesheet" href="styles/tokens.css?v=0f7b9fe4">
+<link rel="stylesheet" href="styles/base.css?v=2a528bd4">
+<link rel="stylesheet" href="styles/project.css?v=d2fd7045">
+<link rel="stylesheet" href="styles/motion.css?v=f6a16960">
+<script>/* Диагностика на странице (вставляется в <head> встроенным скриптом — работает, даже если site.js не загрузился).
+   Показать: пять быстрых нажатий на строку «Made by …» в подвале, либо ?debug / #debug в адресе.
+   Выводит то, что нужно, чтобы понять, почему на устройстве нет анимаций: настройки, возможности браузера, ошибки. */
+(function () {
+  var errs = window.__umaErr = [];
+  function add(m) { if (errs.length < 8) errs.push(String(m).slice(0, 160)); }
+  addEventListener('error', function (e) { add((e.message || 'error') + (e.filename ? ' @' + String(e.filename).split('/').pop().split('?')[0] + ':' + e.lineno : '')); }, true);
+  addEventListener('unhandledrejection', function (e) { add('promise: ' + (e.reason && e.reason.message || e.reason)); });
+  var warn = console.error; console.error = function () { add([].slice.call(arguments).join(' ')); try { warn.apply(console, arguments); } catch (_) {} };
+  function mm(q) { try { return matchMedia(q).matches ? 'ДА' : 'нет'; } catch (e) { return 'ошибка'; } }
+  function sup(a, b) { try { return CSS.supports(a, b) ? 'да' : 'НЕТ'; } catch (e) { return '?'; } }
+  function ls() { try { localStorage.setItem('_t', 1); localStorage.removeItem('_t'); return 'да'; } catch (e) { return 'НЕТ (' + e.name + ')'; } }
+  function gl() { try { var c = document.createElement('canvas'); return c.getContext('webgl2') ? 'WebGL2' : c.getContext('webgl') ? 'только WebGL1' : 'НЕТ'; } catch (e) { return 'ошибка'; } }
+  function show() {
+    var h = document.documentElement, d = document.getElementById('uma-diag') || document.createElement('pre');
+    d.id = 'uma-diag';
+    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;margin:0;background:rgba(0,0,0,.92);color:#fff;font:12px/1.5 ui-monospace,Menlo,monospace;padding:12px 14px;border-radius:10px;white-space:pre-wrap;max-height:70vh;overflow:auto;-webkit-user-select:text;user-select:text';
+    var L = [
+      'УМЕНЬШЕНИЕ ДВИЖЕНИЯ: ' + mm('(prefers-reduced-motion: reduce)') + '   ← «ДА»: анимации в спокойном режиме (без смещений), см. MOTION_REDUCED в build.mjs',
+      'скрипт сайта запустился: ' + (window.__umaBoot ? 'да' : 'НЕТ'),
+      'классы html: ' + h.className,
+      'экран: ' + innerWidth + '×' + innerHeight + ', DPR ' + devicePixelRatio + ', hover ' + mm('(hover: hover)') + ', pointer fine ' + mm('(pointer: fine)'),
+      'WebGL: ' + gl() + ' · IntersectionObserver: ' + ('IntersectionObserver' in window ? 'да' : 'НЕТ') + ' · localStorage: ' + ls(),
+      'CSS: subgrid ' + sup('grid-template-columns', 'subgrid') + ', inset ' + sup('inset', '0') + ', lh ' + sup('height', '1lh') + ', clip-path ' + sup('clip-path', 'inset(0)') + ', translate ' + sup('translate', '0 1px'),
+      'в iframe: ' + (top !== window ? 'да' : 'нет') + ' · картинок загружено: ' + [].filter.call(document.images, function (i) { return i.complete && i.naturalWidth; }).length + ' из ' + document.images.length,
+      'ошибки: ' + (errs.length ? '\n  ' + errs.join('\n  ') : 'нет'),
+      navigator.userAgent, '', '(нажмите на это окно, чтобы закрыть)'
+    ];
+    d.textContent = L.join('\n');
+    d.onclick = function () { d.remove(); };
+    (document.body || h).appendChild(d);
+  }
+  var n = 0, t = 0;
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.ft__made')) return;
+    n = (Date.now() - t < 700) ? n + 1 : 1; t = Date.now();
+    if (n >= 5) { n = 0; show(); }
+  });
+  if (/[?&#]debug/.test(location.search + location.hash)) addEventListener('load', function () { setTimeout(show, 500); });
+})();
+</script>
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';try{if(localStorage.getItem('uma-theme')==='light')document.documentElement.classList.add('light-theme')}catch(e){}document.documentElement.classList.add('js');try{var pt=sessionStorage.getItem('sos-pt');if(pt)document.documentElement.classList.add(pt==='case'?'pt-case':'pt-in')}catch(e){}try{if(matchMedia('(prefers-reduced-motion: reduce)').matches&&'full'!=='full')document.documentElement.classList.add('full'==='off'?'rm-off':'rm')}catch(e){}setTimeout(function(){var h=document.documentElement;if(!window.__umaBoot||!h.classList.contains('is-ready'))h.classList.remove('js')},12000)</script>
+<noscript><style>.pl{display:none!important}</style></noscript>
+</head>
+<body>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+<canvas id="wipe" aria-hidden="true"></canvas>
+
+<header class="hd">
+  <canvas class="hd__trail" aria-hidden="true"></canvas>
+  <a class="hd__logo" href="/" aria-label="Shape of Sense — на главную"><b>SHAPE OF SENSE</b></a>
+  <nav class="hd__nav" aria-label="Разделы">
+    <a class="hd__link" href="/#projects">Проекты</a>
+    <a class="hd__link" href="/#about">О нас</a>
+    <a class="hd__link" href="/#contacts">Контакты</a>
+  </nav>
+  <button class="hd__theme" type="button" aria-label="Светлая тема" data-theme-toggle>
+    <span class="hd__ic" aria-hidden="true">
+      <svg class="hd__moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="hd__sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </span>
+  </button>
+</header>
+<main>
+<article class="uma-project" aria-labelledby="uma-project-title"><header class="uma-project__top"><div class="uma-project__left"><h1 class="uma-project__title" id="uma-project-title">Gruzinka</h1><a class="uma-project__back" href="/#projects">Назад к проектам</a></div><div class="uma-project__meta"><dl class="uma-project__meta-group"><dt>Проект</dt><dd>Клиент: Gruzinka</dd><dd>Год: 2026</dd><dd>Ресторан</dd></dl><dl class="uma-project__meta-group"><dt>Задачи</dt><dd><span class="nw">Дизайн-проект</span></dd><dd>Разработка сайта</dd></dl></div></header><section class="uma-project__intro"><div class="uma-project__lead"><p>Gruzinka&nbsp;— ресторан грузинской кухни. (Короткое описание проекта&nbsp;— заменить.)</p></div><div class="uma-project__cols"><div class="uma-project__col is-single at-10"><p>Здесь&nbsp;— рассказ о&nbsp;проекте: с&nbsp;чего начали, какую задачу решали и&nbsp;к&nbsp;чему пришли. (Заменить.)</p></div></div><button class="uma-project__more" type="button" aria-expanded="false"><span>Подробнее о проекте</span><i aria-hidden="true"></i></button></section><section class="uma-project__section"><div class="uma-project__head"><h2 class="uma-project__h2">Главная страница</h2></div></section><section class="uma-project__section"><div class="uma-project__head"><h2 class="uma-project__h2">Задача</h2><div class="uma-project__aside at-10"><p>Описание задачи. (Заменить.)</p></div><button class="uma-project__more" type="button" aria-expanded="false"><span>Подробнее</span><i aria-hidden="true"></i></button></div></section><section class="uma-project__section"><div class="uma-project__head"><h2 class="uma-project__h2">Меню</h2><div class="uma-project__aside at-10"><p>Как&nbsp;устроено меню на&nbsp;сайте. (Заменить.)</p></div><button class="uma-project__more" type="button" aria-expanded="false"><span>Подробнее</span><i aria-hidden="true"></i></button></div></section><section class="uma-project__section"><div class="uma-project__head"><h2 class="uma-project__h2">Бронирование</h2><div class="uma-project__aside at-10"><p>Как&nbsp;гость бронирует стол. (Заменить.)</p></div><button class="uma-project__more" type="button" aria-expanded="false"><span>Подробнее</span><i aria-hidden="true"></i></button></div></section><section class="uma-project__section"><div class="uma-project__head"><h2 class="uma-project__h2">Адаптивный дизайн</h2><div class="uma-project__aside at-10"><p>Сайт адаптируется под&nbsp;различные виды устройств, при&nbsp;этом сохраняет целостность дизайна, удобство навигации и&nbsp;доступность контента.</p></div><button class="uma-project__more" type="button" aria-expanded="false"><span>Подробнее</span><i aria-hidden="true"></i></button></div></section><nav class="uma-project__pager" aria-label="Другие проекты"><a class="is-prev" href="/project_page#arine-atelier" rel="prev" data-case="arine-atelier" data-turn-title="Arine Atelier" data-turn-label="Предыдущий проект"><svg viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0 10 8H0Z"/></svg>Arine Atelier</a><div class="uma-project__count" aria-label="Проект 6 из 6">06/<span>06</span></div><a class="is-next" href="/project_page" rel="next" data-case="rosi" data-turn-title="Rosi" data-turn-label="Следующий проект">Rosi<svg viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0 10 8H0Z"/></svg></a></nav></article>
+</main>
+
+<footer class="ft grid">
+  <p class="ft__logo"><b>SHAPE OF SENSE</b></p>
+  <p class="ft__made ty-small ty-grey">Made by SHAPE OF SENSE ©2026</p>
+  <nav class="ft__col" aria-label="Компания"><h2 class="ft__h">Компания</h2>
+    <a href="/#projects">Проекты</a><a href="/#about">О нас</a><a href="/#contacts">Контакты</a>
+    <span>Политика конфиденциальности</span>
+  </nav>
+  <div class="ft__col"><h2 class="ft__h">Контакты</h2>
+    <span><span class="nw">Санкт-Петербург</span></span>
+    <a href="mailto:shapeofsense@gmail.com">Почта</a>
+    <a href="https://t.me/shapeofsense">Телеграм</a>
+    <a href="tel:+79119736693">+7 (911) 973-66-93</a>
+  </div>
+
+  <!-- телефон: ведомость в две колонки и знак SHAPE (of Sense) во всю ширину -->
+  <div class="ftm">
+    <p class="ftm__lock" aria-label="Shape of Sense"><span class="ftm__shape" data-fit-w>SHAPE</span><span class="ftm__sense" data-fit-w="0.79">(of Sense)</span></p>
+    <!-- первая строка: правовая информация | город; дальше — подпись серым, значение со 2-й колонки -->
+    <div class="ftm__row is-head"><span class="ftm__k">Правовая информация</span><span class="ftm__v"><span class="ftm__city">г.&nbsp;Санкт-Петербург</span></span></div>
+    <div class="ftm__row"><span class="ftm__k">Телефон</span><span class="ftm__v"><a href="tel:+79119736693">+7 (911) 973-66-93</a></span></div>
+    <div class="ftm__row"><span class="ftm__k">Почта</span><span class="ftm__v"><a href="mailto:shapeofsense@gmail.com">shapeofsense@<wbr>gmail.com</a></span></div>
+    <div class="ftm__row"><span class="ftm__k">Телеграм</span><span class="ftm__v"><a href="https://t.me/shapeofsense">shapeofsense</a></span></div>
+    <div class="ftm__row"><span class="ftm__k">Инстаграм</span><span class="ftm__v"><a href="https://instagram.com/shapeofsense">shapeofsense</a></span></div>
+    <p class="ftm__meta"><span>Made by Shape of Sense</span><span>©2026</span></p>
+  </div>
+</footer>
+<script src="scripts/site.js?v=a4707c30" defer></script>
+</body>
+</html>
