@@ -1,13 +1,13 @@
 {
   "title": "Black Sable",
   "video": {
-    "src": "img/projects/black-sable/hero.mp4",
-    "poster": "img/projects/black-sable/hero-poster.webp",
+    "src": "img/projects/black-sable/film.mp4",
+    "poster": "img/projects/black-sable/film-poster.webp",
     "w": 1920,
     "h": 1080,
     "mobile": "img/projects/black-sable/hero-v.mp4",
     "mobilePoster": "img/projects/black-sable/hero-v-poster.webp",
-    "alt": "Кампейн-ролик коллекции Black Sable"
+    "alt": "Ролик кейса Black Sable"
   },
   "project": "Клиент: Black Sable\nСрок: 1,5 года\nИнтернет-магазин",
   "tasks": "Интернет-магазин на Тильде с кастомной логикой\nСинхронизация с «МоимСкладом»\nКарточки товара с выбором цвета и размера\nСценарии покупки и предзаказа\nОплата заказов дороже лимита ЮKassa\nОстатки у магазинов-партнёров\nИнфраструктура быстрых обновлений",
