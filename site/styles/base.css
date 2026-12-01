@@ -75,17 +75,20 @@ html.light-theme .ty-grey, html.light-theme .hd__link, html.light-theme .ft__col
   position: fixed; top: 0; right: 0; left: 0; z-index: 30;   /* шапка — над содержимым и листами переходов (25) */
   display: flex; align-items: center; gap: calc(12 * var(--u));
   height: max(44px, calc(48 * var(--u))); padding-inline: 16px;
-  background: var(--bg); border-bottom: 1px solid var(--line);
-  font-size: max(var(--min-nav), calc(10 * var(--u))); transition: background-color .5s var(--m-out);
+  background: none; border: 0;
+  font-size: max(var(--min-nav), calc(10 * var(--u)));
+  /* шапка прозрачная: содержимое инвертируется по тому, что под ним — как кнопки перехода между кейсами */
+  mix-blend-mode: difference; color: #fff;
 } @media (min-width: 768px) { .hd {gap: calc(19.2 * var(--u)); height: max(44px, calc(76.8 * var(--u))); font-size: max(var(--min-nav), calc(16 * var(--u))); } }
 .hd__logo { margin-right: auto; letter-spacing: -.02em; }
 .hd__logo b { font-weight: 700; }
 .hd__nav { display: flex; gap: calc(10 * var(--u)); } @media (min-width: 768px) { .hd__nav {gap: calc(16 * var(--u)); } }
-.hd__link { color: var(--grey); font-weight: 400; transition: color var(--m-hover) var(--m-out); }
-.hd__link:hover { color: var(--txt); }
+.hd__logo, .hd__link, .hd__theme { color: #fff; }
+.hd__link { opacity: .62; font-weight: 400; transition: opacity var(--m-hover) var(--m-out); }
+.hd__link:hover { opacity: 1; }
 .hd__theme {
   display: grid; place-items: center; width: calc(20 * var(--u)); height: calc(20 * var(--u));
-  border: 1px solid var(--line); border-radius: calc(4 * var(--u)); color: var(--grey);
+  border: 1px solid rgba(255,255,255,.4); border-radius: calc(4 * var(--u)); color: #fff;
 } @media (min-width: 768px) { .hd__theme {width: calc(32 * var(--u)); height: calc(32 * var(--u)); border-radius: calc(6.4 * var(--u)); } }
 @media (min-width: 768px) {
   /* шапка на сетке 12: логотип у поля, «Проекты» — 7-я колонка, «О нас» — 9-я, «Контакты» — 11-я, тема — у правого поля */

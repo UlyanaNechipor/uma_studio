@@ -303,24 +303,25 @@
   }
 
   /* ---------------- видео-обложка кейса ----------------
-     файл подключается, только когда блок подходит к экрану; за кадром ролик ставится на паузу.
-     На узких экранах берётся облегчённая версия. При «меньше движения» видео не запускается — остаётся постер. */
-  function video() {
-    var list = [].slice.call(document.querySelectorAll('video[data-video]'));
-    if (!list.length) return;
-    var narrow = innerWidth < 768 || (matchMedia && matchMedia('(pointer: coarse)').matches);
-    function load(v) {
-      if (v.dataset.loaded) return;
-      v.dataset.loaded = '1';
+     ролик запускается сразу, как только страница кейса на экране; за кадром встаёт на паузу.
+     На узких экранах берётся облегчённая версия. При «меньше движения» видео не грузится — остаётся постер. */
+  function video(root) {
+    var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
+    var narrow = innerWidth < 768 || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+    function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function start(v) {
+      if (v.dataset.on) { play(v); return; }
+      v.dataset.on = '1';
+      v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.autoplay = true;
+      // автозапуск может не сработать с первого раза, пока нет данных — пробуем снова, как только они появились
+      v.addEventListener('loadeddata', function () { play(v); });
+      v.addEventListener('canplay', function () { play(v); });
       v.src = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
-      v.load();
+      v.load(); play(v);
+      if (!window.IntersectionObserver) return;
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);
     }
-    function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    if (reduce) return;   // «меньше движения»: видео не грузим, виден постер
-    if (!window.IntersectionObserver) { list.forEach(function (v) { load(v); play(v); }); return; }
-    var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: '400px 0px' });
-    var vis = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); play(e.target); } else e.target.pause(); }); }, { threshold: .05 });
-    list.forEach(function (v) { near.observe(v); vis.observe(v); });
+    list.forEach(start);
   }
 
   /* ---------------- тема ---------------- */
@@ -1009,7 +1010,7 @@
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1312,7 +1313,8 @@
       addEventListener('pageshow', function (e) { if (e.persisted) scrollTo(0, 0); });
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
-    safe(video, 'video'); safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
+    safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
+    safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');
       try { preloader(); } catch (e) { try { console.error('Shape of Sense: preloader', e); } catch (_) {} rescue(); }

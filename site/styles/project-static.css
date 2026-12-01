@@ -52,9 +52,11 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 .uma-project__meta { flex-direction: row; gap: var(--up-gap); }
 .uma-project__meta-group { flex: 1 1 0; gap: calc(6 * var(--u)); } @media (min-width: 768px) { .uma-project__meta-group {gap: calc(9.6 * var(--u)); } }
 /* видео-обложка: во всю ширину экрана, первым блоком кейса */
+/* кейс с видео: ролик во всю ширину и вплотную к верху страницы, под прозрачной шапкой */
+.uma-project.is-video { padding-top: 0; }
 .uma-project__video { margin: 0 calc(var(--up-pad) * -1); position: relative; overflow: hidden; background: var(--up-ph, #111); }
 .uma-project__video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.uma-project__video + .uma-project__top { margin-top: calc(32 * var(--u)); }
+.uma-project__video + .uma-project__top { margin-top: calc(40 * var(--u)); }
 @media (min-width: 768px) { .uma-project__video + .uma-project__top { margin-top: var(--up-inner); } }
 .uma-project__cover { margin-top: calc(32 * var(--u)); } @media (min-width: 768px) { .uma-project__cover {margin-top: calc(51.2 * var(--u)); } }
 .uma-project__intro { margin-top: calc(32 * var(--u)); gap: calc(24 * var(--u)); } @media (min-width: 768px) { .uma-project__intro {margin-top: calc(51.2 * var(--u)); gap: calc(38.4 * var(--u)); } }
