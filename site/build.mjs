@@ -82,6 +82,7 @@ const btn = (b, kind = 'light') =>
 // home — адрес главной: '' на самой главной (ссылки #раздел), '/' на страницах кейсов (ссылки /#раздел)
 const headerHtml = (home = '') => `
 <header class="hd">
+  <canvas class="hd__trail" aria-hidden="true"></canvas>
   <a class="hd__logo" href="${home || './'}" aria-label="${esc(site.brand)} — на главную">${logo}</a>
   <nav class="hd__nav" aria-label="Разделы">
     ${site.nav.map((n) => `<a class="hd__link" href="${home}#${n.id}">${esc(n.label)}</a>`).join('\n    ')}
