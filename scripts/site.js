@@ -1199,6 +1199,9 @@
     function dock() {
       var src = realPager(); if (!src || soonMode || hold || busy) return;
       var was = docked, ra = anchorTop(src), fa = anchorTop(flIn);
+      // «кнопки страницы подошли» считаем сами по месту на экране: при быстрой прокрутке наблюдатель
+      // не успевает сообщить о пересечении, и панель оставалась висеть в футере
+      pagerSeen = ra < innerHeight + 240;
       // с запасом в 3 px в обратную сторону: дрожание прокрутки (тачпад, инерция) не переключает туда-обратно
       docked = pagerSeen && (was ? ra <= fa + 3 : ra <= fa + 0.5);
       if (docked && !was) { fl.classList.add('is-dock'); fl.classList.remove('is-on'); clearTimeout(flT); }
@@ -1207,7 +1210,7 @@
       paint();
     }
     if ('MutationObserver' in window) new MutationObserver(paint).observe(fl, { attributes: true, attributeFilter: ['class'] });
-    var lastY = scrollY;
+    var lastY = scrollY, rafD = 0;
     addEventListener('scroll', function () {
       var y = scrollY, moved = Math.abs(y - lastY) > 4; lastY = y;
       if (busy) return;
@@ -1220,7 +1223,11 @@
       var show = (y > innerHeight * 0.6 || fl.classList.contains('is-on')) && !docked;
       fl.classList.toggle('is-on', show);
       clearTimeout(flT); if (show) flT = setTimeout(idleHide, 1800);
+      // ещё одна проверка в следующем кадре и по остановке прокрутки: после быстрого пролистывания
+      // панель обязательно встаёт на место, даже если последнее событие пришло с опозданием
+      if (!rafD) rafD = requestAnimationFrame(function () { rafD = 0; if (!busy && !soonMode && !hold) dock(); });
     }, { passive: true });
+    addEventListener('scrollend', function () { if (!busy && !soonMode && !hold) dock(); });
     fl.addEventListener('pointerenter', function () { clearTimeout(flT); clearTimeout(holdT); });
     fl.addEventListener('pointerleave', function () { if (soonMode) return; if (hold) { release(HOLD); return; } flT = setTimeout(idleHide, 1200); });
     syncFloat(); window.__sosSyncFloat = function () { if (!hold) fl.classList.remove('is-on'); syncFloat(); if (hold) release(HOLD); };
