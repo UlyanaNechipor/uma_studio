@@ -290,9 +290,20 @@ function projectFigure(slug, im, cls = '') {
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)
 const moreBtn = (label) => `<button class="uma-project__more" type="button" aria-expanded="false"><span>${esc(label)}</span><i aria-hidden="true"></i></button>`;
 const turnAttr = (x, label) => (x.slug && inBook(x.slug) ? `data-case="${esc(x.slug)}" data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}"` : x.url && x.url !== '#' && x.url !== soon.url ? `data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}" data-turn-page="${esc(x.title.toLowerCase().replace(/\s+/g, '-'))}"` : '');
+/* Видео-обложка кейса: во всю ширину экрана, без звука, по кругу.
+   Файл подгружается, только когда блок подходит к экрану (см. video() в site.js), до этого виден постер. */
+function projectVideo(v) {
+  if (!v || !v.src) return '';
+  const ratio = v.w && v.h ? ` style="aspect-ratio:${v.w} / ${v.h}"` : '';
+  return `<figure class="uma-project__video"${ratio}>` +
+    `<video data-video muted loop playsinline preload="none"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
+    ` data-src="${esc(v.src)}"${v.mobile ? ` data-src-m="${esc(v.mobile)}"` : ''}` +
+    `${v.alt ? ` aria-label="${esc(v.alt)}"` : ''}></video></figure>`;
+}
 function projectPage(d) {
   const s = d.slug;
   let m = '<article class="uma-project" aria-labelledby="uma-project-title">';
+  if (d.video) m += projectVideo(d.video);
   m += `<header class="uma-project__top"><div class="uma-project__left"><h1 class="uma-project__title" id="uma-project-title">${esc(d.title)}</h1>` +
     (d.back ? `<a class="uma-project__back" href="${esc(d.back.url)}">${esc(d.back.label)}</a>` : '') + '</div><div class="uma-project__meta">' +
     (d.meta || []).map((g) => `<dl class="uma-project__meta-group"><dt>${esc(g.title)}</dt>${g.items.map((i) => `<dd>${typo(i)}</dd>`).join('')}</dl>`).join('') +
@@ -385,6 +396,7 @@ function loadProject(file) {
   const d = { slug, title: v.title, fonts: v.fonts || '', back: { label: 'Назад к проектам', url: '/#projects' } };
   d.meta = [{ title: 'Проект', items: lines(v.project) }, { title: 'Задачи', items: lines(v.tasks) }].filter((g) => g.items.length);
   if (v.cover && v.cover.image) { const c = imgOf(v.cover); d.cover = { src: c.src, w: c.w, h: c.h, alt: c.alt }; }
+  if (v.video && v.video.src) d.video = v.video;
   const it = v.intro || {};
   d.intro = { lead: lines(v.lead), columns: [textCol(it.text), textCol(it.text2)], at: +it.at || undefined };
   d.sections = (v.sections || []).map((x) => {
@@ -504,7 +516,10 @@ const bookPage = (def) => page({ title: ((BOOK.find((p) => p.slug === def) || BO
 if (BOOK.length) pages['project.html'] = bookPage(HOST_SLUG);
 for (const f of readdirSync(join(ROOT, 'projects')).filter((f) => f.endsWith('.json'))) {
   const d = loadProject(f);
-  if (inBook(d.slug) && !isPub(BOOK.find((p) => p.slug === d.slug))) { pages[d.slug + '.html'] = bookPage(d.slug); continue; }
+  if (inBook(d.slug) && !isPub(BOOK.find((p) => p.slug === d.slug))) { pages[d.slug + '.html'] = bookPage(d.slug); 
+    // кейс ещё не опубликован: страница в «книге» показывает «Скоро здесь», а <slug>-case.html — предпросмотр самого кейса
+    pages[d.slug + '-case.html'] = page({ title: d.title + ' — ' + site.brand, css: ['project'], main: projectPage(d), home: '/', fonts: d.fonts || '' });
+    continue; }
   pages[d.slug + '.html'] = inBook(d.slug) ? bookPage(d.slug) : page({ title: d.title + ' — ' + site.brand, css: ['project'], main: projectPage(d), home: '/', fonts: d.fonts || '' });
   // предпросмотр новой раскладки кейса: <slug>-v2.html
   pages[d.slug + '-v2.html'] = page({ title: d.title + ' — ' + site.brand, css: ['case'], main: caseV2(d), home: '/', fonts: d.fonts || '' });
@@ -543,7 +558,7 @@ const vOf = (p) => {
   return hashes.get(p);
 };
 const version = (html) => html
-  .replace(/\b(src|href|data-cover|data-src)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
+  .replace(/\b(src|href|poster|data-cover|data-src|data-src-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
   .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => { const [p, w] = e.split(' '); return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e; }).join(', ') + '"');
 for (const [f, h] of Object.entries(pages)) writeFileSync(join(OUT, f), version(h));
 const versioned = version(html);
