@@ -341,9 +341,15 @@
     // шапка непрозрачная и лежит поверх общего холста — в неё копируется верхняя полоса следа
     var hc = $('.hd__trail'), hctx = hc && hc.getContext('2d'), hd = $('.hd');
     var off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true }), img = null;   // off — маска мазка (яркость = «нагрев»)
-    /* тон по нагреву: светлая — светло-серый (сердцевина чуть светлее, из зелёного канала маски); тёмная — бежевый */
-    var LUT_L = new Uint8ClampedArray(256), LUT_D = new Uint8ClampedArray(256 * 3), BEIGE = [74, 62, 46];
-    for (var q = 0; q < 256; q++) { var m = q / 255, d = Math.pow(m, .8); LUT_L[q] = 255 - 84 * d; for (var c = 0; c < 3; c++) LUT_D[q * 3 + c] = BEIGE[c] * m; }
+    /* тон по нагреву: фон как будто сам чувствителен к теплу — след остаётся в тоне самого фона,
+       тёмный (#111211) слегка подсвечивается тем же оттенком, светлый (#fbfbfb) слегка притухает */
+    var LUT_L = new Uint8ClampedArray(256), LUT_D = new Uint8ClampedArray(256 * 3);
+    var INK = [17, 18, 17], LIFT = 50;   // пик подсветки тёмной темы, в пропорциях самого фона
+    for (var q = 0; q < 256; q++) {
+      var m = q / 255, d = Math.pow(m, .8);
+      LUT_L[q] = 255 - 34 * d;
+      for (var c = 0; c < 3; c++) LUT_D[q * 3 + c] = LIFT * d * INK[c] / 18;
+    }
     function size() {
       cv.width = Math.ceil(innerWidth * RES); cv.height = Math.ceil(innerHeight * RES); ctx.setTransform(RES, 0, 0, RES, 0, 0);
       off.width = cv.width; off.height = cv.height; oc.setTransform(RES, 0, 0, RES, 0, 0); img = ctx.createImageData(cv.width, cv.height);
@@ -383,7 +389,7 @@
       pts.forEach(function (p, i) { if (i || mx === -1000) p.h -= dt * .38; p.age += dt; });   // остывание ~4 с
       pts = pts.filter(function (p) { return p.h > 0; });
       /* единый мазок: отпечатки складываются по максимуму (lighten), а не накладываются — без бусин в следе;
-         затем маска переводится в тон темы: в тёмной — бежевый поверх фона (screen), в светлой — светло-серый (multiply) */
+         затем маска переводится в тон самой темы: в тёмной подсветка поверх фона (screen), в светлой притухание (multiply) */
       var LT = document.documentElement.classList.contains('light-theme');
       oc.globalCompositeOperation = 'source-over'; oc.fillStyle = '#000'; oc.fillRect(0, 0, innerWidth, innerHeight);
       oc.globalCompositeOperation = 'lighten';
@@ -391,17 +397,15 @@
         var p = pts[i], r = 46 + 22 * Math.min(1, p.age / 3), v = Math.round(255 * Math.pow(p.h, .7));
         oc.save(); oc.translate(p.x, p.y); oc.scale(.78, 1);   // овал, как отпечаток пальца
         var g = oc.createRadialGradient(0, 0, 0, 0, 0, r);
-        // красный канал — весь отпечаток, зелёный — его сердцевина (lighten берёт максимум по каждому каналу отдельно)
+        // яркость красного канала — «нагрев» в этой точке (lighten берёт максимум, поэтому отпечатки не складываются)
         g.addColorStop(0, 'rgb(' + v + ',0,0)'); g.addColorStop(.5, 'rgb(' + (v * .6 | 0) + ',0,0)'); g.addColorStop(1, '#000');
         oc.fillStyle = g; oc.beginPath(); oc.arc(0, 0, r, 0, 6.2832); oc.fill();
-        if (LT) { var g2 = oc.createRadialGradient(0, 0, 0, 0, 0, r * .5); g2.addColorStop(0, 'rgb(0,' + v + ',0)'); g2.addColorStop(.4, 'rgb(0,' + (v * .8 | 0) + ',0)'); g2.addColorStop(1, '#000');
-          oc.fillStyle = g2; oc.beginPath(); oc.arc(0, 0, r * .5, 0, 6.2832); oc.fill(); }
         oc.restore();
       }
       var src = oc.getImageData(0, 0, off.width, off.height).data, out = img.data;
       for (var j = 0; j < src.length; j += 4) {
         var q = src[j];
-        if (LT) { out[j] = out[j + 1] = out[j + 2] = Math.min(255, LUT_L[q] + src[j + 1] * .3); }   // сердцевина чуть светлее
+        if (LT) { out[j] = out[j + 1] = out[j + 2] = LUT_L[q]; }
         else { out[j] = LUT_D[q * 3]; out[j + 1] = LUT_D[q * 3 + 1]; out[j + 2] = LUT_D[q * 3 + 2]; }
         out[j + 3] = 255;
       }
