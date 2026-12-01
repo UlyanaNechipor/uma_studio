@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const fs=require('fs');
  const a=+process.argv[2], b=+process.argv[3], out='sub';
  fs.mkdirSync(out,{recursive:true});
  const br=await chromium.launch({channel:'chrome'});const p=await br.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
- await p.goto('http://localhost:8781/scene2.html',{waitUntil:'networkidle'});
+ await p.goto('http://localhost:8781/scene3.html',{waitUntil:'networkidle'});
  await p.evaluate(()=>window.__ready);
  for(let i=a;i<b;i++){
    for(let j=0;j<SUB;j++){
