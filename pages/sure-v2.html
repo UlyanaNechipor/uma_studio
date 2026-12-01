@@ -648,7 +648,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
      На узких экранах берётся облегчённая версия. При «меньше движения» видео не грузится — остаётся постер. */
   function video(root) {
     var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
-    var narrow = innerWidth < 768 || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+    var narrow = innerWidth < 768;   // телефон: вертикальная версия ролика; планшеты и десктоп — горизонтальная
     function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     function start(v) {
       if (v.dataset.on) { play(v); return; }
@@ -657,6 +657,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       // автозапуск может не сработать с первого раза, пока нет данных — пробуем снова, как только они появились
       v.addEventListener('loadeddata', function () { play(v); });
       v.addEventListener('canplay', function () { play(v); });
+      if (narrow && v.getAttribute('data-poster-m')) v.poster = v.getAttribute('data-poster-m');
       v.src = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
       v.load(); play(v);
       if (!window.IntersectionObserver) return;

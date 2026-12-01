@@ -204,6 +204,11 @@
   "h": 1080,
   "w": 1920
  },
+ "img/projects/black-sable/hero-v-poster.webp": {
+  "alpha": false,
+  "h": 1920,
+  "w": 1080
+ },
  "img/projects/black-sable/home-3600.webp": {
   "alpha": true,
   "h": 1765,
