@@ -501,41 +501,34 @@
     var VS = '#version 300 es\nin vec2 p;out vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
     /* жидкий градиент: мягкие изогнутые ленты (индиго → фиолетовый → пурпур) текут вокруг чёрной пустоты, мелкое зерно;
        курсор закручивает поток вокруг себя и тянет его следом */
+    /* заглушка справа: одна плавная растяжка «чернота → глубокий синий → королевский синий → ледяной белый → персик → терракота»;
+       чёрная пустота в левом верхнем углу, тёмная масса уходит в правый нижний — светлая лента лежит между ними дугой;
+       лёгкое колыхание, упругий отклик на курсор, плёночное зерно */
     var FS = ['#version 300 es', 'precision highp float;', 'in vec2 vUv;out vec4 frag;',
       'uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uWake;uniform float uFrame;uniform vec2 uVel;uniform float uLight;',
-      'float h(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}',
-      'float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-      'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<3;i++){v+=a*n2(p);p=m*p;a*=.5;}return v/.875;}',
-      /* набор цветов: ультрамарин → барвинок → сирень → персик → песок; шкала идёт туда-обратно, без резких стыков */
-      'vec3 pal(float x){x=1.-abs(fract(x*.5)*2.-1.);x*=4.;float f=fract(x);f=f*f*(3.-2.*f);int i=int(min(x,3.999));',
-      '  vec3 c[5];c[0]=vec3(.13,.24,.86);c[1]=vec3(.42,.5,1.);c[2]=vec3(.74,.62,.96);c[3]=vec3(1.,.64,.52);c[4]=vec3(1.,.84,.66);',
-      '  vec3 a=c[0],b=c[1];for(int k=0;k<4;k++){if(k==i){a=c[k];b=c[k+1];}}return mix(a,b,f);}',
-      'void main(){vec2 uv=vec2(vUv.x,1.-vUv.y);float asp=uRes.x/uRes.y;vec2 p=vec2((uv.x-.5)*asp,uv.y-.5);',
-      /* почти статика: время не уходит вперёд, а покачивается в коротком окне у старта, где цвета самые глубокие */
-      'float T=20.+.7*sin(uTime*.09)+.25*sin(uTime*.23+1.3);',
-      'vec2 m=vec2((uMouse.x-.5)*asp,uMouse.y-.5);vec2 dm=p-m;float fall=exp(-dot(dm,dm)*9.)*uWake;',
-      'float an=fall*1.1;float cs=cos(an),sn=sin(an);p=m+mat2(cs,-sn,sn,cs)*dm;p-=uVel*fall*.2;float t=T*.06;',
-      /* завихрение: поворот тем сильнее, чем ближе к медленно гуляющему центру */
-      'vec2 c0=vec2(-.05+.08*sin(T*.05),.08+.07*cos(T*.043));vec2 dc=p-c0;float sw=1.5*exp(-dot(dc,dc)*2.2)+.25*sin(t*1.3);',
-      'float c1=cos(sw),s1=sin(sw);p=c0+mat2(c1,-s1,s1,c1)*dc;',
-      'vec2 q=vec2(fbm(p*.9+vec2(0.,t)),fbm(p*.9+vec2(5.2,-t)));',
-      'vec2 r=vec2(fbm(p*1.0+q*1.4+vec2(1.7,9.2)+t*.8),fbm(p*1.0+q*1.4+vec2(8.3,2.8)-t*.7));vec2 w=p+(r-.5)*1.05;',
-      'float rad=length((w-c0)*vec2(.9,1.2));',
-      /* по мотивам референса: крупный масштаб, одна плавная растяжка синего (почти чёрный → тёмно-синий → кобальт → лазурь),
-         по краю — мягкая красно-оранжевая неоновая нить с коротким бордовым отсветом, за ней — чернота;
-         внутри синего — тончайшие неоновые полоски вдоль контура; с одной стороны — тёмная зона */
-      'float ph=fract(rad*1.8-t*1.1+(fbm(w*1.4+q)-.5)*.55);',
-      'vec3 k0=vec3(.006,.008,.03),k1=vec3(.02,.05,.4),k2=vec3(.06,.24,.98),k3=vec3(.45,.66,1.),k4=vec3(1.,.33,.12),k5=vec3(.26,.025,.06);',
-      'vec3 col=k0;col=mix(col,k1,smoothstep(0.,.18,ph));col=mix(col,k2,smoothstep(.14,.36,ph));col=mix(col,k3,smoothstep(.32,.47,ph));',
-      'col=mix(col,k5,smoothstep(.475,.5,ph));col=mix(col,k0,smoothstep(.5,.56,ph));',
-      'col=mix(col,k4,.72*exp(-pow((ph-.476)/.011,2.)));',   // главная кромка — мягче и не на полную силу
-      'float th=exp(-pow((ph-.4)/.0028,2.))*.38+exp(-pow((ph-.3)/.0024,2.))*.26+exp(-pow((ph-.205)/.002,2.))*.18;',
-      'col=mix(col,vec3(1.,.42,.2),th*smoothstep(.05,.4,fbm(w*2.2+7.)));',   // тончайшие неоновые нити, местами пропадают
-      'float amt=smoothstep(.08,.36,rad);col=mix(k0,col,amt);',
-      'col*=1.-.85*smoothstep(0.,.55,dot(uv-.5,normalize(vec2(1.,.8))));',
-      'col=mix(col,k0,.3*pow(length(uv-.5)*1.25,2.));',
-      'float L=dot(col,vec3(.299,.587,.114));',
-      'float g=h(gl_FragCoord.xy+fract(uFrame*.618)*917.)-.5;col+=g*.07*(.35+.65*L);',
+      'float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}',
+      'vec3 pal(float t){t=clamp(t,0.,1.);',
+      '  vec3 c=mix(vec3(.004,.006,.012),vec3(.012,.13,.44),smoothstep(.06,.27,t));',
+      '  c=mix(c,vec3(.065,.47,.95),smoothstep(.24,.48,t));',
+      '  c=mix(c,vec3(.92,.97,1.),smoothstep(.46,.6,t));',
+      '  c=mix(c,vec3(.98,.65,.36),smoothstep(.58,.78,t));',
+      '  c=mix(c,vec3(.76,.23,.05),smoothstep(.76,.96,t));return c;}',
+      'void main(){vec2 uv=vUv;float asp=uRes.x/max(uRes.y,1.);',
+      'vec2 p=vec2((uv.x-.5)*asp/.8+.5,uv.y);',
+      /* колыхание: медленное, малой амплитуды */
+      'float t=uTime*.36;p.x+=sin(t+p.y*2.)*.009+cos(t*.7-p.x*1.5)*.005;p.y+=cos(t*.8+p.x*1.8)*.008;',
+      /* упругий отклик: курсор тянет слой за собой, раздвигает и слегка закручивает */
+      'vec2 m=vec2((uMouse.x-.5)*asp/.8+.5,1.-uMouse.y);vec2 d=p-m;float inf=exp(-dot(d,d)/.14)*uWake;',
+      'p-=vec2(uVel.x,-uVel.y)*.035*inf;p+=d*inf*.22;p+=vec2(-d.y,d.x)*inf*.1;',
+      /* форма: плавный изгиб пространства одной низкой частотой — дуги без изломов */
+      'vec2 q=p;q.y+=.05*sin(q.x*2.6+.9);q.x+=.035*sin(q.y*2.2-.3);',
+      'float h=length((q-vec2(.1,.86))*vec2(.95,1.12));',            // расстояние от чёрной пустоты слева сверху
+      'float dk=length((q-vec2(1.02,-.12))*vec2(.95,1.25));',         // тёмная масса справа снизу
+      'float f=smoothstep(.3,1.02,h)*mix(.22,1.,smoothstep(.22,.78,dk));',
+      'vec3 col=pal(f);',
+      /* плёночное зерно — только в цвете, чернота остаётся чистой */
+      'float lum=dot(col,vec3(.299,.587,.114));',
+      'col+=(hash(gl_FragCoord.xy+fract(uTime*.08)*917.)-.5)*.115*smoothstep(.015,.22,lum);',
       'frag=vec4(clamp(col,0.,1.),1.);}'].join('\n');
     function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
     var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
@@ -545,7 +538,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     var U = {}; ['uRes', 'uTime', 'uMouse', 'uWake', 'uFrame', 'uVel', 'uLight'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
-    var W = 0, H = 0, RES = 1, FPS = 30;
+    var W = 0, H = 0, RES = Math.min(window.devicePixelRatio || 1, 2), FPS = 30;
     function size() {
       var b = cv.getBoundingClientRect(), w = Math.max(1, Math.round(b.width * RES)), h = Math.max(1, Math.round(b.height * RES));
       if (w === W && h === H) return; W = cv.width = w; H = cv.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(U.uRes, w, h);
