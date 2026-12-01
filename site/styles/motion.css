@@ -259,8 +259,9 @@ html.light-theme .hero__aside.is-mercury { background: #ececec; }
   font-size: calc(118 * var(--u)); line-height: .9; letter-spacing: -.04em; color: var(--txt); opacity: .045; filter: blur(calc(12 * var(--u))); pointer-events: none; user-select: none; }
 html.light-theme .hero__ghost { opacity: .05; }
 
-/* шапка после приземления логотипа: линия под ней прочерчивается слева направо, вместе с пунктами меню */
-.hd { border-bottom-color: transparent; }
+/* шапка после приземления логотипа: линия под ней прочерчивается слева направо, вместе с пунктами меню.
+   Рамку убираем совсем: иначе под линией оставалась бы её полоска в цвет фона шапки */
+.hd { border-bottom: 0; }
 .hd::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: 0 50%; z-index: 2; pointer-events: none; }
 html.js:not(.is-docked) .hd::after { transform: scaleX(0); }
 html.js.is-docked .hd::after { transform: scaleX(1); transition: transform 1.1s cubic-bezier(.65, 0, .35, 1); }
