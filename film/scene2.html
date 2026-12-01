@@ -1,0 +1,288 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Black Sable — ролик кейса</title>
+<style>
+  /* 15 секунд, с зацикливанием:
+     0–5    фрагмент кампании во весь кадр, поверх красный логотип (камера «внутри» экрана макбука);
+     5–8,4  камера отъезжает, виден макбук, на экране листается «Архив · Кампания»;
+     8,6–11,7 новая сцена: другой ракурс, каталог;
+     11,9–14,6 третья сцена: карточка товара, описание закреплено, кадры едут;
+     14,6–15 уход в чёрное — стык с началом. */
+  :root { --W: 1920px; --H: 1080px; }
+  html, body { margin: 0; background: #000; }
+  #stage { position: relative; width: var(--W); height: var(--H); overflow: hidden; background: #000; }
+  #world { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 50%; }
+  #cam { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+
+  .mac { position: absolute; transform-style: preserve-3d; }
+  .lid {
+    position: absolute; left: -818px; top: -1036px; width: 1636px; height: 1036px;
+    transform-origin: 50% 100%; transform-style: preserve-3d;
+    background: linear-gradient(160deg, #5a5b61 0%, #35363c 45%, #212226 100%);
+    border-radius: 26px 26px 6px 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 1px 0 0 rgba(255,255,255,.14),
+      inset -1px 0 0 rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.5), 0 60px 120px rgba(0,0,0,.85);
+  }
+  .screen { position: absolute; left: 18px; top: 18px; width: 1600px; height: 1000px; border-radius: 10px; overflow: hidden; background: #000;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.9), inset 0 2px 10px rgba(0,0,0,.6); }
+  /* широкий блик по корпусу крышки */
+  .lid::after { content: ''; position: absolute; inset: 0; border-radius: 26px 26px 6px 6px; pointer-events: none;
+    background: linear-gradient(104deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.03) 18%, rgba(255,255,255,0) 38%,
+      rgba(255,255,255,0) 72%, rgba(255,255,255,.07) 96%); }
+  .cam-dot { position: absolute; left: 50%; top: 7px; z-index: 2; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #0c0c0d; }
+  .blank { position: absolute; inset: 0; background: #0b0b0c; opacity: 0; z-index: 4; }   /* короткое затемнение экрана при смене макета */
+  .glare { position: absolute; inset: 0; pointer-events: none; border-radius: 10px; z-index: 5;
+    background: linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 22%, rgba(255,255,255,0) 46%); opacity: 0; }
+  /* Основание: верхняя плоскость с клавиатурой и трекпадом + передний торец, дающий толщину корпуса */
+  .base {
+    position: absolute; left: -838px; top: 0; width: 1676px; height: 1130px;
+    transform-origin: 50% 0%; transform: rotateX(-90deg); transform-style: preserve-3d;
+    background:
+      linear-gradient(180deg, rgba(255,250,240,.26) 0%, rgba(255,250,240,.07) 36%, rgba(255,250,240,0) 64%),
+      linear-gradient(180deg, #8a8b93 0%, #6b6c74 34%, #55565e 72%, #4b4c53 100%);
+    border-radius: 4px 4px 26px 26px;
+    box-shadow: inset 0 -2px 0 rgba(255,255,255,.3), inset 1px 0 0 rgba(255,255,255,.12),
+      inset -1px 0 0 rgba(255,255,255,.12), 0 0 0 1px rgba(0,0,0,.5);
+  }
+  .hinge { position: absolute; left: 0; right: 0; top: 0; height: 34px; border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, #121316 0%, #1d1e22 58%, rgba(29,30,34,0) 100%); }
+  .keys { position: absolute; left: 196px; right: 196px; top: 104px; height: 430px; border-radius: 10px;
+    background: linear-gradient(180deg, #2c2d33 0%, #202126 100%);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.18); }
+  .deckglow { position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(210,225,255,.10) 0%, rgba(210,225,255,0) 46%); }
+  .keygrid { position: absolute; inset: 0; }
+  .k { position: absolute; border-radius: 3px;
+    background: linear-gradient(180deg, #3a3b42 0%, #27282d 88%, #202126 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 1px rgba(0,0,0,.5), 0 1px 0 rgba(0,0,0,.6); }
+  .grill { position: absolute; top: 104px; width: 118px; height: 430px; border-radius: 8px;
+    background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.5) 1.6px, rgba(0,0,0,0) 2.2px) 0 0 / 11px 11px;
+    opacity: .85; }
+  .grill-l { left: 52px; } .grill-r { right: 52px; }
+  .pad { position: absolute; left: 50%; top: 596px; width: 540px; height: 352px; margin-left: -270px; border-radius: 14px;
+    background: linear-gradient(180deg, #7e7f87, #6d6e76);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.3); }
+  /* передний торец — толщина корпуса; поднят обратно в вертикаль */
+  .front { position: absolute; left: 0; width: 1676px; top: 1130px; height: 80px; transform-origin: 50% 0%; transform: rotateX(90deg);
+    background: linear-gradient(180deg, #8d8e96 0%, #66676f 22%, #46474d 68%, #2c2d32 100%); border-radius: 0 0 16px 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(0,0,0,.35), 0 26px 40px rgba(0,0,0,.75); }
+  .front::after { content: ''; position: absolute; left: 50%; top: 0; width: 320px; height: 22px; margin-left: -160px;
+    border-radius: 0 0 14px 14px; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.15)); }   /* выемка для пальца */
+  .notch { position: absolute; left: 50%; top: 0; width: 220px; height: 16px; margin-left: -110px; border-radius: 0 0 10px 10px; background: #15161a; }
+
+  /* содержимое экрана */
+  #plate { position: absolute; inset: 0; transform-origin: 0 0; background: #000; z-index: 3; }   /* кадр из видео — поверх макета: он садится на своё место в нём */
+  #v { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; }   /* фрагмент покадрово: видеоплеер при съёмке отдавал один кадр */
+  #logo {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); transform-origin: 50% 50%;
+    text-align: center; color: #c62c2e; font-family: 'Liberation Serif', 'Times New Roman', serif;
+    font-size: 150px; letter-spacing: .16em; text-indent: .16em; line-height: 1;
+  }
+  .page { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #fbfbfb; z-index: 1; }
+  .page > img { position: absolute; left: 0; top: 0; width: 1600px; display: block; }
+  #pin { position: absolute; left: 1098px; top: 92px; width: 294px; display: block; }   /* описание товара закреплено сбоку */
+
+  #shadow { position: absolute; left: 50%; top: 50%; width: 2600px; height: 1300px; margin-left: -1300px; margin-top: -280px;
+    background: radial-gradient(ellipse 30% 40% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); opacity: 0; }   /* контактная тень под корпусом */
+  #floor { position: absolute; left: 50%; top: 50%; width: 3000px; height: 1700px; margin-left: -1500px; margin-top: -500px;
+    background: radial-gradient(ellipse 34% 26% at 50% 50%, rgba(255,252,246,.10), rgba(255,252,246,0) 72%); opacity: 0; }
+  /* свет от экрана, падающий на стол, и единое зерно поверх всего кадра */
+  #spill { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse 54% 30% at 50% 78%, rgba(255,250,240,.17), rgba(255,250,240,0) 72%); }
+  #grain { position: absolute; inset: -120px; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
+    background-image: url(data:image/png;base64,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); background-size: 96px 96px; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+</style>
+
+<div id="stage">
+  <div id="world">
+    <div id="cam">
+      <div id="shadow"></div>
+      <div id="floor"></div>
+      <div class="mac" id="mac">
+        <div class="lid" id="lid">
+          <div class="notch"></div>
+          <div class="screen">
+            <div id="plate"><img id="v" src="frames/f001.jpg" alt="">
+              <div id="logo">BLACK SABLE</div></div>
+            <div class="page" id="pg1"><img id="im1" src="page-campaign.jpg" alt=""></div>
+            <div class="page" id="pg2"><img id="im2" src="page-catalog.jpg" alt=""></div>
+            <div class="page" id="pg3"><img id="im3" src="product-scroll.jpg" alt=""><img id="pin" src="product-info.png" alt=""></div>
+            <div class="blank" id="blank"></div>
+            <div class="glare" id="glare"></div>
+          </div>
+          <div class="cam-dot"></div>
+        </div>
+        <div class="base"><div class="hinge"></div><div class="grill grill-l"></div><div class="grill grill-r"></div>
+          <div class="keys"><div class="deckglow"></div><div class="keygrid" id="keygrid"></div></div><div class="pad"></div><div class="front"></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="spill"></div>
+  <div id="grain"></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var v = $('v'), cam = $('cam'), lid = $('lid'), logo = $('logo'), glare = $('glare'), floor = $('floor'), fade = $('fade'), shadow = $('shadow');
+  var pg = [$('pg1'), $('pg2'), $('pg3')], im = [$('im1'), $('im2'), $('im3')], pin = $('pin');
+  var plate = $('plate'), world = $('world'), blank = $('blank'), spill = $('spill'), grain = $('grain');
+
+  var SCR_W = 1600, VIEW_W = 1920;
+  var FILL = VIEW_W / SCR_W * 1.025;    // экран перекрывает кадр с запасом: иначе по правому краю видна кромка корпуса
+  var SCR_CY = -1036 + 18 + 500;        // центр экрана в системе координат макбука
+
+  // Настоящая сетка клавиш: ряды разной ширины, функциональный ряд, пробел, стрелки.
+  (function buildKeyboard() {
+    var AREA_W = 1284, AREA_H = 430, GAP = 6;
+    var ROW_H_FN = 54, ROW_H = (AREA_H - ROW_H_FN - GAP * 5) / 5;
+    var html = '', y = 0;
+    function row(units, h, yy) {
+      var totalU = 0; for (var i = 0; i < units.length; i++) totalU += units[i];
+      var unitW = (AREA_W - GAP * (units.length - 1)) / totalU, x = 0;
+      for (var j = 0; j < units.length; j++) {
+        var w = unitW * units[j];
+        html += '<i class="k" style="left:' + x.toFixed(1) + 'px;top:' + yy.toFixed(1) + 'px;width:' + w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px"></i>';
+        x += w + GAP;
+      }
+      return x - GAP;
+    }
+    row(new Array(14).fill(1), ROW_H_FN, y); y += ROW_H_FN + GAP;                       // esc + F1–F12 + Touch ID
+    row([1,1,1,1,1,1,1,1,1,1,1,1,1,1.7], ROW_H, y); y += ROW_H + GAP;                    // ряд цифр + backspace
+    row([1.5,1,1,1,1,1,1,1,1,1,1,1,1], ROW_H, y); y += ROW_H + GAP;                      // tab + qwertyuiop[]\
+    row([1.7,1,1,1,1,1,1,1,1,1,1,2.0], ROW_H, y); y += ROW_H + GAP;                      // caps + asdf...' + return
+    var row4Y = y;
+    var lastX4 = row([2.2,1,1,1,1,1,1,1,1,1,1,1.5], ROW_H, y); y += ROW_H + GAP;         // shift + zxcv... + shift
+    var lastW4 = ((AREA_W - GAP * 11) / (2.2+10+1.5)) * 1.5;
+    var lastX5 = row([1.1,1.1,1.1,1.1,6.0,1.1,1.1,1.1], ROW_H, y);                       // fn ctrl opt cmd SPACE cmd opt ←
+    var lastW5 = ((AREA_W - GAP * 7) / (1.1*7+6.0)) * 1.1;
+    var upH = ROW_H * 0.52;
+    html += '<i class="k" style="left:' + (lastX5 - lastW5).toFixed(1) + 'px;top:' + (row4Y + ROW_H - upH).toFixed(1) + 'px;width:' + lastW5.toFixed(1) + 'px;height:' + (upH - GAP * .3).toFixed(1) + 'px"></i>';
+    $('keygrid').innerHTML = html;
+  })();
+
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function out(x) { return 1 - Math.pow(1 - x, 3); }
+  function seg(t, a, b) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }
+  function pulse(t, a, b, c) { return t < b ? seg(t, a, b) : 1 - seg(t, b, c); }   // затемнение на стыке сцен
+
+  // Камера — один непрерывный облёт, как в референсе: склеек нет, скорость не рвётся.
+  // Между ключами — кубический Эрмит с касательными по соседям (C1), поэтому движение без рывков.
+  var K = [
+    { t: 5.9,  s: FILL, ry: 0,   rx: 0,  x: 0,   y: 0 },
+    { t: 7.0,  s: 0.54, ry: -6,  rx: 22, x: 10,  y: -35 },
+    { t: 8.7,  s: 0.62, ry: 3,   rx: 24, x: -50, y: -45 },
+    { t: 10.7, s: 0.76, ry: 15,  rx: 21, x: 70,  y: -40 },
+    { t: 12.6, s: 0.86, ry: 2,   rx: 23, x: -60, y: -30 },
+    { t: 14.8, s: 0.98, ry: -12, rx: 20, x: 40,  y: -20 }
+  ];
+  var CH = ['s', 'ry', 'rx', 'x', 'y'];
+  function tangent(i, c) {
+    if (i === 0) return 0;                                   // старт с места: камера трогается плавно
+    if (i === K.length - 1) return (K[i][c] - K[i - 1][c]) / (K[i].t - K[i - 1].t);
+    return (K[i + 1][c] - K[i - 1][c]) / (K[i + 1].t - K[i - 1].t);
+  }
+  function camAt(t) {
+    if (t <= K[0].t) return { s: K[0].s, ry: 0, rx: 0, x: 0, y: 0 };
+    var i = K.length - 2;
+    for (var j = 0; j < K.length - 1; j++) if (t <= K[j + 1].t) { i = j; break; }
+    var a = K[i], b = K[i + 1], h = b.t - a.t, u = Math.max(0, Math.min(1, (t - a.t) / h));
+    var u2 = u * u, u3 = u2 * u;
+    var h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+    var r = {};
+    for (var k = 0; k < CH.length; k++) {
+      var c = CH[k];
+      r[c] = h00 * a[c] + h10 * h * tangent(i, c) + h01 * b[c] + h11 * h * tangent(i + 1, c);
+    }
+    return r;
+  }
+
+  var SCROLL = [[7.55, 9.6, 2000], [9.95, 11.9, 1900], [12.25, 14.1, 2200]];   // начало, конец, путь прокрутки — сцены равной длины
+  var LAND = { x: 371, y: 181, k: 823 / 1600 };   // первый кадр макета архива — в него садится кадр из видео
+  var SW = [9.78, 12.08];                          // моменты смены макета на экране
+
+  // Появление логотипа. Три варианта — выбирается параметром ?intro=a|b|c
+  var MODE = (location.search.match(/intro=(\w)/) || [, 'a'])[1];
+  function intro(t) {
+    var k = 1, op = 1, blur = 0, tr = .16;
+    if (MODE === 'a') {            // А. Разрядка: знак отходит назад, буквы расходятся в фирменный трекинг
+      var u = out(seg(t, .06, .84));
+      k = lerp(3.4, 1, u); tr = lerp(.015, .16, u); op = seg(t, .06, .17);
+    } else if (MODE === 'b') {     // Б. Раскрытие: знак проявляется из тонкой полосы по центру
+      var u = out(seg(t, .04, .72));
+      k = lerp(1.07, 1, u); op = seg(t, 0, .08);
+      logo.style.clipPath = 'inset(' + (50 - 50 * u) + '% 0% ' + (50 - 50 * u) + '% 0%)';
+    } else {                       // В. Наезд: знак выходит на зрителя из нерезкости и садится точно в кадр
+      var u = out(seg(t, 0, .6));
+      k = lerp(7.5, 1, u) - .018 * (1 - out(seg(t, .6, .86)));
+      blur = lerp(26, 0, out(seg(t, 0, .5))); op = seg(t, 0, .08);
+    }
+    logo.style.scale = String(k);
+    logo.style.opacity = String(op);
+    logo.style.letterSpacing = tr + 'em';
+    logo.style.textIndent = tr + 'em';
+    logo.style.filter = blur > .2 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+  }
+
+  function draw(t) {
+    var c = camAt(t);
+    var brx = Math.sin(t * .55) * .4, bry = Math.sin(t * .4 + 1.1) * .6;
+    var exit = ease(seg(t, 14.1, 14.76));   // мокап уходит из кадра вбок
+    cam.style.transform =
+      'translate3d(' + (c.x + exit * 2500) + 'px,' + (c.y - exit * 120) + 'px,0) scale(' + c.s + ') ' +
+      'rotateX(' + (c.rx + brx) + 'deg) rotateY(' + (c.ry + bry - exit * 24) + 'deg) ' +
+      'translate3d(0,' + (-SCR_CY) + 'px,0)';
+    lid.style.transform = 'rotateX(' + (-seg(t, 5.9, 7.2) * 9 - 1.2 * Math.sin(t * .3) * seg(t, 5.9, 7.0)) + 'deg)';
+
+    intro(t);
+    v.style.opacity = String(seg(t, .62, .95));
+
+    // 6,0–7,5 — отъезд камеры: на экране всё ещё финальный кадр видео во всю ширину экрана.
+    // 7,5–8,5 — кадр уменьшается и садится на своё место в макете архива.
+    var u = ease(seg(t, 6.95, 7.5));   // приземление короткое и резкое
+    var sc1 = -out(seg(t, SCROLL[0][0], SCROLL[0][1])) * SCROLL[0][2];
+    plate.style.transform = 'translate(' + (LAND.x * u) + 'px,' + (LAND.y * u + sc1 * u) + 'px) scale(' + lerp(1, LAND.k, u) + ')';
+    plate.style.opacity = String(t < SW[0] ? 1 : 0);
+
+    glare.style.opacity = String(seg(t, 6.0, 7.2) * .3);
+    spill.style.opacity = String(seg(t, 6.1, 7.4) * (1 - exit));
+    grain.style.transform = 'translate(' + ((t * 613) % 96 - 48) + 'px,' + ((t * 419) % 96 - 48) + 'px)';   // зерно живёт покадрово
+    floor.style.opacity = String(seg(t, 5.9, 7.2));
+    shadow.style.opacity = String(seg(t, 5.9, 7.2) * (1 - exit));
+
+    // макет на экране меняется коротким затемнением самого экрана — камера при этом не прерывается
+    var on = [(t >= 5.9 && t < SW[0]) ? 1 : 0, (t >= SW[0] && t < SW[1]) ? 1 : 0, t >= SW[1] ? 1 : 0];
+    for (var i = 0; i < 3; i++) {
+      pg[i].style.opacity = String(on[i]);
+      var sp = SCROLL[i];
+      im[i].style.transform = 'translateY(' + (-out(seg(t, sp[0], sp[1])) * sp[2]) + 'px)';
+    }
+    var dim = Math.max(pulse(t, SW[0] - .14, SW[0], SW[0] + .14), pulse(t, SW[1] - .14, SW[1], SW[1] + .14));
+    blank.style.opacity = String(dim);
+
+    pin.style.transform = 'translateY(' + (-out(seg(t, 13.85, 14.15)) * 420) + 'px)';
+
+    // финал: мокап уходит, за ним остаётся уменьшенный логотип — кадр в кадр с началом
+    world.style.opacity = '1';
+    fade.style.opacity = String(seg(t, 14.7, 14.84));   // последние мгновения — чистая чернота
+  }
+
+  var FR = 125;   // 5 с фрагмента по 25 кадров
+  window.__dur = 15.0;
+  window.__set = function (t) {
+    draw(t);
+    var i = Math.min(FR, Math.max(1, Math.round((t - .9) * 25) + 1));   // видео играет с 0,9 с
+    var src = 'frames/f' + String(i).padStart(3, '0') + '.jpg';
+    if (v.getAttribute('src') === src) return Promise.resolve();
+    v.setAttribute('src', src);
+    return v.decode().catch(function () {});
+  };
+  window.__ready = Promise.all([v].concat(im, [pin]).map(function (el) {
+    return el.complete ? Promise.resolve() : new Promise(function (r) { el.addEventListener('load', r); el.addEventListener('error', r); });
+  }));
+  draw(0);
+})();
+</script>

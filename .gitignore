@@ -1,2 +1,15 @@
 site/dist/
 site/dist-tilda/
+
+# локальные инструменты и промежуточные файлы рендера ролика Black Sable
+.tools/
+node_modules/
+package.json
+package-lock.json
+film_src/
+film/out/
+film/frames/
+film/sub/
+film/seg.mp4
+film/film.mp4
+film/film-web.mp4
