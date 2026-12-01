@@ -295,9 +295,10 @@ const turnAttr = (x, label) => (x.slug && inBook(x.slug) ? `data-case="${esc(x.s
 function projectVideo(v) {
   if (!v || !v.src) return '';
   const ratio = v.w && v.h ? ` style="aspect-ratio:${v.w} / ${v.h}"` : '';
-  return `<figure class="uma-project__video"${ratio}>` +
+  return `<figure class="uma-project__video${v.mobile ? ' has-m' : ''}"${ratio}>` +
     `<video data-video muted loop playsinline preload="none"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
     ` data-src="${esc(v.src)}"${v.mobile ? ` data-src-m="${esc(v.mobile)}"` : ''}` +
+    `${v.mobilePoster ? ` data-poster-m="${esc(v.mobilePoster)}"` : ''}` +
     `${v.alt ? ` aria-label="${esc(v.alt)}"` : ''}></video></figure>`;
 }
 function projectPage(d) {
@@ -558,7 +559,7 @@ const vOf = (p) => {
   return hashes.get(p);
 };
 const version = (html) => html
-  .replace(/\b(src|href|poster|data-cover|data-src|data-src-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
+  .replace(/\b(src|href|poster|data-cover|data-src|data-src-m|data-poster-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
   .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => { const [p, w] = e.split(' '); return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e; }).join(', ') + '"');
 for (const [f, h] of Object.entries(pages)) writeFileSync(join(OUT, f), version(h));
 const versioned = version(html);

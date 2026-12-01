@@ -2,10 +2,11 @@
   "title": "Black Sable",
   "video": {
     "src": "img/projects/black-sable/hero.mp4",
-    "mobile": "img/projects/black-sable/hero-720.mp4",
     "poster": "img/projects/black-sable/hero-poster.webp",
     "w": 1920,
     "h": 1080,
+    "mobile": "img/projects/black-sable/hero-v.mp4",
+    "mobilePoster": "img/projects/black-sable/hero-v-poster.webp",
     "alt": "Кампейн-ролик коллекции Black Sable"
   },
   "project": "Клиент: Black Sable\nСрок: 1,5 года\nИнтернет-магазин",
