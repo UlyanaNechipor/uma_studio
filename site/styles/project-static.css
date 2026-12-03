@@ -644,7 +644,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__mock.is-right .uma-phone { order: 2; }
   .uma-project__mock > .uma-project__figure { aspect-ratio: 908 / 1314; }
   .uma-project__clip > .uma-project__video { aspect-ratio: var(--crop, 2 / 1) !important; }
-  .uma-phone { --pw: calc(379 * var(--u)); }
+  .uma-phone { --pw: calc(270 * var(--u)); }
 }
 
 /* ---------- два экрана десктопной версии рядом и телефоны в ряд ---------- */
@@ -662,7 +662,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__screens > :only-child { grid-column: 1 / -1; }
   .uma-project__phones { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }
-  .uma-project__phones .uma-phone { --pw: calc(320 * var(--u)); }
+  .uma-project__phones .uma-phone { --pw: calc(270 * var(--u)); }
 }
 
 /* ---------- кейс с заголовками в правой половине ----------
