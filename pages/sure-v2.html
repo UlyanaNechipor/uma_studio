@@ -669,25 +669,42 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
   /* ---------------- живой мокап: макет едет внутри телефона ----------------
      Сдвиг считается по положению блока на экране в обработчике прокрутки: наблюдатель за пересечением
      на быстрой прокрутке опаздывает. При «меньше движения» виден верх макета, без движения. */
+  var PHONE_SLOW = 0.12;   // доля длины макета, которую он проходит за один проход блока через экран
   function phones(root) {
     var items = $$('.uma-phone', root || document).map(function (el) {
-      return { el: el, img: $('img', el), scr: $('.uma-phone__screen', el) };
+      return { el: el, img: $('img', el), scr: $('.uma-phone__screen', el), man: 0, y: 0 };
     }).filter(function (it) { return it.img && it.scr; });
     if (!items.length || reduce) return;
     var tk = false;
+    function range(it) { var d = it.img.offsetHeight - it.scr.clientHeight; return d > 0 ? d : 0; }
+    function put(it) {
+      var d = range(it); if (!d) return;
+      var r = it.el.getBoundingClientRect(), vh = innerHeight;
+      var p = (vh - r.top) / (vh + r.height); p = p < 0 ? 0 : p > 1 ? 1 : p;
+      var y = p * d * PHONE_SLOW + it.man;                 // ход от страницы — медленный, колесо добавляет свой
+      y = y < 0 ? 0 : y > d ? d : y;
+      it.y = y;
+      it.img.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)';
+    }
     function update() {
       tk = false;
       var vh = innerHeight;
       items.forEach(function (it) {
         var r = it.el.getBoundingClientRect();
         if (r.bottom < -vh || r.top > vh * 2) return;
-        var p = (vh - r.top) / (vh + r.height);
-        p = p < 0 ? 0 : p > 1 ? 1 : p;
-        var d = it.img.offsetHeight - it.scr.clientHeight;
-        if (d > 0) it.img.style.transform = 'translate3d(0,' + (-d * p).toFixed(1) + 'px,0)';
+        put(it);
       });
     }
     function sched() { if (!tk) { tk = true; requestAnimationFrame(update); } }
+    // колесом внутри мокапа макет листается с обычной скоростью; упёрся в край — прокрутка уходит странице
+    items.forEach(function (it) {
+      it.el.addEventListener('wheel', function (e) {
+        var d = range(it); if (!d) return;
+        var next = it.y + e.deltaY;
+        if (next > 0 && next < d) { e.preventDefault(); it.man += e.deltaY; put(it); }
+        else it.man += (next <= 0 ? -it.y : d - it.y);
+      }, { passive: false });
+    });
     addEventListener('scroll', sched, { passive: true });
     addEventListener('resize', sched);
     items.forEach(function (it) { if (!it.img.complete) it.img.addEventListener('load', sched); });
