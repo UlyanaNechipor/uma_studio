@@ -82,11 +82,11 @@
     {
       "type": "clip",
       "video": {
-        "src": "img/projects/black-sable/hero.mp4",
-        "poster": "img/projects/black-sable/hero-poster.webp",
+        "src": "img/projects/black-sable/look.mp4",
+        "poster": "img/projects/black-sable/look-poster.webp",
         "w": 1920,
         "h": 1080,
-        "alt": "Кампейн-ролик коллекции Black Sable"
+        "alt": "Лукбук коллекции Black Sable"
       }
     },
     {
@@ -135,9 +135,9 @@
       "type": "mockup",
       "side": "right",
       "screen": {
-        "video": "img/projects/black-sable/screen-hero-v.mp4",
-        "poster": "img/projects/black-sable/screen-hero-v-poster.webp",
-        "alt": "Главная Black Sable на телефоне: во весь экран идёт вертикальная версия кампейн-ролика"
+        "video": "img/projects/black-sable/screen-home.mp4",
+        "poster": "img/projects/black-sable/screen-home-poster.webp",
+        "alt": "Главная Black Sable на телефоне: в первом экране идёт вертикальная версия ролика"
       },
       "image": {
         "image": "img/projects/black-sable/shot-chair-1281.webp",
