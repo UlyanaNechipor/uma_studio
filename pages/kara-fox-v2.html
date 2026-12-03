@@ -666,51 +666,6 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     list.forEach(start);
   }
 
-  /* ---------------- живой мокап: макет едет внутри телефона ----------------
-     Сдвиг считается по положению блока на экране в обработчике прокрутки: наблюдатель за пересечением
-     на быстрой прокрутке опаздывает. При «меньше движения» виден верх макета, без движения. */
-  var PHONE_SLOW = 0.12;   // доля длины макета, которую он проходит за один проход блока через экран
-  function phones(root) {
-    var items = $$('.uma-phone', root || document).map(function (el) {
-      return { el: el, img: $('img', el), scr: $('.uma-phone__screen', el), man: 0, y: 0 };
-    }).filter(function (it) { return it.img && it.scr; });
-    if (!items.length || reduce) return;
-    var tk = false;
-    function range(it) { var d = it.img.offsetHeight - it.scr.clientHeight; return d > 0 ? d : 0; }
-    function put(it) {
-      var d = range(it); if (!d) return;
-      var r = it.el.getBoundingClientRect(), vh = innerHeight;
-      var p = (vh - r.top) / (vh + r.height); p = p < 0 ? 0 : p > 1 ? 1 : p;
-      var y = p * d * PHONE_SLOW + it.man;                 // ход от страницы — медленный, колесо добавляет свой
-      y = y < 0 ? 0 : y > d ? d : y;
-      it.y = y;
-      it.img.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)';
-    }
-    function update() {
-      tk = false;
-      var vh = innerHeight;
-      items.forEach(function (it) {
-        var r = it.el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        put(it);
-      });
-    }
-    function sched() { if (!tk) { tk = true; requestAnimationFrame(update); } }
-    // колесом внутри мокапа макет листается с обычной скоростью; упёрся в край — прокрутка уходит странице
-    items.forEach(function (it) {
-      it.el.addEventListener('wheel', function (e) {
-        var d = range(it); if (!d) return;
-        var next = it.y + e.deltaY;
-        if (next > 0 && next < d) { e.preventDefault(); it.man += e.deltaY; put(it); }
-        else it.man += (next <= 0 ? -it.y : d - it.y);
-      }, { passive: false });
-    });
-    addEventListener('scroll', sched, { passive: true });
-    addEventListener('resize', sched);
-    items.forEach(function (it) { if (!it.img.complete) it.img.addEventListener('load', sched); });
-    sched();
-  }
-
   /* ---------------- тема ---------------- */
   function theme() {
     var KEY = 'uma-theme', btn = $('[data-theme-toggle]'), cv = $('#wipe'), ctx = cv.getContext('2d'), busy = false;
@@ -1397,7 +1352,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal, video, phones].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1701,7 +1656,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
     safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
-    safe(phones, 'phones'); safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
+    safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');
       try { preloader(); } catch (e) { try { console.error('Shape of Sense: preloader', e); } catch (_) {} rescue(); }

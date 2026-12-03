@@ -399,11 +399,16 @@
   mix-blend-mode: difference; opacity: 0; transition: opacity .35s var(--m-out); }html #sos-page .bk-float.is-on{ opacity: 1; }html #sos-page .bk-float.is-on a{ pointer-events: auto; }html #sos-page .bk-float__in.uma-project{ padding-top: 0; padding-bottom: 0; background: none; }html #sos-page .bk-float .uma-project__pager{ margin: 0 !important; padding: 14px 0 !important; opacity: 1 !important; transform: none !important; border: 0 !important; }html #sos-page .bk-float .uma-project__pager,html #sos-page .bk-float .uma-project__pager *,html #sos-page .bk-float .uma-project__count span{ color: #fff !important; }html #sos-page .bk-float .uma-project__pager svg{ fill: #fff; }@media (min-width: 768px){html #sos-page .bk-float .uma-project__pager{ padding: calc(20 * var(--u)) 0 !important; } }html.rm-off #sos-page .bk-float{ transition: none; }html #sos-page .bk-float.is-ink{ mix-blend-mode: normal; opacity: 1; transition: none; }html #sos-page .bk-float.is-ink .bk-ink{ opacity: 0; transition: opacity .35s var(--m-out); }html #sos-page .bk-float.is-ink.is-on .bk-ink{ opacity: 1; }html #sos-page .bk-float.is-ink .uma-project__pager a,html #sos-page .bk-float.is-ink .uma-project__count{ position: relative; }html #sos-page .bk-float.is-ink .uma-project__pager,html #sos-page .bk-float.is-ink .uma-project__pager *{ color: transparent !important; }html #sos-page .bk-float.is-ink .uma-project__pager svg:not([width="0"]){ fill: transparent; }html #sos-page .bk-ink{ position: absolute; inset: 0; pointer-events: none;
   -webkit-backdrop-filter: grayscale(1) contrast(60) invert(1); backdrop-filter: grayscale(1) contrast(60) invert(1); }html #sos-page [data-case="kara-fox"] .uma-project,html.light-theme #sos-page [data-case="kara-fox"] .uma-project{ --up-panel: #d2c3ad; }html #sos-page [data-case="kara-fox"] .uma-project__palette.is-framed{ gap: 0; }html #sos-page [data-case="kara-fox"] .uma-project__palette.is-framed li{ border: 1px solid var(--line); }html #sos-page [data-case="kara-fox"] .uma-project__palette.is-framed li + li{ border-left: 0; }html #sos-page [data-case="kara-fox"] .uma-project__palette.is-framed .uma-project__sw{ box-shadow: none; }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__palette.is-framed{ gap: 0; }html #sos-page [data-case="kara-fox"] .uma-project__palette.is-framed .uma-project__sw{ aspect-ratio: 428 / 268; }
 }html.light-theme #sos-page .uma-project__pager,html.light-theme #sos-page .uma-project__pager *,html.light-theme #sos-page .uma-project__count{ font-weight: 400; }html #sos-page [data-case="kara-fox"] .uma-project__specimen[style*="--fs"]{ line-height: 1; }html #sos-page .bk-float.is-hold{ z-index: 26; }html #sos-page .bk-float.is-hold .bk-ink{ transition: none; }html #sos-page .bk-float .uma-project__pager{ padding: calc(var(--margin) * var(--u)) 0 !important; }html #sos-page .uma-project--soon > .uma-project__pager{ display: none !important; }html.js #sos-page .bk-float .rv{ opacity: 1 !important; transform: none !important; }html #sos-page .bk-float.is-dock .bk-ink{ transition: none; }html.js #sos-page .cs-book__page .uma-project__pager.rv{ opacity: 1 !important; transform: none !important; }html #sos-page .uma-project__count,html #sos-page .uma-project__count *{ font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }html #sos-page .uma-project__count span,html.light-theme #sos-page .uma-project__count span{ font-weight: inherit; }html #sos-page .uma-project__shot,html #sos-page .uma-project__row,html #sos-page .uma-project__mock,html #sos-page .uma-project__clip{ margin-top: var(--up-gap); }html #sos-page .uma-project__section + .uma-project__shot,html #sos-page .uma-project__section + .uma-project__row,html #sos-page .uma-project__section + .uma-project__mock,html #sos-page .uma-project__section + .uma-project__clip{ margin-top: var(--up-inner); }html #sos-page .uma-project__shot + .uma-project__section,html #sos-page .uma-project__row + .uma-project__section,html #sos-page .uma-project__mock + .uma-project__section,html #sos-page .uma-project__clip + .uma-project__section{ margin-top: var(--up-sec); }html #sos-page .uma-project__shot > .uma-project__figure,html #sos-page .uma-project__row > .uma-project__figure,html #sos-page .uma-project__mock > .uma-project__figure{ margin: 0; aspect-ratio: var(--crop-m, var(--crop, 4 / 5)); }html #sos-page .uma-project__shot > .uma-project__figure img,html #sos-page .uma-project__row > .uma-project__figure img,html #sos-page .uma-project__mock > .uma-project__figure img{ width: 100%; height: 100%; object-fit: cover; }html #sos-page .uma-project__row{ display: grid; grid-template-columns: 1fr; gap: var(--up-gap); }html #sos-page .uma-project__row > .uma-project__figure{ aspect-ratio: 2 / 3; }html #sos-page .uma-project__mock{ display: grid; gap: var(--up-gap); justify-items: center; }html #sos-page .uma-project__mock > .uma-project__figure{ width: 100%; aspect-ratio: 2 / 3; }html #sos-page .uma-project__clip > .uma-project__video{ margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }html #sos-page .uma-phone{
-  --pw: calc(200 * var(--u));
+  --pw: calc(176 * var(--u));
   width: var(--pw); aspect-ratio: 390 / 844; flex: none;
   padding: calc(3 * var(--u)); border: 1px solid var(--line); border-radius: calc(24 * var(--u));
   background: var(--up-ph, #0b0b0b);
-}html #sos-page .uma-phone__screen{ height: 100%; overflow: hidden; border-radius: calc(21 * var(--u)); background: #fbfbfb; }html #sos-page .uma-phone__screen img{ display: block; width: 100%; height: auto; max-width: none; will-change: transform; }@media (min-width: 768px){html #sos-page .uma-project__shot > .uma-project__figure,html #sos-page .uma-project__row > .uma-project__figure,html #sos-page .uma-project__mock > .uma-project__figure{ aspect-ratio: var(--crop, 2 / 1); }html #sos-page .uma-project__row{ grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }html #sos-page .uma-project__row > .uma-project__figure{ aspect-ratio: 2 / 3; }html #sos-page .uma-project__shot{ display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }html #sos-page .uma-project__shot > .uma-project__figure{ grid-column: span var(--span, 12); }html #sos-page .uma-project__mock{ grid-template-columns: 1fr 1fr; align-items: center; }html #sos-page .uma-project__mock.is-right .uma-phone{ order: 2; }html #sos-page .uma-project__mock > .uma-project__figure{ aspect-ratio: 908 / 1314; }html #sos-page .uma-project__clip > .uma-project__video{ aspect-ratio: var(--crop, 2 / 1) !important; }html #sos-page .uma-phone{ --pw: calc(454 * var(--u)); padding: calc(5 * var(--u)); border-radius: calc(46 * var(--u)); }html #sos-page .uma-phone__screen{ border-radius: calc(41 * var(--u)); }
+}html #sos-page .uma-phone__screen{ height: 100%; overflow: hidden; border-radius: calc(21 * var(--u)); background: #fbfbfb; }html #sos-page .uma-phone__screen img,html #sos-page .uma-phone__screen video{ display: block; width: 100%; height: 100%; object-fit: cover; }@media (min-width: 768px){html #sos-page .uma-project__shot > .uma-project__figure,html #sos-page .uma-project__row > .uma-project__figure,html #sos-page .uma-project__mock > .uma-project__figure{ aspect-ratio: var(--crop, 2 / 1); }html #sos-page .uma-project__row{ grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }html #sos-page .uma-project__row > .uma-project__figure{ aspect-ratio: 2 / 3; }html #sos-page .uma-project__shot{ display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }html #sos-page .uma-project__shot > .uma-project__figure{ grid-column: span var(--span, 12); }html #sos-page .uma-project__mock{ grid-template-columns: 1fr 1fr; align-items: center; }html #sos-page .uma-project__mock.is-right .uma-phone{ order: 2; }html #sos-page .uma-project__mock > .uma-project__figure{ aspect-ratio: 908 / 1314; }html #sos-page .uma-project__clip > .uma-project__video{ aspect-ratio: var(--crop, 2 / 1) !important; }html #sos-page .uma-phone{ --pw: calc(379 * var(--u)); padding: calc(5 * var(--u)); border-radius: calc(42 * var(--u)); }html #sos-page .uma-phone__screen{ border-radius: calc(41 * var(--u)); }
+}html #sos-page .uma-project__screens{ display: grid; grid-template-columns: 1fr; gap: var(--up-gap); margin-top: var(--up-gap); }html #sos-page .uma-project__screens > .uma-project__figure{ margin: 0; background: none; }html #sos-page .uma-project__screens > .uma-project__figure img{ width: 100%; height: auto; }html #sos-page .uma-project__phones{ margin-top: var(--up-gap); background: var(--c-paper);
+  --line: var(--c-line-light); --up-ph: #efefef;
+  display: grid; grid-template-columns: 1fr; justify-items: center;
+  gap: calc(32 * var(--u)); padding: calc(40 * var(--u)) var(--up-pad); }@media (min-width: 768px){html #sos-page .uma-project__screens{ grid-template-columns: 1fr 1fr; }html #sos-page .uma-project__phones{ grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }html #sos-page .uma-project__phones .uma-phone{ --pw: calc(320 * var(--u)); }
 }
 </style>
 <style>@media (min-width: 1025px) and (hover: hover){html,html body.t-body,html #sos-page a,html #sos-page button{ cursor: pointer;} }html #sos-page #trail,html #sos-page #wipe{ position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }html #sos-page #trail{ z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }html.light-theme #sos-page #trail,html.light-theme #sos-page .hd__trail{ mix-blend-mode: multiply; }html #sos-page .hd__trail{ position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 120px);   
@@ -884,51 +889,6 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);
     }
     list.forEach(start);
-  }
-
-  /* ---------------- живой мокап: макет едет внутри телефона ----------------
-     Сдвиг считается по положению блока на экране в обработчике прокрутки: наблюдатель за пересечением
-     на быстрой прокрутке опаздывает. При «меньше движения» виден верх макета, без движения. */
-  var PHONE_SLOW = 0.12;   // доля длины макета, которую он проходит за один проход блока через экран
-  function phones(root) {
-    var items = $$('.uma-phone', root || document).map(function (el) {
-      return { el: el, img: $('img', el), scr: $('.uma-phone__screen', el), man: 0, y: 0 };
-    }).filter(function (it) { return it.img && it.scr; });
-    if (!items.length || reduce) return;
-    var tk = false;
-    function range(it) { var d = it.img.offsetHeight - it.scr.clientHeight; return d > 0 ? d : 0; }
-    function put(it) {
-      var d = range(it); if (!d) return;
-      var r = it.el.getBoundingClientRect(), vh = innerHeight;
-      var p = (vh - r.top) / (vh + r.height); p = p < 0 ? 0 : p > 1 ? 1 : p;
-      var y = p * d * PHONE_SLOW + it.man;                 // ход от страницы — медленный, колесо добавляет свой
-      y = y < 0 ? 0 : y > d ? d : y;
-      it.y = y;
-      it.img.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)';
-    }
-    function update() {
-      tk = false;
-      var vh = innerHeight;
-      items.forEach(function (it) {
-        var r = it.el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        put(it);
-      });
-    }
-    function sched() { if (!tk) { tk = true; requestAnimationFrame(update); } }
-    // колесом внутри мокапа макет листается с обычной скоростью; упёрся в край — прокрутка уходит странице
-    items.forEach(function (it) {
-      it.el.addEventListener('wheel', function (e) {
-        var d = range(it); if (!d) return;
-        var next = it.y + e.deltaY;
-        if (next > 0 && next < d) { e.preventDefault(); it.man += e.deltaY; put(it); }
-        else it.man += (next <= 0 ? -it.y : d - it.y);
-      }, { passive: false });
-    });
-    addEventListener('scroll', sched, { passive: true });
-    addEventListener('resize', sched);
-    items.forEach(function (it) { if (!it.img.complete) it.img.addEventListener('load', sched); });
-    sched();
   }
 
   /* ---------------- тема ---------------- */
@@ -1617,7 +1577,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal, video, phones].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1921,7 +1881,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
     safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
-    safe(phones, 'phones'); safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
+    safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');
       try { preloader(); } catch (e) { try { console.error('Shape of Sense: preloader', e); } catch (_) {} rescue(); }
