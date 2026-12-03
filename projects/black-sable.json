@@ -64,15 +64,6 @@
       "at": 7
     },
     {
-      "type": "shot",
-      "crop": "1544 / 920",
-      "crop_mobile": "4 / 3",
-      "image": {
-        "image": "img/projects/black-sable/typo-3088.webp",
-        "alt": "Типографика Black Sable: шрифт витрины и карточки товара"
-      }
-    },
-    {
       "type": "showcase",
       "screens": [
         {
@@ -94,6 +85,15 @@
           "alt": "Карточка товара Black Sable на телефоне"
         }
       ]
+    },
+    {
+      "type": "shot",
+      "crop": "1544 / 920",
+      "crop_mobile": "4 / 3",
+      "image": {
+        "image": "img/projects/black-sable/typo-3088.webp",
+        "alt": "Типографика Black Sable: шрифт витрины и карточки товара"
+      }
     },
     {
       "type": "mockup",
