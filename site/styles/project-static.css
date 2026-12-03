@@ -239,10 +239,10 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   .uma-project {
     --up-sec: var(--block-gap, calc(80 * var(--u)));   /* между блоками — как на главной (80) */
     --up-inner: calc(24 * var(--u));
-    --up-panel: #1b1c1b;
+    --up-panel: #1e1f1e;
     --up-body: max(var(--min-body), calc(var(--t-body) * var(--u)));
   }
-  html.light-theme .uma-project { --up-panel: #e4e3e4; }
+  html.light-theme .uma-project { --up-panel: #e1e0e1; }
 
   /* кегли */
   .uma-project__title { font-size: max(var(--min-h1), calc(var(--t-h1) * var(--u))); line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-ls); }
@@ -328,8 +328,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 }
 
 /* ---------- плашка под картинкой на десктопе (Kara Fox): во всю ширину сетки, поля 100 сверху и снизу ---------- */
-.uma-project { --up-panel: #1b1c1b; }
-html.light-theme .uma-project { --up-panel: #e4e3e4; }
+.uma-project { --up-panel: #1e1f1e; }
+html.light-theme .uma-project { --up-panel: #e1e0e1; }
 @media (min-width: 768px) {
   .uma-project__figure.is-panel { aspect-ratio: auto; background: var(--up-panel); padding: calc(160 * var(--u)) 0;}
   .uma-project__figure.is-panel-top { padding-bottom: 0;}
@@ -711,3 +711,15 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__figure.is-frame { margin: 0; overflow: hidden; background: #fbfbfb;
   border: 1px solid rgba(10,10,10,.55); border-radius: calc(10 * var(--u)); }
 .uma-project__figure.is-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* после ряда карточек с подписями следующий блок отбивается шагом раздела */
+.uma-project__row + .uma-project__shot,
+.uma-project__row + .uma-project__clip,
+.uma-project__row + .uma-project__screens,
+.uma-project__row + .uma-project__phones,
+.uma-project__row + .uma-project__mock { margin-top: var(--up-sec); }
+
+/* 5. мокап десктопа в финале: не шире семи колонок, по центру подложки */
+@media (min-width: 768px) {
+  .uma-project__screens > .uma-project__figure.is-frame { max-width: calc(1200 * var(--u)); justify-self: center; width: 100%; }
+}

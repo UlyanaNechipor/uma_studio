@@ -73,16 +73,6 @@
       }
     },
     {
-      "type": "clip",
-      "video": {
-        "src": "img/projects/black-sable/look.mp4",
-        "poster": "img/projects/black-sable/look-poster.webp",
-        "w": 1920,
-        "h": 1080,
-        "alt": "Лукбук коллекции Black Sable"
-      }
-    },
-    {
       "type": "mockup",
       "side": "right",
       "image": {
