@@ -349,6 +349,15 @@ function projectPage(d) {
         phoneMock(s, sec.screen, sec.label) + '</div>' + projectFigure(s, sec.image) + '</section>'; continue;
     }
     // два экрана десктопной версии рядом
+    if (sec.layout === 'showcase') {
+      const frame = (im, i) => (im.video
+        ? `<figure class="uma-project__figure is-frame is-s${i + 1}"><video data-video muted loop playsinline preload="none"` +
+          `${im.poster ? ` poster="${esc(im.poster)}"` : ''} data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
+        : `<figure class="uma-project__figure is-frame is-s${i + 1}">${img(im.src, im.alt, '', false, '(max-width: 767px) 92vw, 46vw')}</figure>`);
+      m += '<section class="uma-project__show">' + sec.screens.map(frame).join('') +
+        sec.phones.map((sc, i) => phoneMock(s, sc).replace('class="uma-phone"', `class="uma-phone is-p${i + 1}"`)).join('') +
+        '</section>'; continue;
+    }
     if (sec.layout === 'screens') {
       m += `<section class="uma-project__screens">` + sec.images.map((im) => (im.video
         ? `<figure class="uma-project__figure is-frame"${im.w && im.h ? ` style="aspect-ratio:${im.w} / ${im.h}"` : ''}>` +
@@ -460,6 +469,11 @@ function loadProject(file) {
     if (x.type === 'mockup') return { layout: 'mockup', side: x.side === 'right' ? 'right' : 'left',
       screen: screenOf(x.screen), image: imgOf(x.image), label: x.label || '' };
     // два экрана десктопной версии рядом
+    // витрина: два экрана десктопа слева и два телефона справа со сбивкой, всё на подложке
+    if (x.type === 'showcase') return { layout: 'showcase',
+      screens: (x.screens || []).map((i) => (i && i.video
+        ? { video: clean(i.video), poster: i.poster ? clean(i.poster) : '', alt: i.alt || '' } : imgOf(i))).filter(Boolean),
+      phones: (x.phones || []).map(screenOf).filter(Boolean) };
     if (x.type === 'screens') return { layout: 'screens', images: (x.images || []).map((i) => (i && i.video
       ? { video: clean(i.video), poster: i.poster ? clean(i.poster) : '', alt: i.alt || '', w: +i.w || 0, h: +i.h || 0 }
       : imgOf(i))).filter(Boolean) };
