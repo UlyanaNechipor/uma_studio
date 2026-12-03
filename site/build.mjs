@@ -317,7 +317,7 @@ function projectVideo(v) {
 }
 function projectPage(d) {
   const s = d.slug;
-  let m = `<article class="uma-project${d.video ? ' is-video' : ''}" aria-labelledby="uma-project-title">`;
+  let m = `<article class="uma-project${d.video ? ' is-video' : ''}${d.heads === 'right' ? ' is-heads-right' : ''}" aria-labelledby="uma-project-title">`;
   if (d.video) m += projectVideo(d.video);
   m += `<header class="uma-project__top"><div class="uma-project__left"><h1 class="uma-project__title" id="uma-project-title">${esc(d.title)}</h1>` +
     (d.back ? `<a class="uma-project__back" href="${esc(d.back.url)}">${esc(d.back.label)}</a>` : '') + '</div><div class="uma-project__meta">' +
@@ -336,7 +336,8 @@ function projectPage(d) {
     if (sec.layout === 'pair') { m += `<section class="uma-project__pair${sec.gap ? ' is-gap' : ''}">${(sec.images || []).map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
     // кадр во всю ширину контента (span — на сколько колонок из 12, по умолчанию на все)
     if (sec.layout === 'shot') {
-      const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : '', sec.span ? `--span:${sec.span}` : ''].filter(Boolean);
+      const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : '',
+        sec.span ? `--span:${sec.span}` : '', sec.from ? `--from:${sec.from}` : ''].filter(Boolean);
       m += `<section class="uma-project__shot"${st.length ? ` style="${st.join(';')}"` : ''}>${projectFigure(s, sec.image)}</section>`; continue;
     }
     // ряд кадров: два или три в строку
@@ -418,6 +419,8 @@ function screenOf(o) {
   return imgOf(o);
 }
 function imgOf(o) {
+  // кадра ещё нет, но место под него известно: пустая рамка с подписью (правило дизайн-системы)
+  if (o && !o.image && o.alt) return { src: '', alt: o.alt, w: +o.w || undefined, h: +o.h || undefined };
   if (!o || !o.image) return null;
   const src = clean(o.image), mt = META[src] || {};
   const r = { src, w: mt.w, h: mt.h, alt: o.alt || '', clear: !!mt.alpha };
@@ -431,7 +434,7 @@ function loadProject(file) {
   const v = j('projects/' + file), slug = file.replace(/\.json$/, '');
   if (v.slug) return v;                                    // старый формат
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
-  const d = { slug, title: v.title, fonts: v.fonts || '', back: { label: 'Назад к проектам', url: '/#projects' } };
+  const d = { slug, title: v.title, fonts: v.fonts || '', heads: v.heads || '', back: { label: 'Назад к проектам', url: '/#projects' } };
   d.meta = [{ title: 'Проект', items: lines(v.project) }, { title: 'Задачи', items: lines(v.tasks) }].filter((g) => g.items.length);
   if (v.cover && v.cover.image) { const c = imgOf(v.cover); d.cover = { src: c.src, w: c.w, h: c.h, alt: c.alt }; }
   if (v.video && v.video.src) d.video = v.video;
@@ -440,7 +443,8 @@ function loadProject(file) {
   d.sections = (v.sections || []).map((x) => {
     if (x.type === 'pair') return { layout: 'pair', gap: !!x.gap, images: [imgOf(x.left), imgOf(x.right)].filter(Boolean) };
     // кадр во всю ширину контента: пропорция задаётся полем crop ("2 / 1"), картинка обрезается по центру
-    if (x.type === 'shot') return { layout: 'shot', image: imgOf(x.image), crop: x.crop || '', cropM: x.crop_mobile || '', span: +x.span || 0 };
+    if (x.type === 'shot') return { layout: 'shot', image: imgOf(x.image), crop: x.crop || '', cropM: x.crop_mobile || '',
+      span: +x.span || 0, from: +x.from || 0 };
     // ряд из двух или трёх кадров
     if (x.type === 'row') return { layout: 'row', images: (x.images || []).map(imgOf).filter(Boolean) };
     // живой мокап: телефон с макетом, который прокручивается, и кадр рядом

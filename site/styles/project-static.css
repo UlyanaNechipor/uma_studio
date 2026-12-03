@@ -633,7 +633,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
   /* кадр не на все 12 колонок: span задаёт ширину в колонках сетки */
   .uma-project__shot { display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }
-  .uma-project__shot > .uma-project__figure { grid-column: span var(--span, 12); }
+  .uma-project__shot > .uma-project__figure { grid-column: var(--from, 1) / span var(--span, 12); }
   .uma-project__mock { grid-template-columns: 1fr 1fr; align-items: center; }
   .uma-project__mock.is-right .uma-phone { order: 2; }
   .uma-project__mock > .uma-project__figure { aspect-ratio: 908 / 1314; }
@@ -656,4 +656,21 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__phones { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }
   .uma-project__phones .uma-phone { --pw: calc(320 * var(--u)); }
+}
+
+/* ---------- кейс с заголовками в правой половине ----------
+   Раскладка включается в файле кейса ("heads": "right"): название кейса и заголовки разделов
+   встают над своим текстом с 7-й колонки, а не в левой половине. Кегли и шаг — общие. */
+@media (min-width: 768px) {
+  .uma-project.is-heads-right .uma-project__left { grid-column: 7 / 13; }
+  .uma-project.is-heads-right .uma-project__meta { display: none; }
+  .uma-project.is-heads-right .uma-project__h2 { grid-column: 7 / 13; }
+  /* материалы кейса стоят на колонку уже текста: с 2-й по 11-ю */
+  .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row, .uma-project__mock,
+    .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__pair) {
+    margin-left: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
+    margin-right: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
+  }
+  .uma-project.is-heads-right .uma-project__aside.at-7,
+  .uma-project.is-heads-right .uma-project__intro .uma-project__col.is-single.at-7 { grid-column: 7 / 12; }
 }

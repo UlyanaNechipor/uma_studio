@@ -184,11 +184,6 @@
   "h": 2368,
   "w": 1694
  },
- "img/projects/black-sable/campaign-3600.webp": {
-  "alpha": false,
-  "h": 5396,
-  "w": 3600
- },
  "img/projects/black-sable/catalog-3600.webp": {
   "alpha": true,
   "h": 1500,
@@ -229,11 +224,6 @@
   "h": 1688,
   "w": 780
  },
- "img/projects/black-sable/shot-black-1281.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1281
- },
  "img/projects/black-sable/shot-chair-1281.webp": {
   "alpha": false,
   "h": 1920,
@@ -244,22 +234,12 @@
   "h": 1281,
   "w": 1920
  },
- "img/projects/black-sable/shot-hat-1281.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1281
- },
  "img/projects/black-sable/shot-knit-1920.webp": {
   "alpha": false,
   "h": 1281,
   "w": 1920
  },
  "img/projects/black-sable/shot-red-1281.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1281
- },
- "img/projects/black-sable/shot-wave-1281.webp": {
   "alpha": false,
   "h": 1920,
   "w": 1281
