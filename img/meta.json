@@ -194,15 +194,15 @@
   "h": 1500,
   "w": 3600
  },
+ "img/projects/black-sable/film-poster-v.webp": {
+  "alpha": false,
+  "h": 1920,
+  "w": 1080
+ },
  "img/projects/black-sable/film-poster.webp": {
   "alpha": false,
   "h": 1080,
   "w": 1920
- },
- "img/projects/black-sable/hero-v-poster.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1080
  },
  "img/projects/black-sable/look-poster.webp": {
   "alpha": false,
