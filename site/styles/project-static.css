@@ -59,6 +59,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 .uma-project__video + .uma-project__top { margin-top: calc(40 * var(--u)); }
 /* на телефоне у ролика своя вертикальная версия — она занимает весь экран */
 @media (max-width: 767px) { .uma-project__video.has-m { aspect-ratio: auto !important; height: 100svh; } }
+/* ролик-обложка занимает весь экран на любой ширине: пропорция файла уступает высоте окна */
+@media (min-width: 768px) { .uma-project > .uma-project__video { aspect-ratio: auto !important; height: 100svh; } }
 @media (min-width: 768px) { .uma-project__video + .uma-project__top { margin-top: var(--up-inner); } }
 .uma-project__cover { margin-top: calc(32 * var(--u)); } @media (min-width: 768px) { .uma-project__cover {margin-top: calc(51.2 * var(--u)); } }
 .uma-project__intro { margin-top: calc(32 * var(--u)); gap: calc(24 * var(--u)); } @media (min-width: 768px) { .uma-project__intro {margin-top: calc(51.2 * var(--u)); gap: calc(38.4 * var(--u)); } }
