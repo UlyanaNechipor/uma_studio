@@ -666,6 +666,34 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     list.forEach(start);
   }
 
+  /* ---------------- живой мокап: макет едет внутри телефона ----------------
+     Сдвиг считается по положению блока на экране в обработчике прокрутки: наблюдатель за пересечением
+     на быстрой прокрутке опаздывает. При «меньше движения» виден верх макета, без движения. */
+  function phones(root) {
+    var items = $$('.uma-phone', root || document).map(function (el) {
+      return { el: el, img: $('img', el), scr: $('.uma-phone__screen', el) };
+    }).filter(function (it) { return it.img && it.scr; });
+    if (!items.length || reduce) return;
+    var tk = false;
+    function update() {
+      tk = false;
+      var vh = innerHeight;
+      items.forEach(function (it) {
+        var r = it.el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        var p = (vh - r.top) / (vh + r.height);
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        var d = it.img.offsetHeight - it.scr.clientHeight;
+        if (d > 0) it.img.style.transform = 'translate3d(0,' + (-d * p).toFixed(1) + 'px,0)';
+      });
+    }
+    function sched() { if (!tk) { tk = true; requestAnimationFrame(update); } }
+    addEventListener('scroll', sched, { passive: true });
+    addEventListener('resize', sched);
+    items.forEach(function (it) { if (!it.img.complete) it.img.addEventListener('load', sched); });
+    sched();
+  }
+
   /* ---------------- тема ---------------- */
   function theme() {
     var KEY = 'uma-theme', btn = $('[data-theme-toggle]'), cv = $('#wipe'), ctx = cv.getContext('2d'), busy = false;
@@ -1352,7 +1380,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video, phones].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1656,7 +1684,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
     safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
-    safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
+    safe(phones, 'phones'); safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');
       try { preloader(); } catch (e) { try { console.error('Shape of Sense: preloader', e); } catch (_) {} rescue(); }
