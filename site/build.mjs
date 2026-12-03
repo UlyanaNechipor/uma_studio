@@ -305,7 +305,8 @@ function projectVideo(v) {
   if (!v || !v.src) return '';
   const ratio = v.w && v.h ? ` style="aspect-ratio:${v.w} / ${v.h}"` : '';
   return `<figure class="uma-project__video${v.mobile ? ' has-m' : ''}"${ratio}>` +
-    `<video data-video muted loop playsinline preload="none"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
+    // ролик-обложка стоит на первом экране, поэтому грузится сразу вместе со страницей
+    `<video data-video muted loop playsinline preload="auto"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
     ` data-src="${esc(v.src)}"${v.mobile ? ` data-src-m="${esc(v.mobile)}"` : ''}` +
     `${v.mobilePoster ? ` data-poster-m="${esc(v.mobilePoster)}"` : ''}` +
     `${v.alt ? ` aria-label="${esc(v.alt)}"` : ''}></video></figure>`;
