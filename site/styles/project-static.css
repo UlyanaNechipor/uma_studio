@@ -569,6 +569,12 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
    Шаг между кадрами — 16 на 1920 (как промежуток сетки), от текста к ленте и обратно — шаг раздела.
    Пропорция кадра задаётся в projects/*.json полем crop; картинка обрезается по центру. */
 .uma-project__shot, .uma-project__row, .uma-project__mock, .uma-project__clip { margin-top: var(--up-gap); }
+.uma-project__intro + .uma-project__shot,
+.uma-project__intro + .uma-project__row,
+.uma-project__intro + .uma-project__mock,
+.uma-project__intro + .uma-project__clip,
+.uma-project__intro + .uma-project__phones,
+.uma-project__intro + .uma-project__screens { margin-top: var(--up-sec); }
 .uma-project__section + .uma-project__shot,
 .uma-project__section + .uma-project__row,
 .uma-project__section + .uma-project__mock,
@@ -642,17 +648,18 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 }
 
 /* ---------- два экрана десктопной версии рядом и телефоны в ряд ---------- */
-.uma-project__screens { display: grid; grid-template-columns: 1fr; gap: var(--up-gap); margin-top: var(--up-gap); }
+.uma-project__screens { display: grid; grid-template-columns: 1fr; gap: var(--up-gap); margin-top: var(--up-gap);
+  background: var(--up-panel); padding: calc(40 * var(--u)) calc(40 * var(--u)); }
 .uma-project__screens > .uma-project__figure { margin: 0; background: none; }
 .uma-project__screens > .uma-project__figure img { width: 100%; height: auto; }
 
-/* телефоны стоят на светлой подложке: внутри неё линии и подложки берутся из светлой темы */
-.uma-project__phones { margin-top: var(--up-gap); background: var(--c-paper);
-  --line: var(--c-line-light); --up-ph: #efefef;
+/* телефоны и экраны лежат на подложке: тон берётся из темы (тёмно-серый в тёмной, светло-серый в светлой) */
+.uma-project__phones { margin-top: var(--up-gap); background: var(--up-panel);
   display: grid; grid-template-columns: 1fr; justify-items: center;
   gap: calc(32 * var(--u)); padding: calc(40 * var(--u)) var(--up-pad); }
 @media (min-width: 768px) {
   .uma-project__screens { grid-template-columns: 1fr 1fr; }
+  .uma-project__screens > :only-child { grid-column: 1 / -1; }
   .uma-project__phones { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }
   .uma-project__phones .uma-phone { --pw: calc(320 * var(--u)); }
