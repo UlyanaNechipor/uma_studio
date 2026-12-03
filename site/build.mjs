@@ -345,10 +345,17 @@ function projectPage(d) {
     if (sec.layout === 'row') { m += `<section class="uma-project__row${sec.at ? ' at-' + sec.at : ''}" style="--n:${sec.images.length}">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
     // живой мокап: внутри телефона прокручивается макет, рядом кадр кампейна
     if (sec.layout === 'mockup') {
-      m += `<section class="uma-project__mock is-${sec.side}">` + phoneMock(s, sec.screen, sec.label) + projectFigure(s, sec.image) + '</section>'; continue;
+      m += `<section class="uma-project__mock is-${sec.side}"><div class="uma-project__cell">` +
+        phoneMock(s, sec.screen, sec.label) + '</div>' + projectFigure(s, sec.image) + '</section>'; continue;
     }
     // два экрана десктопной версии рядом
-    if (sec.layout === 'screens') { m += `<section class="uma-project__screens">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    if (sec.layout === 'screens') {
+      m += `<section class="uma-project__screens">` + sec.images.map((im) => (im.video
+        ? `<figure class="uma-project__figure is-frame"${im.w && im.h ? ` style="aspect-ratio:${im.w} / ${im.h}"` : ''}>` +
+          `<video data-video muted loop playsinline preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
+          ` data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
+        : projectFigure(s, im))).join('') + '</section>'; continue;
+    }
     // телефоны в ряд на светлой подложке
     if (sec.layout === 'phones') { m += `<section class="uma-project__phones" style="--n:${sec.screens.length}">${sec.screens.map((sc) => phoneMock(s, sc)).join('')}</section>`; continue; }
     // ролик внутри кейса
@@ -453,7 +460,9 @@ function loadProject(file) {
     if (x.type === 'mockup') return { layout: 'mockup', side: x.side === 'right' ? 'right' : 'left',
       screen: screenOf(x.screen), image: imgOf(x.image), label: x.label || '' };
     // два экрана десктопной версии рядом
-    if (x.type === 'screens') return { layout: 'screens', images: (x.images || []).map(imgOf).filter(Boolean) };
+    if (x.type === 'screens') return { layout: 'screens', images: (x.images || []).map((i) => (i && i.video
+      ? { video: clean(i.video), poster: i.poster ? clean(i.poster) : '', alt: i.alt || '', w: +i.w || 0, h: +i.h || 0 }
+      : imgOf(i))).filter(Boolean) };
     // телефоны в ряд на светлой подложке
     if (x.type === 'phones') return { layout: 'phones', screens: (x.screens || []).map(screenOf).filter(Boolean) };
     // ролик внутри кейса (не обложка)

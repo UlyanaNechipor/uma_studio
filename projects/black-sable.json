@@ -132,8 +132,11 @@
       "type": "screens",
       "images": [
         {
-          "image": "img/projects/black-sable/catalog-3600.webp",
-          "alt": "Каталог Black Sable на десктопе"
+          "video": "img/projects/black-sable/desk-home.mp4",
+          "poster": "img/projects/black-sable/desk-home-poster.webp",
+          "w": 1920,
+          "h": 1200,
+          "alt": "Главная Black Sable на десктопе: кампейн-ролик во весь первый экран"
         }
       ]
     },

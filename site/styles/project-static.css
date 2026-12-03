@@ -640,7 +640,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   /* кадр не на все 12 колонок: span задаёт ширину в колонках сетки */
   .uma-project__shot { display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }
   .uma-project__shot > .uma-project__figure { grid-column: var(--from, 1) / span var(--span, 12); }
-  .uma-project__mock { grid-template-columns: 1fr 1fr; align-items: center; }
+  .uma-project__mock { grid-template-columns: 1fr 1fr; align-items: stretch; }
   .uma-project__mock.is-right .uma-phone { order: 2; }
   .uma-project__mock > .uma-project__figure { aspect-ratio: 908 / 1314; }
   .uma-project__clip > .uma-project__video { aspect-ratio: var(--crop, 2 / 1) !important; }
@@ -697,3 +697,17 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project.is-heads-right .uma-project__row.at-7 > .uma-project__figure { grid-column: span 2; aspect-ratio: 296 / 191; }
   .uma-project.is-heads-right .uma-project__row.at-7 > .uma-project__figure:first-child { grid-column: 7 / span 2; }
 }
+
+/* ячейка мокапа: телефон стоит на подложке, фото рядом идёт без неё */
+.uma-project__cell { background: var(--up-panel); display: flex; align-items: center; justify-content: center;
+  padding: calc(32 * var(--u)) 0; }
+@media (min-width: 768px) {
+  .uma-project__cell { height: 100%; padding: calc(48 * var(--u)) 0; }
+  .uma-project__mock.is-right .uma-project__cell { order: 2; }
+  .uma-project__mock.is-right .uma-phone { order: 0; }
+}
+
+/* экран на подложке: скруглённая рамка с тонкой тёмной обводкой */
+.uma-project__figure.is-frame { margin: 0; overflow: hidden; background: #fbfbfb;
+  border: 1px solid rgba(10,10,10,.55); border-radius: calc(10 * var(--u)); }
+.uma-project__figure.is-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
