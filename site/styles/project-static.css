@@ -593,15 +593,37 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 
 .uma-project__clip > .uma-project__video { margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }
 
-/* телефон: рамка и экран, внутри которого едет макет */
+/* Телефон: корпус нарисован кодом, все размеры в долях ширины --pw, поэтому рамка точна на любом масштабе.
+   Пропорции сняты с мокапа iPhone 16 Pro: корпус 629 × 1321, скругление .158, поле до стекла .043,
+   островок .293 ширины корпуса. Белая полоса под островком живёт внутри макета (statusbar). */
 .uma-phone {
   --pw: calc(176 * var(--u));
-  width: var(--pw); aspect-ratio: 390 / 844; flex: none;
-  padding: calc(3 * var(--u)); border: 1px solid var(--line); border-radius: calc(24 * var(--u));
-  background: var(--up-ph, #0b0b0b);
+  position: relative; width: var(--pw); aspect-ratio: 629 / 1321; flex: none;
+  border-radius: calc(var(--pw) * .158);
+  padding: calc(var(--pw) * .043);
+  background: #0a0a0a;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5),
+              inset 0 0 0 3px rgba(255,255,255,.08),
+              0 calc(var(--pw) * .03) calc(var(--pw) * .07) rgba(0,0,0,.45);
 }
-.uma-phone__screen { height: 100%; overflow: hidden; border-radius: calc(21 * var(--u)); background: #fbfbfb; }
+.uma-phone__screen {
+  position: relative; height: 100%; overflow: hidden; background: #fbfbfb;
+  border-radius: calc(var(--pw) * .118);
+}
 .uma-phone__screen img, .uma-phone__screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uma-phone__island {
+  position: absolute; left: 50%; top: calc(var(--pw) * .017); transform: translateX(-50%);
+  width: calc(var(--pw) * .293); height: calc(var(--pw) * .0845);
+  border-radius: calc(var(--pw) * .0423); background: #000;
+}
+/* кнопки: слева беззвучный режим и громкость, справа питание */
+.uma-phone__btn { position: absolute; width: calc(var(--pw) * .009); border-radius: calc(var(--pw) * .005); background: #3a3a3a; }
+.uma-phone__btn.is-l { left: calc(var(--pw) * -.007); }
+.uma-phone__btn.is-r { right: calc(var(--pw) * -.007); }
+.uma-phone__btn.b1 { top: 13.5%; height: 3.6%; }
+.uma-phone__btn.b2 { top: 20.5%; height: 7.4%; }
+.uma-phone__btn.b3 { top: 29.5%; height: 7.4%; }
+.uma-phone__btn.b4 { top: 22.5%; height: 10.5%; }
 
 @media (min-width: 768px) {
   .uma-project__shot > .uma-project__figure,
@@ -616,8 +638,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__mock.is-right .uma-phone { order: 2; }
   .uma-project__mock > .uma-project__figure { aspect-ratio: 908 / 1314; }
   .uma-project__clip > .uma-project__video { aspect-ratio: var(--crop, 2 / 1) !important; }
-  .uma-phone { --pw: calc(379 * var(--u)); padding: calc(5 * var(--u)); border-radius: calc(42 * var(--u)); }
-  .uma-phone__screen { border-radius: calc(41 * var(--u)); }
+  .uma-phone { --pw: calc(379 * var(--u)); }
 }
 
 /* ---------- два экрана десктопной версии рядом и телефоны в ряд ---------- */

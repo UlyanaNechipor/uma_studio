@@ -295,7 +295,9 @@ function phoneMock(slug, sc, label = '') {
     ? `<video data-video muted loop playsinline preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
       ` data-src="${esc(sc.video)}"${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
     : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
-  return `<div class="uma-phone"><div class="uma-phone__screen">${inner}</div>` +
+  const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
+  return `<div class="uma-phone">${btns}<div class="uma-phone__screen">${inner}` +
+    '<span class="uma-phone__island"></span></div>' +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)
