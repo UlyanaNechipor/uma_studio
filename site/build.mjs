@@ -289,11 +289,13 @@ function projectFigure(slug, im, cls = '') {
 }
 /* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
    Макет едет вверх по мере того, как блок проходит экран (phones() в site.js); без скрипта виден верх макета. */
-function phoneMock(slug, im, label = '') {
-  if (!im) return '';
-  const ar = im.w && im.h ? ` style="--screen:${im.w} / ${im.h}"` : '';
-  return `<div class="uma-phone"${ar}><div class="uma-phone__screen">` +
-    img(im.src, im.alt, '', false, '(max-width: 767px) 56vw, 24vw') + '</div>' +
+function phoneMock(slug, sc, label = '') {
+  if (!sc) return '';
+  const inner = sc.video
+    ? `<video data-video muted loop playsinline preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
+      ` data-src="${esc(sc.video)}"${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
+    : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
+  return `<div class="uma-phone"><div class="uma-phone__screen">${inner}</div>` +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)
@@ -341,6 +343,10 @@ function projectPage(d) {
     if (sec.layout === 'mockup') {
       m += `<section class="uma-project__mock is-${sec.side}">` + phoneMock(s, sec.screen, sec.label) + projectFigure(s, sec.image) + '</section>'; continue;
     }
+    // два экрана десктопной версии рядом
+    if (sec.layout === 'screens') { m += `<section class="uma-project__screens">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    // телефоны в ряд на светлой подложке
+    if (sec.layout === 'phones') { m += `<section class="uma-project__phones" style="--n:${sec.screens.length}">${sec.screens.map((sc) => phoneMock(s, sc)).join('')}</section>`; continue; }
     // ролик внутри кейса
     if (sec.layout === 'clip') { m += `<section class="uma-project__clip">${projectVideo(sec.video)}</section>`; continue; }
     const gap = sec.gap ? ` style="--up-pgap:${sec.gap}px"` : '';
@@ -403,6 +409,12 @@ function textCol(str) {
   while (out.length && out[0] === '') out.shift();
   return out;
 }
+// экран мокапа: ролик (video + poster) или картинка
+function screenOf(o) {
+  if (!o) return null;
+  if (o.video) return { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
+  return imgOf(o);
+}
 function imgOf(o) {
   if (!o || !o.image) return null;
   const src = clean(o.image), mt = META[src] || {};
@@ -431,7 +443,11 @@ function loadProject(file) {
     if (x.type === 'row') return { layout: 'row', images: (x.images || []).map(imgOf).filter(Boolean) };
     // живой мокап: телефон с макетом, который прокручивается, и кадр рядом
     if (x.type === 'mockup') return { layout: 'mockup', side: x.side === 'right' ? 'right' : 'left',
-      screen: imgOf(x.screen), image: imgOf(x.image), label: x.label || '' };
+      screen: screenOf(x.screen), image: imgOf(x.image), label: x.label || '' };
+    // два экрана десктопной версии рядом
+    if (x.type === 'screens') return { layout: 'screens', images: (x.images || []).map(imgOf).filter(Boolean) };
+    // телефоны в ряд на светлой подложке
+    if (x.type === 'phones') return { layout: 'phones', screens: (x.screens || []).map(screenOf).filter(Boolean) };
     // ролик внутри кейса (не обложка)
     if (x.type === 'clip') return { layout: 'clip', video: x.video, label: x.label || '' };
     const cols = [x.text, x.text2].filter((t) => String(t || '').trim()).map(textCol);

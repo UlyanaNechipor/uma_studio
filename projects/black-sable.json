@@ -18,6 +18,12 @@
   },
   "sections": [
     {
+      "type": "text",
+      "title": "Задача",
+      "at": "10",
+      "text": "Превратить презентационный сайт в полноценный интернет-магазин: связать витрину со складом, научить её принимать заявки и оплату крупных заказов, показывать наличие по каждому оттенку и размеру и сохранить при этом визуальный язык бренда и редактор в руках его команды."
+    },
+    {
       "type": "shot",
       "crop": "2 / 1",
       "crop_mobile": "1 / 1",
@@ -28,27 +34,22 @@
     },
     {
       "type": "text",
-      "title": "Задача",
+      "title": "Платформа",
       "at": "10",
-      "text": "Превратить презентационный сайт в полноценный интернет-магазин: связать витрину со складом, научить её принимать заявки и оплату крупных заказов, показывать наличие по каждому оттенку и размеру и сохранить при этом визуальный язык бренда и редактор в руках его команды."
+      "text": "Приём заявок и проведение оплаты остались на проверенных сервисах Тильды. Поверх них работают собственные решения, которых у конструктора нет из коробки. Редактор остаётся в руках команды бренда."
     },
     {
       "type": "mockup",
       "side": "left",
       "screen": {
-        "image": "img/projects/black-sable/screen-catalog-780.webp",
+        "video": "img/projects/black-sable/screen-catalog.mp4",
+        "poster": "img/projects/black-sable/screen-catalog-poster.webp",
         "alt": "Каталог женской коллекции Black Sable на телефоне"
       },
       "image": {
         "image": "img/projects/black-sable/shot-red-1281.webp",
         "alt": "Кампейн Black Sable: образ с жилетом из соболя"
       }
-    },
-    {
-      "type": "text",
-      "title": "Платформа",
-      "at": "10",
-      "text": "Приём заявок и проведение оплаты остались на проверенных сервисах Тильды. Поверх них работают собственные решения, которых у конструктора нет из коробки. Редактор остаётся в руках команды бренда."
     },
     {
       "type": "shot",
@@ -69,7 +70,8 @@
       "type": "mockup",
       "side": "right",
       "screen": {
-        "image": "img/projects/black-sable/screen-product-780.webp",
+        "video": "img/projects/black-sable/screen-product.mp4",
+        "poster": "img/projects/black-sable/screen-product-poster.webp",
         "alt": "Карточка товара Black Sable на телефоне"
       },
       "image": {
@@ -94,11 +96,33 @@
       "text": "Сдержанная типографика и много воздуха. Интерфейс уступает место фотографии и не спорит с товаром.\n\nПри этом он держит на себе всю работу магазина: навигацию по коллекциям, выбор оттенка и размера, статусы наличия и сценарии покупки."
     },
     {
+      "type": "screens",
+      "images": [
+        {
+          "image": "img/projects/black-sable/catalog-3600.webp",
+          "alt": "Каталог женской коллекции Black Sable"
+        },
+        {
+          "image": "img/projects/black-sable/product-3600.webp",
+          "alt": "Карточка товара Black Sable"
+        }
+      ]
+    },
+    {
       "type": "row",
       "images": [
-        { "image": "img/projects/black-sable/shot-wave-1281.webp", "alt": "Кампейн Black Sable: светлая шуба из соболя" },
-        { "image": "img/projects/black-sable/shot-hat-1281.webp", "alt": "Кампейн Black Sable: шапка из соболя" },
-        { "image": "img/projects/black-sable/shot-black-1281.webp", "alt": "Кампейн Black Sable: чёрный жакет и шапка из соболя" }
+        {
+          "image": "img/projects/black-sable/shot-wave-1281.webp",
+          "alt": "Кампейн Black Sable: светлая шуба из соболя"
+        },
+        {
+          "image": "img/projects/black-sable/shot-hat-1281.webp",
+          "alt": "Кампейн Black Sable: шапка из соболя"
+        },
+        {
+          "image": "img/projects/black-sable/shot-black-1281.webp",
+          "alt": "Кампейн Black Sable: чёрный жакет и шапка из соболя"
+        }
       ]
     },
     {
@@ -108,14 +132,37 @@
       "text": "Большая часть покупателей приходит с телефона, поэтому мобильная версия основная. Сетка, кадры и выбор параметров перестраиваются под экран, сценарий покупки одинаковый на любом устройстве."
     },
     {
-      "type": "shot",
-      "span": 8,
-      "crop": "1232 / 1741",
-      "crop_mobile": "2 / 3",
+      "type": "mockup",
+      "side": "right",
+      "screen": {
+        "video": "img/projects/black-sable/screen-hero-v.mp4",
+        "poster": "img/projects/black-sable/screen-hero-v-poster.webp",
+        "alt": "Главная Black Sable на телефоне: во весь экран идёт вертикальная версия кампейн-ролика"
+      },
       "image": {
         "image": "img/projects/black-sable/shot-chair-1281.webp",
         "alt": "Кампейн Black Sable: образ с меховыми тапками"
       }
+    },
+    {
+      "type": "phones",
+      "screens": [
+        {
+          "video": "img/projects/black-sable/screen-catalog.mp4",
+          "poster": "img/projects/black-sable/screen-catalog-poster.webp",
+          "alt": "Каталог Black Sable на телефоне"
+        },
+        {
+          "video": "img/projects/black-sable/screen-home.mp4",
+          "poster": "img/projects/black-sable/screen-home-poster.webp",
+          "alt": "Главная страница Black Sable на телефоне"
+        },
+        {
+          "video": "img/projects/black-sable/screen-product.mp4",
+          "poster": "img/projects/black-sable/screen-product-poster.webp",
+          "alt": "Карточка товара Black Sable на телефоне"
+        }
+      ]
     }
   ]
 }
