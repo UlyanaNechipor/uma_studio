@@ -242,7 +242,7 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
     --up-panel: #1b1c1b;
     --up-body: max(var(--min-body), calc(var(--t-body) * var(--u)));
   }
-  html.light-theme .uma-project { --up-panel: #f0f0f0; }
+  html.light-theme .uma-project { --up-panel: #e4e3e4; }
 
   /* кегли */
   .uma-project__title { font-size: max(var(--min-h1), calc(var(--t-h1) * var(--u))); line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-ls); }
@@ -329,7 +329,7 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 
 /* ---------- плашка под картинкой на десктопе (Kara Fox): во всю ширину сетки, поля 100 сверху и снизу ---------- */
 .uma-project { --up-panel: #1b1c1b; }
-html.light-theme .uma-project { --up-panel: #f0f0f0; }
+html.light-theme .uma-project { --up-panel: #e4e3e4; }
 @media (min-width: 768px) {
   .uma-project__figure.is-panel { aspect-ratio: auto; background: var(--up-panel); padding: calc(160 * var(--u)) 0;}
   .uma-project__figure.is-panel-top { padding-bottom: 0;}
@@ -680,4 +680,20 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   }
   .uma-project.is-heads-right .uma-project__aside.at-7,
   .uma-project.is-heads-right .uma-project__intro .uma-project__col.is-single.at-7 { grid-column: 7 / 12; }
+}
+
+/* подпись под кадром: подписи у заглушек и материалов */
+.uma-project__cap { margin-top: calc(12 * var(--u)); color: var(--up-muted);
+  font-size: var(--up-small); letter-spacing: var(--t-small-ls); line-height: 1.3; }
+.uma-project__figure.is-empty .uma-project__cap { position: absolute; left: 0; top: 100%; }
+.uma-project__row > .uma-project__figure { position: relative; overflow: visible; }
+
+@media (min-width: 768px) {
+  /* ряд кадров с 7-й колонки, под своим текстом: карточки по две колонки сетки */
+  .uma-project.is-heads-right .uma-project__row.at-7 {
+    margin-left: 0; margin-right: 0; padding-bottom: calc(44 * var(--u));
+    display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12);
+  }
+  .uma-project.is-heads-right .uma-project__row.at-7 > .uma-project__figure { grid-column: span 2; aspect-ratio: 296 / 191; }
+  .uma-project.is-heads-right .uma-project__row.at-7 > .uma-project__figure:first-child { grid-column: 7 / span 2; }
 }

@@ -272,7 +272,8 @@ function projectFigure(slug, im, cls = '') {
   if (im.mscroll && mw && mh) vars.push(`--ar-m:${+(mw / im.mscroll).toFixed(2)} / ${mh}`, `--ms:${im.mscroll}`, `--ar-s:${mw} / ${mh}`);
   else if (m) vars.push(`--ar-m:${m.w} / ${m.h}`);
   const ratio = vars.length ? ` style="${vars.join(';')}"` : '';
-  if (!src) return `<figure class="${c} is-empty"${ratio} data-label="${esc(im.alt)}"></figure>`;
+  const cap = im.cap ? `<figcaption class="uma-project__cap">${typo(im.cap)}</figcaption>` : '';
+  if (!src) return `<figure class="${c} is-empty"${ratio}${im.cap ? '' : ` data-label="${esc(im.alt)}"`}>${cap}</figure>`;
   let pic = img(src, im.alt, '', /uma-project__cover/.test(c), '(max-width: 1920px) 97vw, 1856px');
   if (m) {
     const v = variants(m.src || `img/projects/${slug}/${m.name}-1200.webp`) || [{ path: m.src, w: m.w }];
@@ -283,9 +284,9 @@ function projectFigure(slug, im, cls = '') {
     if (im.dark.m) { const v = variants(im.dark.m) || [{ path: im.dark.m, w: 1200 }];
       dp = `<picture class="tv-d"><source media="(max-width: 767px)" srcset="${v.map((x) => `${esc(x.path)} ${x.w}w`).join(', ')}" sizes="100vw">${dp}</picture>`; }
     pic = pic.replace(/^<picture>/, '<picture class="tv-l">').replace(/^<img class="/, '<img class="tv-l ');
-    return `<figure class="${c}"${ratio}>${pic}${dp}</figure>`;
+    return `<figure class="${c}"${ratio}>${pic}${dp}${cap}</figure>`;
   }
-  return `<figure class="${c}"${ratio}>${pic}</figure>`;
+  return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
 /* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
    Макет едет вверх по мере того, как блок проходит экран (phones() в site.js); без скрипта виден верх макета. */
@@ -341,7 +342,7 @@ function projectPage(d) {
       m += `<section class="uma-project__shot"${st.length ? ` style="${st.join(';')}"` : ''}>${projectFigure(s, sec.image)}</section>`; continue;
     }
     // ряд кадров: два или три в строку
-    if (sec.layout === 'row') { m += `<section class="uma-project__row" style="--n:${sec.images.length}">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    if (sec.layout === 'row') { m += `<section class="uma-project__row${sec.at ? ' at-' + sec.at : ''}" style="--n:${sec.images.length}">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
     // живой мокап: внутри телефона прокручивается макет, рядом кадр кампейна
     if (sec.layout === 'mockup') {
       m += `<section class="uma-project__mock is-${sec.side}">` + phoneMock(s, sec.screen, sec.label) + projectFigure(s, sec.image) + '</section>'; continue;
@@ -420,7 +421,7 @@ function screenOf(o) {
 }
 function imgOf(o) {
   // кадра ещё нет, но место под него известно: пустая рамка с подписью (правило дизайн-системы)
-  if (o && !o.image && o.alt) return { src: '', alt: o.alt, w: +o.w || undefined, h: +o.h || undefined };
+  if (o && !o.image && o.alt) return { src: '', alt: o.alt, cap: o.caption || '', w: +o.w || undefined, h: +o.h || undefined };
   if (!o || !o.image) return null;
   const src = clean(o.image), mt = META[src] || {};
   const r = { src, w: mt.w, h: mt.h, alt: o.alt || '', clear: !!mt.alpha };
@@ -428,6 +429,7 @@ function imgOf(o) {
   if (o.image_dark) r.dark = { src: clean(o.image_dark), m: o.mobile_dark ? clean(o.mobile_dark) : null };   // вариант для тёмной темы (напр. светлая рамка телефона)
   if (o.plate && o.plate !== 'none') r.panel = o.plate;
   if (+o.scroll) r.mscroll = +o.scroll;
+  if (o.caption) r.cap = o.caption;
   return r;
 }
 function loadProject(file) {
@@ -446,7 +448,7 @@ function loadProject(file) {
     if (x.type === 'shot') return { layout: 'shot', image: imgOf(x.image), crop: x.crop || '', cropM: x.crop_mobile || '',
       span: +x.span || 0, from: +x.from || 0 };
     // ряд из двух или трёх кадров
-    if (x.type === 'row') return { layout: 'row', images: (x.images || []).map(imgOf).filter(Boolean) };
+    if (x.type === 'row') return { layout: 'row', at: +x.at || 0, images: (x.images || []).map(imgOf).filter(Boolean) };
     // живой мокап: телефон с макетом, который прокручивается, и кадр рядом
     if (x.type === 'mockup') return { layout: 'mockup', side: x.side === 'right' ? 'right' : 'left',
       screen: screenOf(x.screen), image: imgOf(x.image), label: x.label || '' };
