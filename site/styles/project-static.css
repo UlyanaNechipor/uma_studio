@@ -674,7 +674,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project.is-heads-right .uma-project__h2 { grid-column: 7 / 13; }
   /* материалы кейса стоят на колонку уже текста: с 2-й по 11-ю */
   .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row, .uma-project__mock,
-    .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__pair) {
+    .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__show,
+    .uma-project__pair) {
     margin-left: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
     margin-right: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
   }
@@ -717,6 +718,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__row + .uma-project__clip,
 .uma-project__row + .uma-project__screens,
 .uma-project__row + .uma-project__phones,
+.uma-project__row + .uma-project__show,
 .uma-project__row + .uma-project__mock { margin-top: var(--up-sec); }
 
 /* 5. мокап десктопа в финале: не шире семи колонок, по центру подложки */
@@ -741,8 +743,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__show > .is-s2 { top: 52.92%; }
   /* группа телефонов стоит по центру свободного поля, поля слева и справа равны */
   .uma-project__show .uma-phone { position: absolute; --pw: 12.63%; width: 12.63%; }
-  .uma-project__show .is-p1 { left: 62.98%; top: 9.76%; }
-  .uma-project__show .is-p2 { left: 80.80%; top: 36.15%; }
+  .uma-project__show .is-p1 { left: 62.98%; top: 8.37%; }
+  .uma-project__show .is-p2 { left: 80.80%; top: 34.76%; }
   /* размеры рамки телефона считаются от его ширины, а она здесь в процентах блока */
   .uma-project__show .uma-phone { border-radius: calc(195 * var(--u) * .158); padding: calc(195 * var(--u) * .043); }
   .uma-project__show .uma-phone__screen { border-radius: calc(195 * var(--u) * .118); }
