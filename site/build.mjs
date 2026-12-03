@@ -287,6 +287,15 @@ function projectFigure(slug, im, cls = '') {
   }
   return `<figure class="${c}"${ratio}>${pic}</figure>`;
 }
+/* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
+   Макет едет вверх по мере того, как блок проходит экран (phones() в site.js); без скрипта виден верх макета. */
+function phoneMock(slug, im, label = '') {
+  if (!im) return '';
+  const ar = im.w && im.h ? ` style="--screen:${im.w} / ${im.h}"` : '';
+  return `<div class="uma-phone"${ar}><div class="uma-phone__screen">` +
+    img(im.src, im.alt, '', false, '(max-width: 767px) 56vw, 24vw') + '</div>' +
+    (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
+}
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)
 const moreBtn = (label) => `<button class="uma-project__more" type="button" aria-expanded="false"><span>${esc(label)}</span><i aria-hidden="true"></i></button>`;
 const turnAttr = (x, label) => (x.slug && inBook(x.slug) ? `data-case="${esc(x.slug)}" data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}"` : x.url && x.url !== '#' && x.url !== soon.url ? `data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}" data-turn-page="${esc(x.title.toLowerCase().replace(/\s+/g, '-'))}"` : '');
@@ -320,6 +329,19 @@ function projectPage(d) {
   for (const sec of d.sections || []) {
     // две картинки рядом, без заголовка и текста
     if (sec.layout === 'pair') { m += `<section class="uma-project__pair${sec.gap ? ' is-gap' : ''}">${(sec.images || []).map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    // кадр во всю ширину контента (span — на сколько колонок из 12, по умолчанию на все)
+    if (sec.layout === 'shot') {
+      const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : '', sec.span ? `--span:${sec.span}` : ''].filter(Boolean);
+      m += `<section class="uma-project__shot"${st.length ? ` style="${st.join(';')}"` : ''}>${projectFigure(s, sec.image)}</section>`; continue;
+    }
+    // ряд кадров: два или три в строку
+    if (sec.layout === 'row') { m += `<section class="uma-project__row" style="--n:${sec.images.length}">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    // живой мокап: внутри телефона прокручивается макет, рядом кадр кампейна
+    if (sec.layout === 'mockup') {
+      m += `<section class="uma-project__mock is-${sec.side}">` + phoneMock(s, sec.screen, sec.label) + projectFigure(s, sec.image) + '</section>'; continue;
+    }
+    // ролик внутри кейса
+    if (sec.layout === 'clip') { m += `<section class="uma-project__clip">${projectVideo(sec.video)}</section>`; continue; }
     const gap = sec.gap ? ` style="--up-pgap:${sec.gap}px"` : '';
     num++;
     // на телефоне: у шрифтов описания собраны под образцами в один текст (вместе с текстом раздела) и свёрнуты под «Подробнее»;
@@ -402,6 +424,15 @@ function loadProject(file) {
   d.intro = { lead: lines(v.lead), columns: [textCol(it.text), textCol(it.text2)], at: +it.at || undefined };
   d.sections = (v.sections || []).map((x) => {
     if (x.type === 'pair') return { layout: 'pair', gap: !!x.gap, images: [imgOf(x.left), imgOf(x.right)].filter(Boolean) };
+    // кадр во всю ширину контента: пропорция задаётся полем crop ("2 / 1"), картинка обрезается по центру
+    if (x.type === 'shot') return { layout: 'shot', image: imgOf(x.image), crop: x.crop || '', cropM: x.crop_mobile || '', span: +x.span || 0 };
+    // ряд из двух или трёх кадров
+    if (x.type === 'row') return { layout: 'row', images: (x.images || []).map(imgOf).filter(Boolean) };
+    // живой мокап: телефон с макетом, который прокручивается, и кадр рядом
+    if (x.type === 'mockup') return { layout: 'mockup', side: x.side === 'right' ? 'right' : 'left',
+      screen: imgOf(x.screen), image: imgOf(x.image), label: x.label || '' };
+    // ролик внутри кейса (не обложка)
+    if (x.type === 'clip') return { layout: 'clip', video: x.video, label: x.label || '' };
     const cols = [x.text, x.text2].filter((t) => String(t || '').trim()).map(textCol);
     const sec = { title: x.title };
     if (cols.length) { sec.columns = cols; sec.layout = cols.length > 1 ? 'split' : 'side'; sec.at = +x.at || 10; }

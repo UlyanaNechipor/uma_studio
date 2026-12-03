@@ -120,6 +120,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   /* одиночный текст: средний — с 10-й, короткий — с 11-й */
   .uma-project__aside, .uma-project__intro .uma-project__col.is-single { grid-column: 10 / 13; width: auto; max-width: none; margin-left: 0;}
   .uma-project__aside.at-11, .uma-project__intro .uma-project__col.is-single.at-11 { grid-column: 11 / 13;}
+  /* вступление кейса: один блок текста с 7-й колонки (заголовок и лид — слева, как в дизайн-системе) */
+  .uma-project__intro .uma-project__col.is-single.at-7 { grid-column: 7 / 12;}
   .uma-project__aside p { text-wrap: pretty;}
   .uma-project__section .uma-project__figure + .uma-project__figure { margin-top: var(--up-sec);}
 
@@ -560,3 +562,58 @@ html.js .cs-book__page .uma-project__pager.rv { opacity: 1 !important; transform
 
 /* счётчик: «06» справа от «/» тем же весом, что и слева (в светлой теме серый текст был плотнее и уже по разрядке) */
 html .uma-project__count span, html.light-theme .uma-project__count span { font-weight: inherit; }
+
+/* ---------- лента кадров кейса: кадр во всю ширину, ряд кадров, живой мокап, ролик ----------
+   Шаг между кадрами — 16 на 1920 (как промежуток сетки), от текста к ленте и обратно — шаг раздела.
+   Пропорция кадра задаётся в projects/*.json полем crop; картинка обрезается по центру. */
+.uma-project__shot, .uma-project__row, .uma-project__mock, .uma-project__clip { margin-top: var(--up-gap); }
+.uma-project__section + .uma-project__shot,
+.uma-project__section + .uma-project__row,
+.uma-project__section + .uma-project__mock,
+.uma-project__section + .uma-project__clip { margin-top: var(--up-inner); }
+.uma-project__shot + .uma-project__section,
+.uma-project__row + .uma-project__section,
+.uma-project__mock + .uma-project__section,
+.uma-project__clip + .uma-project__section { margin-top: var(--up-sec); }
+
+.uma-project__shot > .uma-project__figure,
+.uma-project__row > .uma-project__figure,
+.uma-project__mock > .uma-project__figure { margin: 0; aspect-ratio: var(--crop-m, var(--crop, 4 / 5)); }
+.uma-project__shot > .uma-project__figure img,
+.uma-project__row > .uma-project__figure img,
+.uma-project__mock > .uma-project__figure img { width: 100%; height: 100%; object-fit: cover; }
+
+.uma-project__row { display: grid; grid-template-columns: 1fr; gap: var(--up-gap); }   /* на телефоне кадры идут один под другим */
+.uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
+
+.uma-project__mock { display: grid; gap: var(--up-gap); justify-items: center; }
+.uma-project__mock > .uma-project__figure { width: 100%; aspect-ratio: 2 / 3; }
+
+.uma-project__clip > .uma-project__video { margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }
+
+/* телефон: рамка и экран, внутри которого едет макет */
+.uma-phone {
+  --pw: calc(200 * var(--u));
+  width: var(--pw); aspect-ratio: 390 / 844; flex: none;
+  padding: calc(3 * var(--u)); border: 1px solid var(--line); border-radius: calc(24 * var(--u));
+  background: var(--up-ph, #0b0b0b);
+}
+.uma-phone__screen { height: 100%; overflow: hidden; border-radius: calc(21 * var(--u)); background: #fbfbfb; }
+.uma-phone__screen img { display: block; width: 100%; height: auto; max-width: none; will-change: transform; }
+
+@media (min-width: 768px) {
+  .uma-project__shot > .uma-project__figure,
+  .uma-project__row > .uma-project__figure,
+  .uma-project__mock > .uma-project__figure { aspect-ratio: var(--crop, 2 / 1); }
+  .uma-project__row { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+  .uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
+  /* кадр не на все 12 колонок: span задаёт ширину в колонках сетки */
+  .uma-project__shot { display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }
+  .uma-project__shot > .uma-project__figure { grid-column: span var(--span, 12); }
+  .uma-project__mock { grid-template-columns: 1fr 1fr; align-items: center; }
+  .uma-project__mock.is-right .uma-phone { order: 2; }
+  .uma-project__mock > .uma-project__figure { aspect-ratio: 908 / 1314; }
+  .uma-project__clip > .uma-project__video { aspect-ratio: var(--crop, 2 / 1) !important; }
+  .uma-phone { --pw: calc(454 * var(--u)); padding: calc(5 * var(--u)); border-radius: calc(46 * var(--u)); }
+  .uma-phone__screen { border-radius: calc(41 * var(--u)); }
+}
