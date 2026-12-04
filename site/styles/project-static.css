@@ -532,9 +532,10 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
    Кегль и воздух сняты с макета: 27 на 1920, отступ сверху — шаг «текст → содержимое». */
 .uma-project p.uma-project__line { font-family: 'Forum', Georgia, serif; font-weight: 400;
   font-size: calc(20 * var(--u)); line-height: 1.35; letter-spacing: .005em;
-  margin: var(--up-inner) 0 calc(28 * var(--u)); max-width: 30em; }
+  /* сверху — шаг «текст → содержимое»; на десктопе снизу мелкий шаг внутри блока (51) */
+  margin: var(--up-inner) 0; max-width: 30em; }
 @media (min-width: 768px) {
-  .uma-project p.uma-project__line { font-size: calc(27 * var(--u)); margin-bottom: calc(48 * var(--u)); }
+  .uma-project p.uma-project__line { font-size: calc(27 * var(--u)); margin-bottom: calc(51.2 * var(--u)); }
 }
 
 .uma-project__shot, .uma-project__row, .uma-project__mock, .uma-project__clip { margin-top: var(--up-gap); }
