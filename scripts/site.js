@@ -245,7 +245,11 @@
   function reveal(root) {
     // что появляется: прямые части каждого блока (кроме первого экрана), колонки подвала
     // root — новый кейс в «книге»: появляются только его блоки, наблюдение начинается сразу
-    var items = $$(root ? '.uma-project > :not(.uma-project__section), .uma-project__section > *' : 'main > section:not(.hero) > *, .cs-sheet > :not(.cs-sec):not(.cs-cover), .cs-sec > *, .uma-project > :not(.uma-project__section), .uma-project__section > *, .about__photos > img, .lab__it, .svc, .cta__act > *, .about__act > *, .ft > *', root)
+    // внутри блоков кейса появляется каждый кадр и мокап по очереди, а не блок целиком
+    var INNER = '.uma-project__row > *, .uma-project__pair > *, .uma-project__mock > *, '
+      + '.uma-project__phones > *, .uma-project__screens > *, .uma-project__show > *';
+    var items = $$(root ? '.uma-project > :not(.uma-project__section), .uma-project__section > *, ' + INNER
+      : 'main > section:not(.hero) > *, .cs-sheet > :not(.cs-sec):not(.cs-cover), .cs-sec > *, .uma-project > :not(.uma-project__section), .uma-project__section > *, ' + INNER + ', .about__photos > img, .lab__it, .svc, .cta__act > *, .about__act > *, .ft > *', root)
       .filter(function (el) { return !el.matches('.projects__list, .lab__grid, .about__photos, .about__act, .cta__act'); });
     items.forEach(function (el) { el.classList.add('rv'); });
     // мобилка, услуги: выезжают слева, по очереди
