@@ -149,7 +149,7 @@
 }@media (max-width: 767px){html #sos-page .ftm__row.is-head .ftm__v{ white-space: nowrap; } }@media (max-width: 767px){html #sos-page .ftm__city{ white-space: nowrap; }html #sos-page .ftm__row.is-head .ftm__k::after{ top: .25em; bottom: .25em; height: auto; background: var(--line); }html #sos-page .ftm__row.is-head{ align-items: start; }
 }@media (max-width: 767px){html #sos-page .ftm__row.is-head .ftm__k::after{ content: none; } }html.has-sbar{ scrollbar-width: none; }html.has-sbar::-webkit-scrollbar{ display: none; }html #sos-page .sbar{ position: fixed; top: 0; right: 0; bottom: 0; width: 1px; z-index: 40; pointer-events: none; }html #sos-page .sbar__t{ position: absolute; top: 0; right: 0; width: 1px; height: 100%; background: var(--txt); opacity: .6;
   transform-origin: 50% 0; transform: scaleY(0); will-change: transform; transition: opacity .3s ease; }@media (hover: none), (pointer: coarse){html #sos-page .sbar__t{ opacity: 0; }html #sos-page .sbar.is-act .sbar__t{ opacity: .5; }
-}
+}html #sos-page video::-webkit-media-controls,html #sos-page video::-webkit-media-controls-enclosure,html #sos-page video::-webkit-media-controls-panel{ display: none !important; -webkit-appearance: none; }html #sos-page video::-webkit-media-controls-start-playback-button{ display: none !important; -webkit-appearance: none; }html #sos-page video::-internal-media-controls-overlay-cast-button{ display: none !important; }
 </style>
 <style>html #sos-page .cs{
   --pad: 16px;
@@ -558,37 +558,12 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
   }
 
   /* ---------------- появление при прокрутке ---------------- */
-  // кейс на телефоне: длинный текст свёрнут до нескольких строк, «Подробнее» раскрывает его.
-  // Кнопка видна, только если текст правда не помещается (или под ней спрятано «Проект / Задачи»).
+  // кейс на телефоне: текст виден целиком. Сворачивания под «+» на сайте нет —
+  // остался только снос старых классов, если страница пришла из кеша со свёрнутым текстом.
   function caseMore(root) {
     var boxes = $$('.uma-project__intro, .uma-project__head', root);
     if (!boxes.length) return;
-    var mq = matchMedia('(max-width: 767px)');
-    var check = function () {
-      boxes.forEach(function (b) {
-        if (b.classList.contains('is-open')) return;
-        // правило: текст длиннее 4 строк сворачивается целиком под «+» (заголовок виден всегда); 4 строки и меньше — виден, без «+»
-        var t = b.querySelector('.is-m-only.uma-project__aside') || b.querySelector('.uma-project__cols, .uma-project__aside');
-        var full = b.closest && b.closest('.is-palette');   // текст палитры на телефоне всегда целиком
-        b.classList.remove('is-clamped');
-        if (!mq.matches || full || !t) return;
-        var lh = parseFloat(getComputedStyle(t.querySelector('p') || t).lineHeight) || 20;
-        b.classList.toggle('is-clamped', t.scrollHeight > lh * 4 + 2);
-      });
-    };
-    boxes.forEach(function (b) {
-      var btn = b.querySelector('.uma-project__more');
-      if (btn) btn.addEventListener('click', function () {
-        var open = !b.classList.contains('is-open');
-        b.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        var sp = btn.querySelector('span');
-        if (sp) { if (!btn.dataset.label) btn.dataset.label = sp.textContent; sp.textContent = open ? 'Свернуть' : btn.dataset.label; }
-        if (!open) check();
-      });
-    });
-    check();
-    addEventListener('resize', check);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+    boxes.forEach(function (b) { b.classList.remove('is-clamped'); b.classList.remove('is-open'); });
   }
   // образцы шрифтов на телефоне («Aa Bb Cc») — как картинка: ровно во всю ширину колонки, каким бы ни был шрифт
   function fitSamples(root) {
