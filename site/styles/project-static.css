@@ -720,26 +720,23 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
    держится на любой ширине. На телефоне всё перестраивается в столбец. */
 .uma-project__show { margin-top: var(--up-gap); background: var(--up-panel);
   display: grid; grid-template-columns: 1fr; gap: calc(16 * var(--u)); padding: calc(24 * var(--u)); }
+/* на телефоне мокапы идут друг под другом, у кадра десктопа своя пропорция */
+.uma-project__show > .uma-project__figure.is-frame { aspect-ratio: 16 / 10; }
 .uma-project__show > .uma-project__figure { margin: 0; }
 .uma-project__show .uma-phone { justify-self: center; }
 
 @media (min-width: 768px) {
-  /* экраны десктопа слегка выходят за верхний и нижний край подложки, как в шаблоне */
-  /* экраны десктопа заметно выходят за верхний и нижний край подложки */
-  .uma-project__show { display: block; position: relative; aspect-ratio: 1544 / 720; padding: 0; overflow: hidden; }
-  .uma-project__show > .uma-project__figure.is-frame { position: absolute; left: 6.64%; width: 45.47%; aspect-ratio: 16 / 10; }
-  .uma-project__show > .is-s1 { top: -13.89%; }
-  .uma-project__show > .is-s2 { top: 52.92%; }
-  /* группа телефонов стоит по центру свободного поля, поля слева и справа равны */
-  .uma-project__show .uma-phone { position: absolute; --pw: 12.63%; width: 12.63%; }
-  .uma-project__show .is-p1 { left: 62.98%; top: 8.37%; }
-  .uma-project__show .is-p2 { left: 80.80%; top: 34.76%; }
+  /* витрина по шаблону: мокап десктопа, телефон стоит рядом и заходит на его правый нижний угол */
+  .uma-project__show { display: block; position: relative; aspect-ratio: 1109 / 644; padding: 0; overflow: hidden; }
+  .uma-project__show > .uma-project__figure.is-frame {
+    position: absolute; left: 15.24%; top: 13.51%; width: 59.60%; aspect-ratio: 16 / 10; }
+  .uma-project__show .uma-phone { position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }
   /* размеры рамки телефона считаются от его ширины, а она здесь в процентах блока */
-  .uma-project__show .uma-phone { border-radius: calc(195 * var(--u) * .158); padding: calc(195 * var(--u) * .043); }
-  .uma-project__show .uma-phone__screen { border-radius: calc(195 * var(--u) * .118); }
-  .uma-project__show .uma-phone__island { top: calc(195 * var(--u) * .017); width: calc(195 * var(--u) * .293);
-    height: calc(195 * var(--u) * .0845); border-radius: calc(195 * var(--u) * .0423); }
-  .uma-project__show .uma-phone__btn { width: calc(195 * var(--u) * .009); }
-  .uma-project__show .uma-phone__btn.is-l { left: calc(195 * var(--u) * -.007); }
-  .uma-project__show .uma-phone__btn.is-r { right: calc(195 * var(--u) * -.007); }
+  .uma-project__show .uma-phone { border-radius: calc(253 * var(--u) * .158); padding: calc(253 * var(--u) * .043); }
+  .uma-project__show .uma-phone__screen { border-radius: calc(253 * var(--u) * .118); }
+  .uma-project__show .uma-phone__island { top: calc(253 * var(--u) * .017); width: calc(253 * var(--u) * .293);
+    height: calc(253 * var(--u) * .0845); border-radius: calc(253 * var(--u) * .0423); }
+  .uma-project__show .uma-phone__btn { width: calc(253 * var(--u) * .009); }
+  .uma-project__show .uma-phone__btn.is-l { left: calc(253 * var(--u) * -.007); }
+  .uma-project__show .uma-phone__btn.is-r { right: calc(253 * var(--u) * -.007); }
 }

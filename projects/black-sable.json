@@ -69,10 +69,6 @@
       "type": "showcase",
       "screens": [
         {
-          "image": "img/projects/black-sable/desk-catalog-1600.webp",
-          "alt": "Каталог Black Sable на десктопе"
-        },
-        {
           "image": "img/projects/black-sable/desk-product-1600.webp",
           "alt": "Карточка товара Black Sable на десктопе"
         }
@@ -81,10 +77,6 @@
         {
           "image": "img/projects/black-sable/screen-catalog-top-780.webp",
           "alt": "Каталог Black Sable на телефоне"
-        },
-        {
-          "image": "img/projects/black-sable/screen-product-top-780.webp",
-          "alt": "Карточка товара Black Sable на телефоне"
         }
       ]
     },
