@@ -203,3 +203,11 @@ html.has-sbar::-webkit-scrollbar { display: none; }
   .sbar__t { opacity: 0; }
   .sbar.is-act .sbar__t { opacity: .5; }
 }
+
+/* Видео на сайте — часть картинки, а не плеер: ни кнопки запуска, ни полосы прокрутки.
+   iOS в режиме энергосбережения сам рисует большую кнопку поверх кадра — убираем и её. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-internal-media-controls-overlay-cast-button { display: none !important; }

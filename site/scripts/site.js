@@ -218,37 +218,12 @@
   }
 
   /* ---------------- появление при прокрутке ---------------- */
-  // кейс на телефоне: длинный текст свёрнут до нескольких строк, «Подробнее» раскрывает его.
-  // Кнопка видна, только если текст правда не помещается (или под ней спрятано «Проект / Задачи»).
+  // кейс на телефоне: текст виден целиком. Сворачивания под «+» на сайте нет —
+  // остался только снос старых классов, если страница пришла из кеша со свёрнутым текстом.
   function caseMore(root) {
     var boxes = $$('.uma-project__intro, .uma-project__head', root);
     if (!boxes.length) return;
-    var mq = matchMedia('(max-width: 767px)');
-    var check = function () {
-      boxes.forEach(function (b) {
-        if (b.classList.contains('is-open')) return;
-        // правило: текст длиннее 4 строк сворачивается целиком под «+» (заголовок виден всегда); 4 строки и меньше — виден, без «+»
-        var t = b.querySelector('.is-m-only.uma-project__aside') || b.querySelector('.uma-project__cols, .uma-project__aside');
-        var full = b.closest && b.closest('.is-palette');   // текст палитры на телефоне всегда целиком
-        b.classList.remove('is-clamped');
-        if (!mq.matches || full || !t) return;
-        var lh = parseFloat(getComputedStyle(t.querySelector('p') || t).lineHeight) || 20;
-        b.classList.toggle('is-clamped', t.scrollHeight > lh * 4 + 2);
-      });
-    };
-    boxes.forEach(function (b) {
-      var btn = b.querySelector('.uma-project__more');
-      if (btn) btn.addEventListener('click', function () {
-        var open = !b.classList.contains('is-open');
-        b.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        var sp = btn.querySelector('span');
-        if (sp) { if (!btn.dataset.label) btn.dataset.label = sp.textContent; sp.textContent = open ? 'Свернуть' : btn.dataset.label; }
-        if (!open) check();
-      });
-    });
-    check();
-    addEventListener('resize', check);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+    boxes.forEach(function (b) { b.classList.remove('is-clamped'); b.classList.remove('is-open'); });
   }
   // образцы шрифтов на телефоне («Aa Bb Cc») — как картинка: ровно во всю ширину колонки, каким бы ни был шрифт
   function fitSamples(root) {

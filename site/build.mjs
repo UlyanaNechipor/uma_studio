@@ -293,7 +293,7 @@ function projectFigure(slug, im, cls = '') {
 function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
   const inner = sc.video
-    ? `<video data-video muted loop playsinline preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
+    ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
       ` data-src="${esc(sc.video)}"${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
     : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
@@ -302,7 +302,7 @@ function phoneMock(slug, sc, label = '') {
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)
-const moreBtn = (label) => `<button class="uma-project__more" type="button" aria-expanded="false"><span>${esc(label)}</span><i aria-hidden="true"></i></button>`;
+// текст кейса на телефоне виден целиком: сворачивания под «+» на сайте больше нет
 const turnAttr = (x, label) => (x.slug && inBook(x.slug) ? `data-case="${esc(x.slug)}" data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}"` : x.url && x.url !== '#' && x.url !== soon.url ? `data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}" data-turn-page="${esc(x.title.toLowerCase().replace(/\s+/g, '-'))}"` : '');
 /* Видео-обложка кейса: во всю ширину экрана, без звука, по кругу.
    Файл подгружается, только когда блок подходит к экрану (см. video() в site.js), до этого виден постер. */
@@ -311,7 +311,7 @@ function projectVideo(v) {
   const ratio = v.w && v.h ? ` style="aspect-ratio:${v.w} / ${v.h}"` : '';
   return `<figure class="uma-project__video${v.mobile ? ' has-m' : ''}"${ratio}>` +
     // ролик-обложка стоит на первом экране, поэтому грузится сразу вместе со страницей
-    `<video data-video muted loop playsinline preload="auto"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
+    `<video data-video muted loop playsinline autoplay preload="auto"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
     ` data-src="${esc(v.src)}"${v.mobile ? ` data-src-m="${esc(v.mobile)}"` : ''}` +
     `${v.mobilePoster ? ` data-poster-m="${esc(v.mobilePoster)}"` : ''}` +
     `${v.alt ? ` aria-label="${esc(v.alt)}"` : ''}></video></figure>`;
@@ -330,7 +330,7 @@ function projectPage(d) {
     (d.intro.columns.filter((c) => c.length).length === 1
       ? d.intro.columns.filter((c) => c.length).map((col) => `<div class="uma-project__col is-single at-${d.intro.at || 10}">${col.map(para).join('')}</div>`).join('')
       : d.intro.columns.map((col) => `<div class="uma-project__col">${col.map(para).join('')}</div>`).join('')) + '</div>' +
-    moreBtn('Подробнее о проекте') + '</section>';
+    '</section>';
   const total = (d.sections || []).filter((x) => x.title).length; let num = 0;
   for (const sec of d.sections || []) {
     // две картинки рядом, без заголовка и текста
@@ -351,7 +351,7 @@ function projectPage(d) {
     // два экрана десктопной версии рядом
     if (sec.layout === 'showcase') {
       const frame = (im, i) => (im.video
-        ? `<figure class="uma-project__figure is-frame is-s${i + 1}"><video data-video muted loop playsinline preload="none"` +
+        ? `<figure class="uma-project__figure is-frame is-s${i + 1}"><video data-video muted loop playsinline autoplay preload="none"` +
           `${im.poster ? ` poster="${esc(im.poster)}"` : ''} data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
         : `<figure class="uma-project__figure is-frame is-s${i + 1}">${img(im.src, im.alt, '', false, '(max-width: 767px) 92vw, 46vw')}</figure>`);
       m += '<section class="uma-project__show">' + sec.screens.map(frame).join('') +
@@ -361,7 +361,7 @@ function projectPage(d) {
     if (sec.layout === 'screens') {
       m += `<section class="uma-project__screens">` + sec.images.map((im) => (im.video
         ? `<figure class="uma-project__figure is-frame"${im.w && im.h ? ` style="aspect-ratio:${im.w} / ${im.h}"` : ''}>` +
-          `<video data-video muted loop playsinline preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
+          `<video data-video muted loop playsinline autoplay preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
           ` data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
         : projectFigure(s, im))).join('') + '</section>'; continue;
     }
@@ -382,7 +382,7 @@ function projectPage(d) {
         ? `<div class="uma-project__cols${fontsM ? ' is-d-only' : ''}"${gap}>${sec.columns.map((col) => `<div class="uma-project__col">${col.map(para).join('')}</div>`).join('')}</div>`
         : `<div class="uma-project__aside at-${sec.at || 10}${fontsM ? ' is-d-only' : ''}"${gap}>${sec.columns[0].map(para).join('')}</div>`) +   // at: 10 — средний текст, 11 — мало текста
       (mText ? `<div class="uma-project__aside is-m-only">${mText.map(para).join('')}</div>` : '') +
-      ((sec.columns || mText) && !sec.palette ? moreBtn('Подробнее') : '') + '</div>';
+      '</div>';
     // палитра: плашки с HEX и «Aa»
     // палитра: у цветов с названием — квадрат в рамке: (01), название, HEX (рамка держит светлые цвета на светлой теме)
     if (sec.palette && sec.palette.some((c) => c.name)) m += `<ul class="uma-project__palette is-framed" style="--n:${sec.palette.length}${sec.paletteFont ? `;font-family:'${esc(sec.paletteFont)}',var(--f-sans)` : ''}">` +
