@@ -112,14 +112,16 @@ html.js .hero__aside.is-in { clip-path: inset(0); }
 .lab__title .fl-line { margin-inline: auto; }
 
 /* ---------- появление при прокрутке ---------- */
-html.js .rv { opacity: 0; transform: translate3d(var(--rv-x, 0px), var(--rv-y, var(--m-shift)), 0); }
+/* сдвиг задаётся отдельным свойством translate, а не transform: иначе появление спорит
+   с собственным transform элемента (мокапы в ряду стоят на своих местах через translate(-50%,-50%)) */
+html.js .rv { opacity: 0; translate: var(--rv-x, 0px) var(--rv-y, var(--m-shift)); }
 html.js .rv.is-in {
-  opacity: 1; transform: none;
-  transition: opacity calc(var(--m-reveal) * .75) ease var(--rv-d, 0s), transform var(--m-reveal) var(--m-out) var(--rv-d, 0s);
+  opacity: 1; translate: none;
+  transition: opacity calc(var(--m-reveal) * .75) ease var(--rv-d, 0s), translate var(--m-reveal) var(--m-out) var(--rv-d, 0s);
 }
 
 /* всё движение выключено (MOTION_REDUCED = 'off') */
-html.rm-off.js .rv, html.rm-off.js [data-intro] { opacity: 1 !important; transform: none !important; }
+html.rm-off.js .rv, html.rm-off.js [data-intro] { opacity: 1 !important; transform: none !important; translate: none !important; }
 html.rm-off .hg__frame, html.rm-off .hero__aside { clip-path: none !important; }
 html.rm-off .hg__slide img { transform: none !important; }
 
@@ -181,7 +183,7 @@ html.rm-off .prow--card::before, html.rm-off .ft::before { transform: none !impo
 /* ---------- спокойный режим (MOTION_REDUCED = 'soft', по умолчанию) ----------
    Для тех, у кого в системе включено «Уменьшение движения»: всё так же проявляется по очереди,
    прелоадер и галерея на месте, но ничего не едет, не летит и не приближается — только тает. */
-html.rm.js .rv, html.rm.js [data-intro], html.rm.js .prow--rv, html.rm.js .prow__it { transform: none !important; }
+html.rm.js .rv, html.rm.js [data-intro], html.rm.js .prow--rv, html.rm.js .prow__it { transform: none !important; translate: none !important; }
 html.rm.js .hd__link, html.rm.js .hd__theme { translate: none !important; }
 html.rm.js .hg__frame { clip-path: none; opacity: 0; transition: opacity 1s ease; }
 html.rm.js .hg.is-in .hg__frame { opacity: 1; }
@@ -244,7 +246,7 @@ html.pt-case.pt-go main { transition: transform 1.1s var(--m-out) .1s; }
   transition: transform .85s var(--m-turn);
 }
 .bk-sheet.is-on { transform: translate3d(0, 0, 0); }
-.bk-sheet .rv { opacity: 1 !important; transform: none !important; }
+.bk-sheet .rv { opacity: 1 !important; transform: none !important; translate: none !important; }
 /* текущий кейс чуть уходит вверх под листом — без затемнения и тени (фейды на сайте не используем) */
 html.bk-out main { transform: translate3d(0, -8vh, 0); transition: transform .85s var(--m-turn); }
 html.bk-out .bk-sheet main { transform: none; transition: none; }
