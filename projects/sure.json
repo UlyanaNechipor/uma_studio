@@ -60,10 +60,12 @@
     {
       "type": "clip",
       "crop": "16 / 9",
-      "crop_mobile": "16 / 9",
+      "crop_mobile": "4 / 5",
       "video": {
         "src": "img/projects/sure/palette.mp4",
         "poster": "img/projects/sure/palette-poster.webp",
+        "mobile": "img/projects/sure/palette-v.mp4",
+        "mobilePoster": "img/projects/sure/palette-poster-v.webp",
         "w": 1920,
         "h": 1080,
         "alt": "Палитра SURE: цвета, значения и шкала нейтральных оттенков"
