@@ -6,7 +6,7 @@
     "poster": "img/projects/black-sable/film-poster.webp",
     "w": 1920,
     "h": 1080,
-    "mobile": "img/projects/black-sable/hero-v.mp4",
+    "mobile": "img/projects/black-sable/film-v.mp4",
     "mobilePoster": "img/projects/black-sable/film-poster-v.webp",
     "alt": "Ролик кейса Black Sable"
   },
@@ -19,9 +19,10 @@
     {
       "type": "shot",
       "crop": "2 / 1",
-      "crop_mobile": "1 / 1",
+      "crop_mobile": "2 / 3",
       "image": {
         "image": "img/projects/black-sable/shot-hands-1920.webp",
+        "mobile": "img/projects/black-sable/shot-cape-m-1560.webp",
         "alt": "Кампейн Black Sable"
       }
     },
@@ -34,9 +35,10 @@
     {
       "type": "shot",
       "crop": "2 / 1",
-      "crop_mobile": "1 / 1",
+      "crop_mobile": "2 / 3",
       "image": {
         "image": "img/projects/black-sable/shot-knit-1920.webp",
+        "mobile": "img/projects/black-sable/shot-collar-m-1560.webp",
         "alt": "Кампейн Black Sable"
       }
     },
