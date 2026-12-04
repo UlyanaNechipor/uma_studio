@@ -89,9 +89,10 @@
     {
       "type": "shot",
       "crop": "1544 / 920",
-      "crop_mobile": "4 / 3",
+      "crop_mobile": "3 / 4",
       "image": {
         "image": "img/projects/black-sable/typo-3088.webp",
+        "mobile": "img/projects/black-sable/typo-m-1560.webp",
         "alt": "Типографика Black Sable: шрифт витрины и карточки товара"
       }
     },
