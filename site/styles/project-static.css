@@ -630,6 +630,22 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__phones { margin-top: var(--up-gap); background: var(--up-panel);
   display: grid; grid-template-columns: 1fr; justify-items: center;
   gap: calc(32 * var(--u)); padding: calc(40 * var(--u)) var(--up-pad); }
+/* на телефоне три мокапа стоят рядом: средний целиком и крупнее, крайние меньше и уходят за края подложки */
+@media (max-width: 767px) {
+  .uma-project__phones {
+    display: block; position: relative; overflow: hidden; padding: 0;
+    aspect-ratio: 1109 / 917;
+    --pw-mid: calc((100vw - 2 * var(--up-pad)) * .315);
+  }
+  .uma-project__phones .uma-phone {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    --pw: calc(var(--pw-mid) * .856);
+  }
+  .uma-project__phones .uma-phone:nth-of-type(1) { left: 7%; }
+  .uma-project__phones .uma-phone:nth-of-type(2) { left: 50%; --pw: var(--pw-mid); }
+  .uma-project__phones .uma-phone:nth-of-type(3) { left: 92.7%; }
+}
+
 @media (min-width: 768px) {
   .uma-project__screens { grid-template-columns: 1fr 1fr; }
   .uma-project__screens > :only-child { grid-column: 1 / -1; }
