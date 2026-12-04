@@ -234,10 +234,20 @@
   "h": 1688,
   "w": 780
  },
+ "img/projects/black-sable/shot-cape-m-1560.webp": {
+  "alpha": false,
+  "h": 2338,
+  "w": 1560
+ },
  "img/projects/black-sable/shot-chair-1281.webp": {
   "alpha": false,
   "h": 1920,
   "w": 1281
+ },
+ "img/projects/black-sable/shot-collar-m-1560.webp": {
+  "alpha": false,
+  "h": 2338,
+  "w": 1560
  },
  "img/projects/black-sable/shot-hands-1920.webp": {
   "alpha": false,
