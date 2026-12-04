@@ -368,7 +368,10 @@ function projectPage(d) {
     // телефоны в ряд на светлой подложке
     if (sec.layout === 'phones') { m += `<section class="uma-project__phones" style="--n:${sec.screens.length}">${sec.screens.map((sc) => phoneMock(s, sc)).join('')}</section>`; continue; }
     // ролик внутри кейса
-    if (sec.layout === 'clip') { m += `<section class="uma-project__clip">${projectVideo(sec.video)}</section>`; continue; }
+    if (sec.layout === 'clip') {
+      const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : ''].filter(Boolean);
+      m += `<section class="uma-project__clip"${st.length ? ` style="${st.join(';')}"` : ''}>${projectVideo(sec.video)}</section>`; continue;
+    }
     const gap = sec.gap ? ` style="--up-pgap:${sec.gap}px"` : '';
     num++;
     // на телефоне: у шрифтов описания собраны под образцами в один текст (вместе с текстом раздела) и свёрнуты под «Подробнее»;
@@ -480,7 +483,7 @@ function loadProject(file) {
     // телефоны в ряд на светлой подложке
     if (x.type === 'phones') return { layout: 'phones', screens: (x.screens || []).map(screenOf).filter(Boolean) };
     // ролик внутри кейса (не обложка)
-    if (x.type === 'clip') return { layout: 'clip', video: x.video, label: x.label || '' };
+    if (x.type === 'clip') return { layout: 'clip', video: x.video, label: x.label || '', crop: x.crop || '', cropM: x.crop_mobile || '' };
     const cols = [x.text, x.text2].filter((t) => String(t || '').trim()).map(textCol);
     const sec = { title: x.title };
     if (cols.length) { sec.columns = cols; sec.layout = cols.length > 1 ? 'split' : 'side'; sec.at = +x.at || 10; }

@@ -259,11 +259,6 @@
   "h": 1840,
   "w": 3088
  },
- "img/projects/black-sable/typo-m-1560.webp": {
-  "alpha": false,
-  "h": 2080,
-  "w": 1560
- },
  "img/projects/kara-fox/contacts-2-3600.webp": {
   "alpha": false,
   "h": 2095,
@@ -383,6 +378,11 @@
   "alpha": false,
   "h": 1616,
   "w": 2906
+ },
+ "img/projects/sure/palette-poster.webp": {
+  "alpha": false,
+  "h": 1080,
+  "w": 1920
  },
  "img/projects/sure/product-3600.webp": {
   "alpha": false,
