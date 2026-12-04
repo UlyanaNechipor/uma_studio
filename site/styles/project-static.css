@@ -528,6 +528,15 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 /* ---------- лента кадров кейса: кадр во всю ширину, ряд кадров, живой мокап, ролик ----------
    Шаг между кадрами — 16 на 1920 (как промежуток сетки), от текста к ленте и обратно — шаг раздела.
    Пропорция кадра задаётся в projects/*.json полем crop; картинка обрезается по центру. */
+/* Строка антиквой перед кадром: стоит по левому краю материалов, набрана Forum.
+   Кегль и воздух сняты с макета: 27 на 1920, отступ сверху — шаг «текст → содержимое». */
+.uma-project p.uma-project__line { font-family: 'Forum', Georgia, serif; font-weight: 400;
+  font-size: calc(20 * var(--u)); line-height: 1.35; letter-spacing: .005em;
+  margin: var(--up-inner) 0 calc(28 * var(--u)); max-width: 30em; }
+@media (min-width: 768px) {
+  .uma-project p.uma-project__line { font-size: calc(27 * var(--u)); margin-bottom: calc(48 * var(--u)); }
+}
+
 .uma-project__shot, .uma-project__row, .uma-project__mock, .uma-project__clip { margin-top: var(--up-gap); }
 .uma-project__intro + .uma-project__shot,
 .uma-project__intro + .uma-project__row,
@@ -664,7 +673,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   /* материалы кейса стоят на колонку уже текста: с 2-й по 11-ю */
   .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row, .uma-project__mock,
     .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__show,
-    .uma-project__pair) {
+    .uma-project__pair, .uma-project__line) {
     margin-left: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
     margin-right: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
   }
