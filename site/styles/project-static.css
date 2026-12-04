@@ -715,28 +715,26 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__screens > .uma-project__figure.is-frame { max-width: calc(1200 * var(--u)); justify-self: center; width: 100%; }
 }
 
-/* ---------- витрина: два экрана десктопа и два телефона на подложке ----------
-   Координаты сняты с шаблона (блок 1544 × 998) и записаны в долях, поэтому раскладка
-   держится на любой ширине. На телефоне всё перестраивается в столбец. */
+/* ---------- витрина: мокап десктопа и телефон на подложке ----------
+   Координаты сняты с шаблона (блок 1109 × 644) и записаны в долях, поэтому раскладка
+   держится на любой ширине — на телефоне она такая же, как на десктопе, только мельче.
+   --pwpx — ширина мокапа телефона в пикселях: от неё считаются поля, скругления и островок. */
 .uma-project__show { margin-top: var(--up-gap); background: var(--up-panel);
-  display: grid; grid-template-columns: 1fr; gap: calc(16 * var(--u)); padding: calc(24 * var(--u)); }
-/* на телефоне мокапы идут друг под другом, у кадра десктопа своя пропорция */
-.uma-project__show > .uma-project__figure.is-frame { aspect-ratio: 16 / 10; }
+  display: block; position: relative; aspect-ratio: 1109 / 644; overflow: hidden;
+  --pwpx: calc((100vw - 2 * var(--up-pad)) * .1641); }
 .uma-project__show > .uma-project__figure { margin: 0; }
-.uma-project__show .uma-phone { justify-self: center; }
+.uma-project__show > .uma-project__figure.is-frame {
+  position: absolute; left: 15.24%; top: 13.51%; width: 59.60%; aspect-ratio: 16 / 10; }
+.uma-project__show .uma-phone { position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }
+.uma-project__show .uma-phone { border-radius: calc(var(--pwpx) * .158); padding: calc(var(--pwpx) * .043); }
+.uma-project__show .uma-phone__screen { border-radius: calc(var(--pwpx) * .118); }
+.uma-project__show .uma-phone__island { top: calc(var(--pwpx) * .017); width: calc(var(--pwpx) * .293);
+  height: calc(var(--pwpx) * .0845); border-radius: calc(var(--pwpx) * .0423); }
+.uma-project__show .uma-phone__btn { width: calc(var(--pwpx) * .009); }
+.uma-project__show .uma-phone__btn.is-l { left: calc(var(--pwpx) * -.007); }
+.uma-project__show .uma-phone__btn.is-r { right: calc(var(--pwpx) * -.007); }
 
 @media (min-width: 768px) {
-  /* витрина по шаблону: мокап десктопа, телефон стоит рядом и заходит на его правый нижний угол */
-  .uma-project__show { display: block; position: relative; aspect-ratio: 1109 / 644; padding: 0; overflow: hidden; }
-  .uma-project__show > .uma-project__figure.is-frame {
-    position: absolute; left: 15.24%; top: 13.51%; width: 59.60%; aspect-ratio: 16 / 10; }
-  .uma-project__show .uma-phone { position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }
-  /* размеры рамки телефона считаются от его ширины, а она здесь в процентах блока */
-  .uma-project__show .uma-phone { border-radius: calc(253 * var(--u) * .158); padding: calc(253 * var(--u) * .043); }
-  .uma-project__show .uma-phone__screen { border-radius: calc(253 * var(--u) * .118); }
-  .uma-project__show .uma-phone__island { top: calc(253 * var(--u) * .017); width: calc(253 * var(--u) * .293);
-    height: calc(253 * var(--u) * .0845); border-radius: calc(253 * var(--u) * .0423); }
-  .uma-project__show .uma-phone__btn { width: calc(253 * var(--u) * .009); }
-  .uma-project__show .uma-phone__btn.is-l { left: calc(253 * var(--u) * -.007); }
-  .uma-project__show .uma-phone__btn.is-r { right: calc(253 * var(--u) * -.007); }
+  /* на десктопе блок занимает колонки со 2-й по 11-ю, поэтому ширина телефона — 253 px макета */
+  .uma-project__show { --pwpx: calc(253 * var(--u)); }
 }
