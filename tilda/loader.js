@@ -132,6 +132,7 @@
     timeout(Promise.all(waits), 4000).catch(function () {}).then(function () {
       var scripts = [];
       Array.prototype.slice.call(body.content.querySelectorAll('script')).forEach(function (s) { scripts.push(s); s.parentNode.removeChild(s); });
+      mount.textContent = '';          // убираем текст для поисковика — дальше его место занимает сама страница
       mount.appendChild(body.content);
       html.classList.remove('sos-wait');
       scripts.forEach(function (o) {

@@ -161,9 +161,52 @@ fetch('https://raw.githubusercontent.com/'+R+'/main/tilda/loader.js',{cache:'no-
     '     Код сайта и самого загрузчика берётся из github.com/UlyanaNechipor/uma_studio — эту вставку менять не нужно. -->\n' +
     `<style>html.sos-wait,html.sos-wait body{background:${bg.dark.bg}!important}html.sos-wait.light-theme,html.sos-wait.light-theme body{background:${bg.light.bg}!important}html.sos-wait #allrecords{visibility:hidden}</style>\n` +
     '<script>' + boot + '</script>\n');
+  /* Внутрь блока кладётся тот же текст, что потом покажет сайт: заголовок, вводные строки,
+     ссылки на кейсы. Поисковику он виден сразу, без выполнения скриптов, а загрузчик очищает
+     блок перед тем, как вставить настоящую страницу, поэтому человек видит ровно одну версию. */
+  const esc2 = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const flat = (s) => esc2(String(s || '').replace(/\s*\n\s*/g, ' ').trim());
+  const plain = (md) => flat(String(md || '').replace(/^#+\s*/gm, '').replace(/\*\*/g, ''));
+  const readJson = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+  const home = readJson('content/home.json');
+
+  function skeleton(name) {
+    const L = [];
+    if (name === 'index') {
+      L.push(`<h1>${flat([].concat(home.hero.title).join(' '))}</h1>`);
+      L.push(`<p>${flat(home.hero.lead)}</p>`);
+      L.push(`<h2>${flat(home.projects.title)}</h2>`, '<ul>');
+      for (const p of home.projects.items) {
+        if (!p.url) continue;
+        L.push(`<li><a href="${esc2(p.url)}">${flat(p.name)} — ${flat(p.type)}, ${flat(p.year)}</a></li>`);
+      }
+      L.push('</ul>');
+      L.push(`<h2>${flat([].concat(home.about.title).join(' '))}</h2>`, `<p>${flat(home.about.lead)}</p>`);
+      if (home.services && home.services.items) {
+        for (const s of home.services.items) L.push(`<h3>${flat(s.title)}</h3><p>${flat(s.text)}</p>`);
+      }
+      return L.join('\n  ');
+    }
+    // страница кейса: заголовок проекта, вводный текст и заголовки разделов
+    const slug = name.replace(/-case$/, '');
+    const file = join(root, `projects/${slug}.json`);
+    if (!existsSync(file)) return '';
+    const d = readJson(`projects/${slug}.json`);
+    L.push(`<h1>${flat(d.title)}</h1>`);
+    if (d.lead) L.push(`<p>${plain(d.lead)}</p>`);
+    if (d.intro && d.intro.text) L.push(`<p>${plain(d.intro.text)}</p>`);
+    for (const sec of d.sections || []) {
+      if (sec.title) L.push(`<h2>${flat(sec.title)}</h2>`);
+      if (sec.text) L.push(`<p>${plain(sec.text)}</p>`);
+    }
+    return L.join('\n  ');
+  }
+
   for (const f of readdirSync(dist).filter((f) => f.endsWith('.html'))) {
     const name = f.replace(/\.html$/, '');
-    writeFileSync(join(root, `tilda/sos-page-${name}.html`), `<div id="sos-page" data-page="${name}"></div>\n`);
+    const inner = skeleton(name);
+    writeFileSync(join(root, `tilda/sos-page-${name}.html`),
+      `<div id="sos-page" data-page="${name}">${inner ? '\n  ' + inner + '\n' : ''}</div>\n`);
   }
   console.log('tilda/sos-head.html и tilda/sos-page-*.html готовы');
 } else {
