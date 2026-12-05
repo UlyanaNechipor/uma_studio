@@ -113,7 +113,7 @@ if (mode === 'assets') {
     return sha ? `https://cdn.jsdelivr.net/gh/UlyanaNechipor/uma_studio@${sha}/${path}` : u;
   };
   const stableHtml = (h) => h
-    .replace(/\b(src|href|data-src|data-src-m|data-poster-m|data-cover|poster)="([^"]+)"/g, (m, a, u) => `${a}="${stable(u)}"`)
+    .replace(/\b(src|href|data-src|data-src-m|data-src-webm|data-src-m-webm|data-poster-m|data-cover|poster)="([^"]+)"/g, (m, a, u) => `${a}="${stable(u)}"`)
     .replace(/\bsrcset="([^"]+)"/g, (m, v) => 'srcset="' + v.split(',').map((x) => { const [u, ...r] = x.trim().split(/\s+/); return [stable(u), ...r].join(' '); }).join(', ') + '"');
   for (const f of readdirSync(join(out, 'styles'))) {
     const p = join(out, 'styles', f);
