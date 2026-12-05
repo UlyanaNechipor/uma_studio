@@ -56,6 +56,7 @@
   --t-name: 14; --t-name-lh: 1;  --t-name-ls: 0;
   --t-body: 14; --t-body-lh: 1.55; --t-body-ls: .45px;
   --t-small: 12; --t-small-lh: 1.55; --t-small-ls: .45px;
+  --t-accent: 18;  
   --t-label: 12; --t-label-w: 300;
   --t-btn: 12;   --t-btn-w: 500;
 
@@ -82,7 +83,7 @@
     --t-h1: 105.6; --t-h1-lh: .96;  --t-h1-ls: -.04em;
     --t-h2: 64;    --t-h2-lh: 1.02; --t-h2-ls: -.03em;
     --t-name: 32;  --t-name-lh: 1;  --t-name-ls: 1px;
-    --t-body: 22.4; --t-small: 19.2; --t-label: 19.2; --t-btn: 19.2;
+    --t-body: 22.4; --t-small: 19.2; --t-label: 19.2; --t-btn: 19.2; --t-accent: 28;
     --col-split: 960;  
     --row-step: 84.8;  
     
@@ -100,8 +101,9 @@
   --btn2-bg: rgba(17,18,17,.08); --btn2-fg: var(--c-ink); --btn2-bg-h: var(--c-ink); --btn2-fg-h: var(--c-white-soft);
 }:root{ --fill-base: #2a2b2a; --fill-ink: #ffffff; --accent: #d94f30; }html.light-theme{ --fill-base: #dedede; --fill-ink: #111111; }:root{
   --min-h1: 2.25rem;  --min-h2: 1.5rem;  --min-name: 0.875rem;
-  --min-body: 0.875rem; --min-small: 0.75rem; --min-nav: 0.625rem;
+  --min-body: 0.875rem; --min-small: 0.75rem; --min-nav: 0.625rem; --min-accent: 1rem;
 }@media (min-width: 768px){:root{ --min-h1: 3rem; --min-h2: 2rem; --min-name: 1rem; --min-nav: 0.75rem;}
+}@media (min-width: 768px){:root{ --min-small: 1rem; --min-body: 1.0625rem; --min-name: 1.25rem; --min-accent: 1.25rem; }
 }
 </style>
 <style>@font-face{
@@ -112,7 +114,7 @@
   font-family: var(--f-sans); font-weight: var(--w-ink);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   transition: background-color .5s var(--m-out), color .5s var(--m-out);
-}html #sos-page h1,html #sos-page h2,html #sos-page h3,html #sos-page p,html #sos-page ul,html #sos-page figure{ margin: 0; padding: 0; }html #sos-page ul{ list-style: none; }html #sos-page a{ color: inherit; text-decoration: none; }html #sos-page img{ display: block; width: 100%; height: 100%; object-fit: cover; }html #sos-page button{ font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }html #sos-page :focus-visible{ outline: 1px solid currentColor; outline-offset: 3px; }html #sos-page .ty-h1{ font-size: max(var(--min-h1), calc(var(--t-h1) * var(--u))); line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-ls); font-weight: var(--w-head); }html #sos-page .ty-h2{ font-size: max(var(--min-h2), calc(var(--t-h2) * var(--u))); line-height: var(--t-h2-lh); letter-spacing: var(--t-h2-ls); font-weight: var(--w-head); }html #sos-page .ty-name{ font-size: max(var(--min-name), calc(var(--t-name) * var(--u))); line-height: var(--t-name-lh); letter-spacing: var(--t-name-ls); }html #sos-page .ty-body{ font-size: max(var(--min-body), calc(var(--t-body) * var(--u))); line-height: var(--t-body-lh); letter-spacing: var(--t-body-ls); }html #sos-page .ty-small{ font-size: max(var(--min-small), calc(var(--t-small) * var(--u))); line-height: var(--t-small-lh); letter-spacing: var(--t-small-ls); }html #sos-page .ty-grey{ color: var(--grey); font-weight: 400; }html.light-theme #sos-page .ty-grey,html.light-theme #sos-page .hd__link,html.light-theme #sos-page .ft__col{ font-weight: var(--w-text); }html #sos-page .nw{ white-space: nowrap; }html #sos-page .grid{
+}html #sos-page h1,html #sos-page h2,html #sos-page h3,html #sos-page p,html #sos-page ul,html #sos-page figure{ margin: 0; padding: 0; }html #sos-page ul{ list-style: none; }html #sos-page a{ color: inherit; text-decoration: none; }html #sos-page img{ display: block; width: 100%; height: 100%; object-fit: cover; }html #sos-page button{ font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }html #sos-page :focus-visible{ outline: 1px solid currentColor; outline-offset: 3px; }html #sos-page .ty-h1{ font-size: max(var(--min-h1), calc(var(--t-h1) * var(--u))); line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-ls); font-weight: var(--w-head); }html #sos-page .ty-h2{ font-size: max(var(--min-h2), calc(var(--t-h2) * var(--u))); line-height: var(--t-h2-lh); letter-spacing: var(--t-h2-ls); font-weight: var(--w-head); }html #sos-page .ty-name{ font-size: max(var(--min-name), calc(var(--t-name) * var(--u))); line-height: var(--t-name-lh); letter-spacing: var(--t-name-ls); }html #sos-page .ty-body{ font-size: max(var(--min-body), calc(var(--t-body) * var(--u))); line-height: var(--t-body-lh); letter-spacing: var(--t-body-ls); }html #sos-page .ty-small{ font-size: max(var(--min-small), calc(var(--t-small) * var(--u))); line-height: var(--t-small-lh); letter-spacing: var(--t-small-ls); }html #sos-page .ty-grey{ color: var(--grey); font-weight: 400; }html.light-theme #sos-page .ty-grey,html.light-theme #sos-page .hd__link,html.light-theme #sos-page .ft__col{ font-weight: var(--w-text); }html #sos-page .nw{ white-space: nowrap; }@media (max-width: 900px){html #sos-page .ft .nw{ white-space: normal; } }html #sos-page .grid{
   display: grid;
   --g-cols: repeat(2, minmax(0, 1fr)); --g-gap: 8px;   
   grid-template-columns: var(--g-cols);
@@ -630,6 +632,8 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
   function video(root) {
     var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
     var narrow = innerWidth < 768;   // телефон: вертикальная версия ролика; планшеты и десктоп — горизонтальная
+    var probe = document.createElement('video');
+    var vp9 = !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
     function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     function start(v) {
       if (v.dataset.on) { play(v); return; }
@@ -639,7 +643,9 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       v.addEventListener('loadeddata', function () { play(v); });
       v.addEventListener('canplay', function () { play(v); });
       if (narrow && v.getAttribute('data-poster-m')) v.poster = v.getAttribute('data-poster-m');
-      v.src = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
+      // VP9 весит вдвое меньше; берём его, если браузер умеет, иначе mp4
+      var light = vp9 && ((narrow && v.getAttribute('data-src-m-webm')) || v.getAttribute('data-src-webm'));
+      v.src = light || (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
       v.load(); play(v);
       if (!window.IntersectionObserver) return;
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);

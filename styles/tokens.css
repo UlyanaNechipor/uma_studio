@@ -41,6 +41,7 @@
   --t-name: 14; --t-name-lh: 1;  --t-name-ls: 0;
   --t-body: 14; --t-body-lh: 1.55; --t-body-ls: .45px;
   --t-small: 12; --t-small-lh: 1.55; --t-small-ls: .45px;
+  --t-accent: 18;  
   --t-label: 12; --t-label-w: 300;
   --t-btn: 12;   --t-btn-w: 500;
 
@@ -67,7 +68,7 @@
     --t-h1: 105.6; --t-h1-lh: .96;  --t-h1-ls: -.04em;
     --t-h2: 64;    --t-h2-lh: 1.02; --t-h2-ls: -.03em;
     --t-name: 32;  --t-name-lh: 1;  --t-name-ls: 1px;
-    --t-body: 22.4; --t-small: 19.2; --t-label: 19.2; --t-btn: 19.2;
+    --t-body: 22.4; --t-small: 19.2; --t-label: 19.2; --t-btn: 19.2; --t-accent: 28;
     --col-split: 960;  
     --row-step: 84.8;  
     
@@ -85,6 +86,7 @@
   --btn2-bg: rgba(17,18,17,.08); --btn2-fg: var(--c-ink); --btn2-bg-h: var(--c-ink); --btn2-fg-h: var(--c-white-soft);
 }:root{ --fill-base: #2a2b2a; --fill-ink: #ffffff; --accent: #d94f30; }html.light-theme{ --fill-base: #dedede; --fill-ink: #111111; }:root{
   --min-h1: 2.25rem;  --min-h2: 1.5rem;  --min-name: 0.875rem;
-  --min-body: 0.875rem; --min-small: 0.75rem; --min-nav: 0.625rem;
+  --min-body: 0.875rem; --min-small: 0.75rem; --min-nav: 0.625rem; --min-accent: 1rem;
 }@media (min-width: 768px){:root{ --min-h1: 3rem; --min-h2: 2rem; --min-name: 1rem; --min-nav: 0.75rem;}
+}@media (min-width: 768px){:root{ --min-small: 1rem; --min-body: 1.0625rem; --min-name: 1.25rem; --min-accent: 1.25rem; }
 }
