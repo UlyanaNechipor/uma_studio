@@ -208,14 +208,43 @@ const footerHtml = (home = '') => `
 </footer>`;
 
 const diag = readFileSync(join(ROOT, 'site/scripts/diag.js'), 'utf8');
+/* Мета для поиска и соцсетей. path — адрес страницы без ведущей косой черты: по нему
+   считаются canonical и og:url. Собирается только в автономной версии сайта: в Тильде свои
+   canonical и og, и два набора в одной странице спорили бы друг с другом. */
+const SITE_URL = (site.url || '').replace(/\/+$/, '');
+const abs = (u) => (!u ? '' : /^https?:/.test(u) ? u : SITE_URL + '/' + String(u).replace(/^\/+/, ''));
+const seoHead = ({ title, desc, path = '', image, jsonLd }) => {
+  const url = abs(path);
+  const img = abs(image || site.seo.ogImage);
+  return [
+    desc ? `<meta name="description" content="${esc(desc)}">` : '',
+    url ? `<link rel="canonical" href="${esc(url)}">` : '',
+    `<meta property="og:site_name" content="${esc(site.brand)}">`,
+    `<meta property="og:locale" content="ru_RU">`,
+    `<meta property="og:type" content="${path ? 'article' : 'website'}">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    desc ? `<meta property="og:description" content="${esc(desc)}">` : '',
+    url ? `<meta property="og:url" content="${esc(url)}">` : '',
+    img ? `<meta property="og:image" content="${esc(img)}">` : '',
+    img ? `<meta property="og:image:width" content="1200">` : '',
+    img ? `<meta property="og:image:height" content="630">` : '',
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    desc ? `<meta name="twitter:description" content="${esc(desc)}">` : '',
+    img ? `<meta name="twitter:image" content="${esc(img)}">` : '',
+    jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''
+  ].filter(Boolean).join('\n');
+};
+
 // каркас страницы: общий для главной и кейсов
-const page = ({ title, css = [], main, home = '', fonts = '' }) => `<!doctype html>
+const page = ({ title, css = [], main, home = '', fonts = '', desc = '', path = '', image = '', jsonLd = null }) => `<!doctype html>
 <html lang="${site.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-${site.seo.description ? `<meta name="description" content="${esc(site.seo.description)}">\n` : ''}<meta name="theme-color" content="${site.themes.dark.bg}">
+${seoHead({ title, desc, path, image, jsonLd })}
+<meta name="theme-color" content="${site.themes.dark.bg}">
 <link rel="preload" href="site/assets/fonts/manrope-var.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Forum&display=swap">
 ${[].concat(fonts).filter(Boolean).map((f) => `<link rel="stylesheet" href="${esc(f)}">\n`).join('')}<link rel="stylesheet" href="styles/tokens.css">
@@ -240,7 +269,21 @@ ${footerHtml(home)}
 </body>
 </html>`;
 
-const html = page({ title: site.seo.title || site.brand, css: ['home'], main: [hero, projects, lab, about, services, cta].join('\n') });
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', name: site.brand, url: SITE_URL + '/',
+      email: site.contacts.email, telephone: site.contacts.phone,
+      address: { '@type': 'PostalAddress', addressLocality: site.contacts.city, addressCountry: 'RU' },
+      sameAs: [site.contacts.telegram, site.contacts.instagram].filter(Boolean)
+    },
+    { '@type': 'WebSite', name: site.brand, url: SITE_URL + '/', inLanguage: site.lang }
+  ]
+};
+const html = page({ title: site.seo.title || site.brand, css: ['home'], desc: site.seo.description,
+  path: '', image: site.seo.ogImage, jsonLd: orgLd,
+  main: [hero, projects, lab, about, services, cta].join('\n') });
 
 /* ---------------- страницы кейсов: projects/<slug>.json → <slug>.html ----------------
    Та же вёрстка, что собирает js/project-page.js в версии на Зеро-блоках, только готовым HTML.
@@ -456,7 +499,7 @@ function loadProject(file) {
   const v = j('projects/' + file), slug = file.replace(/\.json$/, '');
   if (v.slug) return v;                                    // старый формат
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
-  const d = { slug, title: v.title, fonts: v.fonts || '', heads: v.heads || '', back: { label: 'Назад к проектам', url: '/#projects' } };
+  const d = { slug, title: v.title, seo: v.seo || null, fonts: v.fonts || '', heads: v.heads || '', back: { label: 'Назад к проектам', url: '/#projects' } };
   d.meta = [{ title: 'Проект', items: lines(v.project) }, { title: 'Задачи', items: lines(v.tasks) }].filter((g) => g.items.length);
   if (v.cover && v.cover.image) { const c = imgOf(v.cover); d.cover = { src: c.src, w: c.w, h: c.h, alt: c.alt }; }
   if (v.video && v.video.src) d.video = v.video;
@@ -593,22 +636,47 @@ const bookEntry = (p) => { const d = isPub(p) ? bookCases.find((x) => x.slug ===
 const bookBoot = `(function(){var b=document.querySelector('.cs-book');if(!b)return;var m=document.getElementById('sos-page'),q=function(s){return /^[\\w-]+$/.test(s||'')&&b.querySelector('template[data-case="'+s+'"]')};
 var s=decodeURIComponent(location.hash.slice(1));if(!q(s))s=m&&m.getAttribute('data-page');if(!q(s))s=b.getAttribute('data-default');
 var t=q(s),pg=b.querySelector('.cs-book__page');pg.appendChild(t.content.cloneNode(true));pg.setAttribute('data-case',s);document.title=t.getAttribute('data-title')})();`;
-const bookPage = (def) => page({ title: ((BOOK.find((p) => p.slug === def) || BOOK[0]).name) + ' — ' + site.brand, css: ['project', 'soon'], home: '/',
+/* Мета страницы кейса: заголовок и описание берутся из его JSON, адрес — из имени файла.
+   Разметка CreativeWork говорит поиску, что это работа студии, а не статья. */
+const caseSeo = (d) => {
+  const seo = d.seo || {};
+  const title = seo.title ? seo.title + ' — ' + site.brand : d.title + ' — ' + site.brand;
+  const path = d.slug + '.html';
+  return {
+    title, desc: seo.description || '', path, image: seo.ogImage || '',
+    jsonLd: {
+      '@context': 'https://schema.org', '@type': 'CreativeWork',
+      name: d.title, headline: seo.title || d.title, description: seo.description || '',
+      url: SITE_URL + '/' + path, inLanguage: site.lang,
+      author: { '@type': 'Organization', name: site.brand, url: SITE_URL + '/' },
+      publisher: { '@type': 'Organization', name: site.brand, url: SITE_URL + '/' }
+    }
+  };
+};
+
+/* Книга кейсов: мета берутся у того кейса, который открыт по умолчанию, — для поиска
+   и соцсетей это и есть содержимое страницы. */
+const bookSeo = (def, file) => {
+  const d = bookCases.find((x) => x.slug === def);
+  if (!d) return { title: ((BOOK.find((p) => p.slug === def) || BOOK[0]).name) + ' — ' + site.brand };
+  return { ...caseSeo(d), path: file };
+};
+const bookPage = (def, file = def + '.html') => page({ ...bookSeo(def, file), css: ['project', 'soon'], home: '/',
   fonts: [...new Set(bookCases.map((d) => d.fonts).filter(Boolean)), 'https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@1,700&display=swap'],
   main: `<div class="cs-book" data-host="${esc(BOOK_HOST)}" data-default="${esc(def)}">` +
     BOOK.map(bookEntry).join('\n') +
     `<div class="cs-book__page"></div></div><script>${bookBoot}</script>` });
 // страница-«книга» в Тильде: /project_page с блоком data-page="project" (или "rosi" — тоже книга)
-if (BOOK.length) pages['project.html'] = bookPage(HOST_SLUG);
+if (BOOK.length) pages['project.html'] = bookPage(HOST_SLUG, 'project.html');
 for (const f of readdirSync(join(ROOT, 'projects')).filter((f) => f.endsWith('.json'))) {
   const d = loadProject(f);
   if (inBook(d.slug) && !isPub(BOOK.find((p) => p.slug === d.slug))) { pages[d.slug + '.html'] = bookPage(d.slug); 
     // кейс ещё не опубликован: страница в «книге» показывает «Скоро здесь», а <slug>-case.html — предпросмотр самого кейса
-    pages[d.slug + '-case.html'] = page({ title: d.title + ' — ' + site.brand, css: ['project'], main: projectPage(d), home: '/', fonts: d.fonts || '' });
+    pages[d.slug + '-case.html'] = page({ ...caseSeo(d), css: ['project'], main: projectPage(d), home: '/', fonts: d.fonts || '' });
     continue; }
-  pages[d.slug + '.html'] = inBook(d.slug) ? bookPage(d.slug) : page({ title: d.title + ' — ' + site.brand, css: ['project'], main: projectPage(d), home: '/', fonts: d.fonts || '' });
+  pages[d.slug + '.html'] = inBook(d.slug) ? bookPage(d.slug) : page({ ...caseSeo(d), css: ['project'], main: projectPage(d), home: '/', fonts: d.fonts || '' });
   // предпросмотр новой раскладки кейса: <slug>-v2.html
-  pages[d.slug + '-v2.html'] = page({ title: d.title + ' — ' + site.brand, css: ['case'], main: caseV2(d), home: '/', fonts: d.fonts || '' });
+  pages[d.slug + '-v2.html'] = page({ ...caseSeo(d), title: d.title + ' — ' + site.brand, css: ['case'], main: caseV2(d), home: '/', fonts: d.fonts || '' });
 }
 
 /* ---------------- «Скоро здесь»: для проектов, у которых ещё нет страницы ---------------- */
@@ -666,4 +734,18 @@ writeFileSync(join(OUT, '_headers'), `/
 /site/assets/fonts/*
   Cache-Control: public, max-age=604800
 `);
+/* Карта сайта и правила обхода. Пути — как у автономной версии; после переезда
+   на свой хостинг они совпадут с настоящими адресами страниц. */
+const today = new Date().toISOString().slice(0, 10);
+const inSitemap = ['index.html', ...BOOK.filter(isPub).map((p) => p.slug + '.html')];
+writeFileSync(join(OUT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  inSitemap.map((f) => {
+    const loc = SITE_URL + '/' + (f === 'index.html' ? '' : f);
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n` +
+      `    <changefreq>monthly</changefreq>\n    <priority>${f === 'index.html' ? '1.0' : '0.8'}</priority>\n  </url>`;
+  }).join('\n') + '\n</urlset>\n');
+writeFileSync(join(OUT, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+
 console.log('site/dist готов:', Object.keys(pages).join(', '), '·', versioned.length, 'байт главной, версий файлов:', [...hashes.values()].filter(Boolean).length);

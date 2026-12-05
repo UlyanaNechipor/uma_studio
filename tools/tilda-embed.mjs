@@ -127,6 +127,8 @@ if (mode === 'assets') {
       .replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '')
       .replace(/<script>if\('scrollRestoration'[\s\S]*?<\/script>\s*/, '')          // это делает сам загрузчик
       .replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '')
+      // canonical у страницы в Тильде свой: два адреса в одной странице спорили бы друг с другом
+      .replace(/<link rel="canonical"[^>]*>\s*/g, '')
       .replace(/(<link rel="stylesheet" href="styles\/motion\.css[^>]*>)/, '$1\n<link rel="stylesheet" href="styles/tilda.css">');
     const body = html.slice(html.indexOf('<body>') + 6, html.indexOf('</body>'));
     // стили и скрипт — прямо в странице: вся страница приходит одним файлом с raw.githubusercontent.com
