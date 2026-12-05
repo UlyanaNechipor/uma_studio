@@ -57,6 +57,7 @@
   --t-name: 14; --t-name-lh: 1;  --t-name-ls: 0;
   --t-body: 14; --t-body-lh: 1.55; --t-body-ls: .45px;
   --t-small: 12; --t-small-lh: 1.55; --t-small-ls: .45px;
+  --t-accent: 18;  /* акцентная строка антиквой в кейсе */
   --t-label: 12; --t-label-w: 300;
   --t-btn: 12;   --t-btn-w: 500;
 
@@ -87,7 +88,7 @@
     --t-h1: 105.6; --t-h1-lh: .96;  --t-h1-ls: -.04em;
     --t-h2: 64;    --t-h2-lh: 1.02; --t-h2-ls: -.03em;
     --t-name: 32;  --t-name-lh: 1;  --t-name-ls: 1px;
-    --t-body: 22.4; --t-small: 19.2; --t-label: 19.2; --t-btn: 19.2;
+    --t-body: 22.4; --t-small: 19.2; --t-label: 19.2; --t-btn: 19.2; --t-accent: 28;
     --col-split: 960;  /* вторая половина макета: подписи, тексты, описание проектов */
     --row-step: 84.8;  /* шаг строк в «Избранных проектах» */
     /* ДИЗАЙН-СИСТЕМА: сетка 12 колонок, stretch, поля 32 и промежуток 16 (макет 1920, масштабируются вместе с экраном).
@@ -115,8 +116,14 @@ html.light-theme { --fill-base: #dedede; --fill-ink: #111111; }
 /* минимумы текста в rem (16 px = 1rem при стандартной настройке браузера) */
 :root {
   --min-h1: 2.25rem;  --min-h2: 1.5rem;  --min-name: 0.875rem;
-  --min-body: 0.875rem; --min-small: 0.75rem; --min-nav: 0.625rem;
+  --min-body: 0.875rem; --min-small: 0.75rem; --min-nav: 0.625rem; --min-accent: 1rem;
 }
 @media (min-width: 768px) {
   :root { --min-h1: 3rem; --min-h2: 2rem; --min-name: 1rem; --min-nav: 0.75rem;}
+}
+
+/* Планшет и ноутбук: доля сетки здесь меньше макета 1920, и пропорциональный кегль падает
+   до 12–13 px. Минимумы для текста держат строку читаемой, пока экран не дорастёт до макета. */
+@media (min-width: 768px) {
+  :root { --min-small: 1rem; --min-body: 1.0625rem; --min-name: 1.25rem; --min-accent: 1.25rem; }
 }

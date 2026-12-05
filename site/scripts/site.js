@@ -287,6 +287,8 @@
   function video(root) {
     var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
     var narrow = innerWidth < 768;   // телефон: вертикальная версия ролика; планшеты и десктоп — горизонтальная
+    var probe = document.createElement('video');
+    var vp9 = !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
     function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     function start(v) {
       if (v.dataset.on) { play(v); return; }
@@ -296,7 +298,9 @@
       v.addEventListener('loadeddata', function () { play(v); });
       v.addEventListener('canplay', function () { play(v); });
       if (narrow && v.getAttribute('data-poster-m')) v.poster = v.getAttribute('data-poster-m');
-      v.src = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
+      // VP9 весит вдвое меньше; берём его, если браузер умеет, иначе mp4
+      var light = vp9 && ((narrow && v.getAttribute('data-src-m-webm')) || v.getAttribute('data-src-webm'));
+      v.src = light || (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
       v.load(); play(v);
       if (!window.IntersectionObserver) return;
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);

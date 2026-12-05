@@ -337,7 +337,8 @@ function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
   const inner = sc.video
     ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
-      ` data-src="${esc(sc.video)}"${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
+      ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}` +
+      `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
     : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
   return `<div class="uma-phone">${btns}<div class="uma-phone__screen">${inner}` +
@@ -349,13 +350,23 @@ function phoneMock(slug, sc, label = '') {
 const turnAttr = (x, label) => (x.slug && inBook(x.slug) ? `data-case="${esc(x.slug)}" data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}"` : x.url && x.url !== '#' && x.url !== soon.url ? `data-turn-title="${esc(x.title)}" data-turn-label="${esc(label)}" data-turn-page="${esc(x.title.toLowerCase().replace(/\s+/g, '-'))}"` : '');
 /* Видео-обложка кейса: во всю ширину экрана, без звука, по кругу.
    Файл подгружается, только когда блок подходит к экрану (см. video() в site.js), до этого виден постер. */
+// путь к лёгкой версии ролика, если она собрана рядом (tools/video.py)
+function lightSrc(u) {
+  if (!u) return '';
+  const w = String(u).replace(/\.mp4$/, '.webm');
+  return w !== u && existsSync(join(ROOT, w)) ? w : '';
+}
 function projectVideo(v) {
   if (!v || !v.src) return '';
   const ratio = v.w && v.h ? ` style="aspect-ratio:${v.w} / ${v.h}"` : '';
+  // лёгкая версия VP9 рядом с mp4 (её делает tools/video.py): весит примерно вдвое меньше,
+  // подставляется скриптом, если браузер её понимает
+  const lw = lightSrc(v.src), lm = lightSrc(v.mobile);
   return `<figure class="uma-project__video${v.mobile ? ' has-m' : ''}"${ratio}>` +
     // ролик-обложка стоит на первом экране, поэтому грузится сразу вместе со страницей
     `<video data-video muted loop playsinline autoplay preload="auto"${v.poster ? ` poster="${esc(v.poster)}"` : ''}` +
     ` data-src="${esc(v.src)}"${v.mobile ? ` data-src-m="${esc(v.mobile)}"` : ''}` +
+    `${lw ? ` data-src-webm="${esc(lw)}"` : ''}${lm ? ` data-src-m-webm="${esc(lm)}"` : ''}` +
     `${v.mobilePoster ? ` data-poster-m="${esc(v.mobilePoster)}"` : ''}` +
     `${v.alt ? ` aria-label="${esc(v.alt)}"` : ''}></video></figure>`;
 }
@@ -385,7 +396,17 @@ function projectPage(d) {
       m += `<section class="uma-project__shot"${st.length ? ` style="${st.join(';')}"` : ''}>${projectFigure(s, sec.image)}</section>`; continue;
     }
     // ряд кадров: два или три в строку
-    if (sec.layout === 'row') { m += `<section class="uma-project__row${sec.at ? ' at-' + sec.at : ''}" style="--n:${sec.images.length}">${sec.images.map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    if (sec.layout === 'row') {
+      const card = (im) => {
+        if (!im.num && !im.title && !im.text) return projectFigure(s, im);
+        return `<article class="uma-project__card">${projectFigure(s, im)}` +
+          `<p class="uma-project__card-h">${im.num ? `<span class="uma-project__card-n">${esc(im.num)}</span>` : ''}` +
+          `<span class="uma-project__card-t">${typo(im.title || '')}</span></p>` +
+          (im.text ? `<p class="uma-project__card-x">${typo(im.text)}</p>` : '') + '</article>';
+      };
+      m += `<section class="uma-project__row${sec.at ? ' at-' + sec.at : ''}" style="--n:${sec.images.length}">` +
+        sec.images.map(card).join('') + '</section>'; continue;
+    }
     // живой мокап: внутри телефона прокручивается макет, рядом кадр кампейна
     if (sec.layout === 'mockup') {
       m += `<section class="uma-project__mock is-${sec.side}"><div class="uma-project__cell">` +
@@ -405,7 +426,8 @@ function projectPage(d) {
       m += `<section class="uma-project__screens">` + sec.images.map((im) => (im.video
         ? `<figure class="uma-project__figure is-frame"${im.w && im.h ? ` style="aspect-ratio:${im.w} / ${im.h}"` : ''}>` +
           `<video data-video muted loop playsinline autoplay preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
-          ` data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
+          ` data-src="${esc(im.video)}"${lightSrc(im.video) ? ` data-src-webm="${esc(lightSrc(im.video))}"` : ''}` +
+          `${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
         : projectFigure(s, im))).join('') + '</section>'; continue;
     }
     // телефоны в ряд на светлой подложке
@@ -484,7 +506,7 @@ function screenOf(o) {
 }
 function imgOf(o) {
   // кадра ещё нет, но место под него известно: пустая рамка с подписью (правило дизайн-системы)
-  if (o && !o.image && o.alt) return { src: '', alt: o.alt, cap: o.caption || '', w: +o.w || undefined, h: +o.h || undefined };
+  if (o && !o.image && o.alt) return { src: '', alt: o.alt, cap: o.caption || '', num: o.num || '', title: o.title || '', text: o.text || '', w: +o.w || undefined, h: +o.h || undefined };
   if (!o || !o.image) return null;
   const src = clean(o.image), mt = META[src] || {};
   const r = { src, w: mt.w, h: mt.h, alt: o.alt || '', clear: !!mt.alpha };
@@ -493,6 +515,9 @@ function imgOf(o) {
   if (o.plate && o.plate !== 'none') r.panel = o.plate;
   if (+o.scroll) r.mscroll = +o.scroll;
   if (o.caption) r.cap = o.caption;
+  if (o.num) r.num = o.num;
+  if (o.title) r.title = o.title;
+  if (o.text) r.text = o.text;
   return r;
 }
 function loadProject(file) {
