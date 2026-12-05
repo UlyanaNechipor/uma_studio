@@ -109,6 +109,36 @@
   "h": 900,
   "w": 1600
  },
+ "img/og/arine-atelier.jpg": {
+  "alpha": false,
+  "h": 630,
+  "w": 1200
+ },
+ "img/og/black-sable.jpg": {
+  "alpha": false,
+  "h": 630,
+  "w": 1200
+ },
+ "img/og/gruzinka.jpg": {
+  "alpha": false,
+  "h": 630,
+  "w": 1200
+ },
+ "img/og/kara-fox.jpg": {
+  "alpha": false,
+  "h": 630,
+  "w": 1200
+ },
+ "img/og/rosi.jpg": {
+  "alpha": false,
+  "h": 630,
+  "w": 1200
+ },
+ "img/og/sure.jpg": {
+  "alpha": false,
+  "h": 630,
+  "w": 1200
+ },
  "img/projects/arine-atelier/about-3600.webp": {
   "alpha": false,
   "h": 7343,
