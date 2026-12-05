@@ -657,8 +657,14 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       v.addEventListener('canplay', function () { play(v); });
       if (narrow && v.getAttribute('data-poster-m')) v.poster = v.getAttribute('data-poster-m');
       // VP9 весит вдвое меньше; берём его, если браузер умеет, иначе mp4
+      var heavy = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
       var light = vp9 && ((narrow && v.getAttribute('data-src-m-webm')) || v.getAttribute('data-src-webm'));
-      v.src = light || (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
+      // если лёгкая версия не доехала — молча возвращаемся к mp4, иначе остался бы стоп-кадр
+      v.addEventListener('error', function () {
+        if (v.dataset.fallback || !light || v.src.indexOf(heavy) === 0) return;
+        v.dataset.fallback = '1'; v.src = heavy; v.load(); play(v);
+      });
+      v.src = light || heavy;
       v.load(); play(v);
       if (!window.IntersectionObserver) return;
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);
