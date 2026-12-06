@@ -571,7 +571,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 @media (max-width: 767px) {
   .uma-project__row.at-7 {
     display: flex; gap: var(--up-gap);
-    margin-right: calc(-1 * var(--pad-x));
+    margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
+    padding-left: var(--up-pad); scroll-padding-left: var(--up-pad);
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
   }
@@ -766,9 +767,13 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
    и уходит за правый край экрана — видно, что она продолжается. Листается колесом и свайпом. */
 @media (min-width: 768px) {
   .uma-project .uma-project__row.at-7 {
+    /* полоса идёт от края до края экрана, а до 7-й колонки доводит внутреннее поле:
+       так уехавшие плашки видны до самого левого края и ничем не срезаются */
+    --rail-in: calc((100% - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12) + var(--up-pad));
     display: flex; gap: var(--up-gap);
-    margin-left: calc((100% - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12));
-    margin-right: calc(-1 * var(--pad-x));
+    margin-left: calc(-1 * var(--up-pad));
+    margin-right: calc(-1 * var(--up-pad));
+    padding-left: var(--rail-in); scroll-padding-left: var(--rail-in);
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
   }
