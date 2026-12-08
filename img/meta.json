@@ -219,11 +219,6 @@
   "h": 1200,
   "w": 1920
  },
- "img/projects/black-sable/desk-product-1600.webp": {
-  "alpha": false,
-  "h": 1000,
-  "w": 1600
- },
  "img/projects/black-sable/film-poster-v.webp": {
   "alpha": false,
   "h": 1920,
@@ -234,12 +229,12 @@
   "h": 1080,
   "w": 1920
  },
- "img/projects/black-sable/screen-catalog-poster.webp": {
+ "img/projects/black-sable/mock-macbook-2896.webp": {
   "alpha": false,
-  "h": 1688,
-  "w": 780
+  "h": 2172,
+  "w": 2896
  },
- "img/projects/black-sable/screen-catalog-top-780.webp": {
+ "img/projects/black-sable/screen-catalog-poster.webp": {
   "alpha": false,
   "h": 1688,
   "w": 780
