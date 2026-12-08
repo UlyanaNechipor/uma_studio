@@ -100,19 +100,12 @@
       "at": 7
     },
     {
-      "type": "showcase",
-      "screens": [
-        {
-          "image": "img/projects/black-sable/desk-product-1600.webp",
-          "alt": "Карточка товара Black Sable на десктопе"
-        }
-      ],
-      "phones": [
-        {
-          "image": "img/projects/black-sable/screen-catalog-top-780.webp",
-          "alt": "Каталог Black Sable на телефоне"
-        }
-      ]
+      "type": "shot",
+      "crop": "2896 / 2172",
+      "image": {
+        "image": "img/projects/black-sable/mock-macbook-2896.webp",
+        "alt": "Главная Black Sable на экране ноутбука"
+      }
     },
     {
       "type": "shot",
