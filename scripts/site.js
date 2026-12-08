@@ -20,11 +20,11 @@
   var ready = [];   // что запустить, когда прелоадер ушёл
 
   /* ================= НАСТРОЙКИ ================= */
-  var PL = { fillDelay: 1000, fill: 1800, flight: 1250 };      // мс: прелоадер
-  var HERO_DELAY = 850;      // мс после вылета логотипа: тексты первого экрана
-  var GALLERY_DELAY = 1250;  // мс после вылета: раскрытие галереи
-  var TITLE_DELAY = 1450;    // мс после вылета: заливка главного заголовка
-  var TITLE_FILL = 1800;     // мс: заливка главного заголовка
+  var PL = { fillDelay: 550, fill: 1200, flight: 850 };         // мс: прелоадер
+  var HERO_DELAY = 550;      // мс после вылета логотипа: тексты первого экрана
+  var GALLERY_DELAY = 800;   // мс после вылета: раскрытие галереи
+  var TITLE_DELAY = 950;     // мс после вылета: заливка главного заголовка
+  var TITLE_FILL = 1150;     // мс: заливка главного заголовка
   var FEATHER = 0.9;         // мягкий край заливки, в долях кегля
   var LEAD_FILL = 0.12;      // доля заливки заголовка раздела в момент его появления
   var STEP = 140;            // мс: шаг между элементами, появившимися вместе
@@ -76,7 +76,7 @@
       pl.classList.add('is-fly');
       logo.style.transform = 'translate(' + (t.left - innerWidth / 2) + 'px,' + (t.top + t.height / 2 - h * k / 2 - innerHeight / 2) + 'px) scale(' + k + ')';
       setTimeout(function () { html.classList.add('is-docked'); pl.classList.add('is-done', 'is-gone'); release(); }, PL.flight * .8);
-      setTimeout(function () { html.classList.add('hero-in'); }, PL.flight * .8 + 350);
+      setTimeout(function () { html.classList.add('hero-in'); }, PL.flight * .8 + 220);
     }
     var go = function () { start(); go = function () {}; };
     if (document.fonts && document.fonts.load) {
