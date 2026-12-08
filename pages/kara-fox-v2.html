@@ -654,7 +654,10 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
     var narrow = innerWidth < 768;   // телефон: вертикальная версия ролика; планшеты и десктоп — горизонтальная
     var probe = document.createElement('video');
-    var vp9 = !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"'));
+    // VP9 берём только там, где браузер уверен в нём ('probably'), и не в Safari: Safari иногда отвечает,
+    // что умеет webm, а ролик не декодирует и не сообщает об ошибке — остаётся стоп-кадр. Ему отдаём mp4.
+    var ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua);
+    var vp9 = !safari && !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"') === 'probably');
     function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
     function start(v) {
       if (v.dataset.on) { play(v); return; }
@@ -668,12 +671,15 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       var heavy = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
       var light = vp9 && ((narrow && v.getAttribute('data-src-m-webm')) || v.getAttribute('data-src-webm'));
       // если лёгкая версия не доехала — молча возвращаемся к mp4, иначе остался бы стоп-кадр
-      v.addEventListener('error', function () {
+      function fallback() {
         if (v.dataset.fallback || !light || v.src.indexOf(heavy) === 0) return;
         v.dataset.fallback = '1'; v.src = heavy; v.load(); play(v);
-      });
+      }
+      v.addEventListener('error', fallback);
       v.src = light || heavy;
       v.load(); play(v);
+      // страховка на молчаливый отказ: если лёгкая версия за 8 с не дала ни кадра, переходим на mp4
+      if (light) setTimeout(function () { if (v.readyState < 2 && v.networkState !== 2) fallback(); }, 8000);
       if (!window.IntersectionObserver) return;
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);
     }
