@@ -578,7 +578,9 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   }
   .uma-project__row.at-7::-webkit-scrollbar { display: none; }
   .uma-project__row.at-7 > * { flex: 0 0 78%; scroll-snap-align: start; }
-  .uma-project__row.at-7 .uma-project__figure { aspect-ratio: 3 / 2; margin: 0; }
+  .uma-project__row.at-7 .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
+  /* обложки плашек — на прозрачном фоне, без подложки, которую телефон обычно ставит под такие картинки */
+  .uma-project__row.at-7 .uma-project__figure.is-clear { background: none; padding: 0; }
 }
 
 /* на телефоне подложка под мокапом — во всю ширину блока, как соседнее фото, телефон стоит по её центру */
@@ -780,7 +782,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project .uma-project__row.at-7 > * { flex: 0 0 calc(366 * var(--u)); }
   .uma-project .uma-project__row.at-7::-webkit-scrollbar { display: none; }
   .uma-project .uma-project__row.at-7 > * { scroll-snap-align: start; }
-  .uma-project .uma-project__row.at-7 .uma-project__figure { aspect-ratio: 3 / 2; margin: 0; }
+  .uma-project .uma-project__row.at-7 .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
 }
 
 /* на планшете полоса ленты узкая: плашку считаем от её ширины, иначе текст не прочитать */
@@ -790,7 +792,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 
 /* плашка: кадр, под ним номер с названием и описание */
 .uma-project__card { display: block; }
-.uma-project__card .uma-project__figure { aspect-ratio: 3 / 2; }
+.uma-project__card .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); }
 .uma-project p.uma-project__card-h { display: flex; gap: calc(20 * var(--u));
   align-items: baseline; margin-top: calc(28 * var(--u)); font-family: 'Forum', Georgia, serif;
   font-size: max(var(--min-accent), calc(var(--t-accent) * var(--u))); line-height: 1.2; }
