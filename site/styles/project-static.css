@@ -573,7 +573,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     display: flex; gap: var(--up-gap);
     margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
     padding-left: var(--up-pad); scroll-padding-left: var(--up-pad);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
   }
   .uma-project__row.at-7::-webkit-scrollbar { display: none; }
@@ -774,7 +774,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     margin-left: calc(-1 * var(--up-pad));
     margin-right: calc(-1 * var(--up-pad));
     padding-left: var(--rail-in); scroll-padding-left: var(--rail-in);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
   }
   .uma-project .uma-project__row.at-7 > * { flex: 0 0 calc(366 * var(--u)); }
