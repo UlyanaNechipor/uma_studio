@@ -244,7 +244,7 @@ html #sos-page .uma-project{
     padding-left: var(--up-pad); scroll-padding-left: var(--up-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
-  }html #sos-page .uma-project__row.at-7::-webkit-scrollbar{ display: none; }html #sos-page .uma-project__row.at-7 > *{ flex: 0 0 78%; scroll-snap-align: start; }html #sos-page .uma-project__row.at-7 .uma-project__figure{ aspect-ratio: 3 / 2; margin: 0; }
+  }html #sos-page .uma-project__row.at-7::-webkit-scrollbar{ display: none; }html #sos-page .uma-project__row.at-7 > *{ flex: 0 0 78%; scroll-snap-align: start; }html #sos-page .uma-project__row.at-7 .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); margin: 0; }html #sos-page .uma-project__row.at-7 .uma-project__figure.is-clear{ background: none; padding: 0; }
 }html #sos-page .uma-project__mock{ display: grid; gap: var(--up-gap); justify-items: stretch; }html #sos-page .uma-project__mock > .uma-project__figure{ width: 100%; aspect-ratio: 2 / 3; }html #sos-page .uma-project__clip > .uma-project__video{ margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }html #sos-page .uma-phone{
   --pw: calc(144 * var(--u));   
   position: relative; width: var(--pw); aspect-ratio: 629 / 1321; flex: none;
@@ -297,9 +297,9 @@ html #sos-page .uma-project{
     padding-left: var(--rail-in); scroll-padding-left: var(--rail-in);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
-  }html #sos-page .uma-project .uma-project__row.at-7 > *{ flex: 0 0 calc(366 * var(--u)); }html #sos-page .uma-project .uma-project__row.at-7::-webkit-scrollbar{ display: none; }html #sos-page .uma-project .uma-project__row.at-7 > *{ scroll-snap-align: start; }html #sos-page .uma-project .uma-project__row.at-7 .uma-project__figure{ aspect-ratio: 3 / 2; margin: 0; }
+  }html #sos-page .uma-project .uma-project__row.at-7 > *{ flex: 0 0 calc(366 * var(--u)); }html #sos-page .uma-project .uma-project__row.at-7::-webkit-scrollbar{ display: none; }html #sos-page .uma-project .uma-project__row.at-7 > *{ scroll-snap-align: start; }html #sos-page .uma-project .uma-project__row.at-7 .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); margin: 0; }
 }@media (min-width: 768px) and (max-width: 1199px){html #sos-page .uma-project .uma-project__row.at-7 > *{ flex: 0 0 70%; }
-}html #sos-page .uma-project__card{ display: block; }html #sos-page .uma-project__card .uma-project__figure{ aspect-ratio: 3 / 2; }html #sos-page .uma-project p.uma-project__card-h{ display: flex; gap: calc(20 * var(--u));
+}html #sos-page .uma-project__card{ display: block; }html #sos-page .uma-project__card .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); }html #sos-page .uma-project p.uma-project__card-h{ display: flex; gap: calc(20 * var(--u));
   align-items: baseline; margin-top: calc(28 * var(--u)); font-family: 'Forum', Georgia, serif;
   font-size: max(var(--min-accent), calc(var(--t-accent) * var(--u))); line-height: 1.2; }html #sos-page .uma-project__card-n{ color: var(--up-muted); }html #sos-page .uma-project p.uma-project__card-x{ margin-top: calc(14 * var(--u)); color: var(--up-muted); }@media (max-width: 767px){html #sos-page .uma-project p.uma-project__card-h{ margin-top: 16px; gap: 12px; }html #sos-page .uma-project p.uma-project__card-x{ margin-top: 8px; }
 }
