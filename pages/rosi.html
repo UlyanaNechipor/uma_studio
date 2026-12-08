@@ -415,7 +415,7 @@
     display: flex; gap: var(--up-gap);
     margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
     padding-left: var(--up-pad); scroll-padding-left: var(--up-pad);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
   }html #sos-page .uma-project__row.at-7::-webkit-scrollbar{ display: none; }html #sos-page .uma-project__row.at-7 > *{ flex: 0 0 78%; scroll-snap-align: start; }html #sos-page .uma-project__row.at-7 .uma-project__figure{ aspect-ratio: 3 / 2; margin: 0; }
 }html #sos-page .uma-project__mock{ display: grid; gap: var(--up-gap); justify-items: stretch; }html #sos-page .uma-project__mock > .uma-project__figure{ width: 100%; aspect-ratio: 2 / 3; }html #sos-page .uma-project__clip > .uma-project__video{ margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }html #sos-page .uma-phone{
@@ -468,7 +468,7 @@
     margin-left: calc(-1 * var(--up-pad));
     margin-right: calc(-1 * var(--up-pad));
     padding-left: var(--rail-in); scroll-padding-left: var(--rail-in);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
   }html #sos-page .uma-project .uma-project__row.at-7 > *{ flex: 0 0 calc(366 * var(--u)); }html #sos-page .uma-project .uma-project__row.at-7::-webkit-scrollbar{ display: none; }html #sos-page .uma-project .uma-project__row.at-7 > *{ scroll-snap-align: start; }html #sos-page .uma-project .uma-project__row.at-7 .uma-project__figure{ aspect-ratio: 3 / 2; margin: 0; }
 }@media (min-width: 768px) and (max-width: 1199px){html #sos-page .uma-project .uma-project__row.at-7 > *{ flex: 0 0 70%; }
@@ -937,7 +937,12 @@ var t=q(s),pg=b.querySelector('.cs-book__page');pg.appendChild(t.content.cloneNo
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        io.unobserve(e.target); queue.push(e.target);
+        // лента «Нашей роли»: плашки за правым краем в кадр не попадают — появляются вместе с первыми,
+        // иначе висят сдвинутыми вниз, распирают ленту и всплывают по одной при листании вбок
+        var rail = e.target.parentNode && e.target.parentNode.matches && e.target.parentNode.matches('.uma-project__row.at-7');
+        (rail ? [].slice.call(e.target.parentNode.children) : [e.target]).forEach(function (el) {
+          if (queue.indexOf(el) < 0 && !el.classList.contains('is-in')) { io.unobserve(el); queue.push(el); }
+        });
       });
       if (queue.length && !timer) timer = setTimeout(flush, 30);
     }, { rootMargin: '0px 0px -12% 0px' });
