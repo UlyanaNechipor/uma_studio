@@ -44,7 +44,7 @@ body, .hd, .hd__link, .mail, .ft, .ft__h, .svc__title, .prow__name, .ty-h1, .ty-
 /* ---------- прелоадер: логотип заливается и улетает в шапку ---------- */
 .pl {
   position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; display: none;
-  background: var(--bg); transition: background-color .8s cubic-bezier(.19,1,.22,1);
+  background: var(--bg); transition: background-color 1.2s cubic-bezier(.19,1,.22,1);
 }
 html.js .pl { display: block; }
 .pl.is-done { background-color: transparent; pointer-events: none; }
@@ -56,7 +56,7 @@ html.js .pl.is-gone { display: none; }   /* сильнее, чем html.js .pl �
 }
 .pl__logo b { font-weight: 700; }
 .pl.is-ready .pl__logo { opacity: 1; }
-.pl.is-fly .pl__logo { transition: transform .85s cubic-bezier(.19,1,.22,1); }
+.pl.is-fly .pl__logo { transition: transform 1.25s cubic-bezier(.19,1,.22,1); }
 .pl__base { color: var(--fill-base); }
 .pl__ink { position: absolute; top: 0; right: 0; bottom: 0; left: 0; color: var(--txt); -webkit-mask-image: linear-gradient(90deg, #000 var(--a, 0%), transparent var(--b, 0%)); mask-image: linear-gradient(90deg, #000 var(--a, 0%), transparent var(--b, 0%)); }
 /* пока логотип летит, настоящий логотип и меню в шапке скрыты */
