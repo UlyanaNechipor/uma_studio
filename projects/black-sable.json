@@ -94,7 +94,7 @@
     },
     {
       "type": "shot",
-      "crop": "2896 / 2172",
+      "crop": "16 / 10",
       "image": {
         "image": "img/projects/black-sable/mock-macbook-2896.webp",
         "alt": "Главная Black Sable на экране ноутбука"
@@ -102,7 +102,7 @@
     },
     {
       "type": "shot",
-      "crop": "1544 / 920",
+      "crop": "16 / 10",
       "image": {
         "image": "img/projects/black-sable/typo-3088.webp",
         "alt": "Типографика Black Sable: шрифт витрины и карточки товара"

@@ -632,7 +632,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__shot > .uma-project__figure { grid-column: var(--from, 1) / span var(--span, 12); }
   .uma-project__mock { grid-template-columns: 1fr 1fr; align-items: stretch; justify-items: stretch; }
   .uma-project__mock.is-right .uma-phone { order: 2; }
-  .uma-project__mock > .uma-project__figure { aspect-ratio: 908 / 1314; }
+  .uma-project__mock { aspect-ratio: 16 / 10; }   /* мокап с фото — 16:10 на всю ширину, как остальные высокие подложки */
+  .uma-project__mock > .uma-project__figure { aspect-ratio: auto; height: 100%; }
   .uma-project__clip > .uma-project__video { aspect-ratio: var(--crop, 2 / 1) !important; }
   .uma-phone { --pw: calc(270 * var(--u)); }
 }
@@ -714,7 +715,9 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 /* 5. мокап десктопа в финале: по центру подложки, вокруг больше воздуха — высота блока та же */
 @media (min-width: 768px) {
   .uma-project__screens > .uma-project__figure.is-frame { max-width: calc(948 * var(--u)); justify-self: center; width: 100%; }
-  .uma-project__screens:has(> .is-frame:only-child) { padding-top: calc(119 * var(--u)); padding-bottom: calc(119 * var(--u)); }
+  /* общий порядок высот: подложки кейса либо 2:1, либо 16:10 */
+  .uma-project__screens:has(> .is-frame:only-child) { aspect-ratio: 2 / 1; padding-top: 0; padding-bottom: 0; align-content: center; }
+  .uma-project__phones { aspect-ratio: 16 / 10; padding-top: 0; padding-bottom: 0; align-content: center; align-items: center; }
 }
 
 /* ---------- витрина: мокап десктопа и телефон на подложке ----------
@@ -760,7 +763,6 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project .uma-phone { --pw: calc(420 * var(--u)); }
   .uma-project .uma-project__phones { gap: calc(24 * var(--u)); padding: calc(48 * var(--u)) calc(32 * var(--u)); }
   .uma-project .uma-project__screens { padding: calc(24 * var(--u)); }
-  .uma-project .uma-project__screens:has(> .is-frame:only-child) { padding-top: calc(104 * var(--u)); padding-bottom: calc(104 * var(--u)); }
   .uma-project__lead { grid-column: 1 / 9; }
   .uma-project__h2 { grid-column: 1 / 5; }
 }
