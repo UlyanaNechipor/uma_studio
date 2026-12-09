@@ -239,13 +239,13 @@
   "h": 877,
   "w": 1600
  },
- "img/projects/black-sable/role-product-1600.webp": {
+ "img/projects/black-sable/role-stock-1600.webp": {
   "alpha": true,
   "h": 877,
   "w": 1600
  },
- "img/projects/black-sable/role-stock-1600.webp": {
-  "alpha": true,
+ "img/projects/black-sable/role-system-1600.webp": {
+  "alpha": false,
   "h": 877,
   "w": 1600
  },
