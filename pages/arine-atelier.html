@@ -510,18 +510,36 @@
   width: 100%;
   height: 100%;
   margin: auto;
+}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]){
+    align-items: stretch;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure.is-clear,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure.is-clear{
+    align-self: start;
+    height: auto !important;
+    aspect-ratio: var(--ar, auto) !important;
+    padding: 0;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure.is-clear img,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure.is-clear img{
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+    position: relative !important;
+    inset: auto !important;
+    margin: 0;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure:not(.is-clear),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure:not(.is-clear){
+    aspect-ratio: auto !important;
+    height: auto !important;
+    min-height: 100%;
+    align-self: stretch;
+    position: relative;
+    overflow: hidden;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure:not(.is-clear) img,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure:not(.is-clear) img{
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
 }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phones-trio"]),html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="3karaphones"]){
-  align-self: start;
-  height: auto !important;
-  aspect-ratio: var(--ar, auto) !important;
   padding: 0;
-}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phones-trio"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="3karaphones"]) img{
-  width: 100%;
-  height: auto !important;
-  object-fit: contain !important;
-  position: relative !important;
-  inset: auto !important;
-  margin: 0;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"]{
   object-position: 35% center !important;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-frame-wall"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"]{
