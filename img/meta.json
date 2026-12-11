@@ -309,6 +309,16 @@
   "h": 1930,
   "w": 3088
  },
+ "img/projects/kara-fox/3desktopmockups.png": {
+  "alpha": true,
+  "h": 2400,
+  "w": 4632
+ },
+ "img/projects/kara-fox/3karaphones.png": {
+  "alpha": true,
+  "h": 3200,
+  "w": 3056
+ },
  "img/projects/kara-fox/cover-3600.png": {
   "alpha": false,
   "h": 3000,
@@ -318,6 +328,16 @@
   "alpha": false,
   "h": 2400,
   "w": 4632
+ },
+ "img/projects/kara-fox/karamockup2.png": {
+  "alpha": true,
+  "h": 1176,
+  "w": 1761
+ },
+ "img/projects/kara-fox/karamockup3.png": {
+  "alpha": true,
+  "h": 1176,
+  "w": 1761
  },
  "img/projects/kara-fox/karaphone.png": {
   "alpha": true,
