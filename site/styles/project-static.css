@@ -810,3 +810,5 @@ html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear { b
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure { aspect-ratio: var(--crop, var(--ar, auto)); }
 }
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure { background: transparent !important; aspect-ratio: auto !important; }
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img { height: auto !important; object-fit: contain !important; }
