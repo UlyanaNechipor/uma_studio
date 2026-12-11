@@ -864,6 +864,23 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   height: 100%;
   margin: auto;
 }
+/* Три мобильных мокапа: высота плашки = высота картинки, без пустых полей сверху/снизу */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phones-trio"]),
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="3karaphones"]) {
+  align-self: start;
+  height: auto !important;
+  aspect-ratio: var(--ar, auto) !important;
+  padding: 0;
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phones-trio"]) img,
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="3karaphones"]) img {
+  width: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+  position: relative !important;
+  inset: auto !important;
+  margin: 0;
+}
 /* Фокус фото в паре: зеркало и картина на стене */
 html [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],
 html [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"] {
