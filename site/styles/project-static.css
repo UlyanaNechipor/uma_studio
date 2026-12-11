@@ -808,7 +808,20 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 /* Kara Fox: подложка под мокапы по теме и кадры shot без лишних полей */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear { background: var(--up-panel); }
 @media (min-width: 768px) {
-  html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure { aspect-ratio: var(--crop, var(--ar, auto)); }
+  html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
+    aspect-ratio: var(--crop, var(--ar, auto));
+  }
 }
-html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure { background: transparent !important; aspect-ratio: auto !important; }
-html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img { height: auto !important; object-fit: contain !important; }
+/* Широкие фото-кадры — без серых полей; прозрачные мокапы с plate сохраняют --up-panel */
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
+  background: transparent !important;
+  aspect-ratio: auto !important;
+}
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel {
+  background: var(--up-panel) !important;
+  aspect-ratio: auto !important;
+}
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
+  height: auto !important;
+  object-fit: contain !important;
+}

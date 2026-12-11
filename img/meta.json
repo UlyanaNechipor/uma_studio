@@ -309,52 +309,77 @@
   "h": 1930,
   "w": 3088
  },
- "img/projects/kara-fox/3desktopmockups.png": {
-  "alpha": true,
-  "h": 2400,
-  "w": 4632
- },
- "img/projects/kara-fox/3karaphones.png": {
-  "alpha": true,
-  "h": 3200,
-  "w": 3056
- },
  "img/projects/kara-fox/cover-3600.png": {
   "alpha": false,
   "h": 3000,
   "w": 5760
  },
- "img/projects/kara-fox/image3.png": {
+ "img/projects/kara-fox/home-m-3000.webp": {
   "alpha": false,
+  "h": 7996,
+  "w": 3000
+ },
+ "img/projects/kara-fox/mock-contacts.png": {
+  "alpha": true,
+  "h": 1176,
+  "w": 1761
+ },
+ "img/projects/kara-fox/mock-home.png": {
+  "alpha": true,
+  "h": 1176,
+  "w": 1761
+ },
+ "img/projects/kara-fox/mock-phone-angle.png": {
+  "alpha": true,
+  "h": 3200,
+  "w": 3056
+ },
+ "img/projects/kara-fox/mock-phones-trio.png": {
+  "alpha": true,
+  "h": 3200,
+  "w": 3056
+ },
+ "img/projects/kara-fox/portfolio-m-3184.webp": {
+  "alpha": false,
+  "h": 4510,
+  "w": 3184
+ },
+ "img/projects/kara-fox/screens-desktop.png": {
+  "alpha": true,
   "h": 2400,
   "w": 4632
- },
- "img/projects/kara-fox/karamockup2.png": {
-  "alpha": true,
-  "h": 1176,
-  "w": 1761
- },
- "img/projects/kara-fox/karamockup3.png": {
-  "alpha": true,
-  "h": 1176,
-  "w": 1761
- },
- "img/projects/kara-fox/karaphone.png": {
-  "alpha": true,
-  "h": 3200,
-  "w": 3056
- },
- "img/projects/kara-fox/ladyredflowers.png": {
-  "alpha": false,
-  "h": 3200,
-  "w": 3056
  },
  "img/projects/kara-fox/shot-emboss-1920.png": {
   "alpha": false,
   "h": 3200,
   "w": 6176
  },
- "img/projects/kara-fox/typography.png": {
+ "img/projects/kara-fox/shot-frame-interior.png": {
+  "alpha": false,
+  "h": 2400,
+  "w": 4632
+ },
+ "img/projects/kara-fox/shot-frame-table.png": {
+  "alpha": false,
+  "h": 2400,
+  "w": 2292
+ },
+ "img/projects/kara-fox/shot-frame-wall.png": {
+  "alpha": false,
+  "h": 2400,
+  "w": 2292
+ },
+ "img/projects/kara-fox/shot-mirror.png": {
+  "alpha": false,
+  "h": 3200,
+  "w": 3056
+ },
+ "img/projects/kara-fox/shot-roses.png": {
+  "alpha": false,
+  "h": 3200,
+  "w": 3056
+ },
+ "img/projects/kara-fox/typo-cormorant.png": {
   "alpha": true,
   "h": 1656,
   "w": 3319
