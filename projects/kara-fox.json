@@ -77,7 +77,6 @@
     },
     {
       "type": "shot",
-      "crop": "16 / 10",
       "image": {
         "image": "img/projects/kara-fox/typography.png",
         "alt": "Типографика Kara Fox: шрифт Cormorant Garamond"
@@ -88,6 +87,7 @@
       "gap": false,
       "left": {
         "image": "img/projects/kara-fox/karaphone.png",
+        "plate": "both",
         "alt": "Главная страница сайта Kara Fox на экране смартфона"
       },
       "right": {
@@ -104,12 +104,12 @@
       },
       "right": {
         "image": "img/projects/kara-fox/3karaphones.png",
+        "plate": "both",
         "alt": "Мобильная версия портфолио Kara Fox на трёх экранах"
       }
     },
     {
       "type": "shot",
-      "crop": "16 / 10",
       "image": {
         "image": "img/projects/kara-fox/3desktopmockups.png",
         "alt": "Экраны десктопной версии Kara Fox: главная, портфолио и контакты"
@@ -124,6 +124,7 @@
       },
       "right": {
         "image": "img/projects/kara-fox/karamockup2.png",
+        "plate": "both",
         "alt": "Первый экран сайта Kara Fox"
       }
     },
@@ -132,6 +133,7 @@
       "gap": false,
       "left": {
         "image": "img/projects/kara-fox/karamockup3.png",
+        "plate": "both",
         "alt": "Страница контактов и записи на съёмку Kara Fox"
       },
       "right": {
