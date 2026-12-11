@@ -486,8 +486,6 @@ html.rm-off .bk-float { transition: none; }
 
 /* ---------- Kara Fox: плашки под картинками — #D2C3AD в обеих темах; палитра по макету —
    ячейки встык с общими тонкими серыми линиями, как все линии сайта, внутри поле 16 и прямоугольник цвета без обводки ---------- */
-html [data-case="kara-fox"] .uma-project,
-html.light-theme [data-case="kara-fox"] .uma-project { --up-panel: #d2c3ad; }
 html [data-case="kara-fox"] .uma-project__palette.is-framed { gap: 0; }
 html [data-case="kara-fox"] .uma-project__palette.is-framed li { border: 1px solid var(--line); }
 html [data-case="kara-fox"] .uma-project__palette.is-framed li + li { border-left: 0; }
@@ -806,4 +804,9 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 @media (max-width: 767px) {
   .uma-project p.uma-project__card-h { margin-top: 16px; gap: 12px; }
   .uma-project p.uma-project__card-x { margin-top: 8px; }
+}
+/* Kara Fox: подложка под мокапы по теме и кадры shot без лишних полей */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear { background: var(--up-panel); }
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure { aspect-ratio: var(--crop, var(--ar, auto)); }
 }
