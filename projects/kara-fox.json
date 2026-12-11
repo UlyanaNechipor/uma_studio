@@ -3,9 +3,9 @@
   "heads": "right",
   "fonts": "https://googleapis.com",
   "cover": {
-    "image": "img/projects/kara-fox/cover-3600.webp",
-    "alt": "Портрет из серии Kara Fox на первом экране кейса"
-  },
+  "image": "img/projects/kara-fox/cover-3600.png",
+  "alt": "Портрет из серии Kara Fox на первом экране кейса"
+},
   "lead": "",
   "intro": {
     "at": "7",
