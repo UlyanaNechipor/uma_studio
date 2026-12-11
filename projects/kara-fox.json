@@ -77,7 +77,6 @@
     },
     {
       "type": "shot",
-      "crop": "6176 / 3196",
       "image": {
         "image": "img/projects/kara-fox/typography.png",
         "alt": "Типографика Kara Fox: шрифт Cormorant Garamond"
@@ -109,7 +108,6 @@
     },
     {
       "type": "shot",
-      "crop": "6176 / 3196",
       "image": {
         "image": "img/projects/kara-fox/3desktopmockups.png",
         "alt": "Экраны десктопной версии Kara Fox: главная, портфолио и контакты"
