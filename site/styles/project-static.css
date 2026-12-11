@@ -806,7 +806,26 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project p.uma-project__card-x { margin-top: 8px; }
 }
 /* Kara Fox: подложка под мокапы по теме и кадры shot без лишних полей */
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear { background: var(--up-panel); }
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
+  background: var(--up-panel);
+  padding: calc(24 * var(--u));
+}
+/* Прозрачные мокапы в паре — целиком, без обрезки (иначе object-fit: cover съедает края) */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure.is-clear + .uma-project__figure.is-clear img,
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img {
+  object-fit: contain !important;
+  object-position: center;
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  height: 100%;
+}
+/* Кадр с картиной на тумбе: фокус левее, чтобы рама и кувшин были в центре фрейма */
+html [data-case="kara-fox"] .uma-project__pair img[src*="shot-frame-wall"],
+html [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"] {
+  object-position: 35% center;
+}
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
     aspect-ratio: var(--crop, var(--ar, auto));
