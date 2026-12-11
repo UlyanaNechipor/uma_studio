@@ -1,7 +1,7 @@
 {
   "title": "Kara Fox",
   "heads": "right",
-  "fonts": "https://googleapis.com",
+  "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap",
   "cover": {
     "image": "img/projects/kara-fox/cover-3600.png",
     "alt": "Портрет из серии Kara Fox на первом экране кейса"
@@ -36,7 +36,7 @@
       "crop": "4632 / 2400",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/kara-fox/image3.png",
+        "image": "img/projects/kara-fox/shot-frame-interior.png",
         "alt": "Фотография Kara Fox в деревянной рамке в интерьере"
       }
     },
@@ -77,64 +77,100 @@
     },
     {
       "type": "shot",
+      "crop": "16 / 10",
       "image": {
-        "image": "img/projects/kara-fox/typography.png",
-        "alt": "Типографика Kara Fox: шрифт Cormorant Garamond"
-      }
-    },
-    {
-      "type": "pair",
-      "gap": false,
-      "left": {
-        "image": "img/projects/kara-fox/karaphone.png",
-        "alt": "Главная страница сайта Kara Fox на экране смартфона"
-      },
-      "right": {
-        "image": "img/projects/kara-fox/ladyredflowers.png",
-        "alt": "Портрет с красными розами из портфолио Kara Fox"
-      }
-    },
-    {
-      "type": "pair",
-      "gap": false,
-      "left": {
-        "image": "img/projects/kara-fox/mirrorpic.png",
-        "alt": "Художественный снимок Kara Fox с зеркалом"
-      },
-      "right": {
-        "image": "img/projects/kara-fox/3karaphones.png",
-        "alt": "Мобильная версия портфолио Kara Fox на трёх экранах"
+        "image": "img/projects/kara-fox/mock-home.png",
+        "alt": "Главная страница сайта Kara Fox на экране ноутбука",
+        "plate": "panel"
       }
     },
     {
       "type": "shot",
+      "crop": "3319 / 1656",
       "image": {
-        "image": "img/projects/kara-fox/3desktopmockups.png",
-        "alt": "Экраны десктопной версии Kara Fox: главная, портфолио и контакты"
+        "image": "img/projects/kara-fox/typo-cormorant.png",
+        "alt": "Типографика Kara Fox: шрифт Cormorant Garamond"
       }
+    },
+    {
+      "type": "mockup",
+      "side": "right",
+      "image": {
+        "image": "img/projects/kara-fox/shot-roses.png",
+        "alt": "Портрет с красными розами из портфолио Kara Fox"
+      },
+      "screen": {
+        "image": "img/projects/kara-fox/home-m-3000.webp",
+        "alt": "Главная страница Kara Fox на телефоне"
+      }
+    },
+    {
+      "type": "mockup",
+      "side": "left",
+      "screen": {
+        "image": "img/projects/kara-fox/portfolio-m-3184.webp",
+        "alt": "Портфолио Kara Fox на телефоне"
+      },
+      "image": {
+        "image": "img/projects/kara-fox/shot-mirror.png",
+        "alt": "Художественный снимок Kara Fox с зеркалом"
+      }
+    },
+    {
+      "type": "phones",
+      "screens": [
+        {
+          "image": "img/projects/kara-fox/home-m-3000.webp",
+          "alt": "Главная на телефоне"
+        },
+        {
+          "image": "img/projects/kara-fox/portfolio-m-3184.webp",
+          "alt": "Портфолио на телефоне"
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "crop": "3056 / 3200",
+      "image": {
+        "image": "img/projects/kara-fox/mock-phones-trio.png",
+        "alt": "Мобильная версия портфолио Kara Fox на трёх экранах",
+        "plate": "panel"
+      }
+    },
+    {
+      "type": "screens",
+      "images": [
+        {
+          "image": "img/projects/kara-fox/screens-desktop.png",
+          "alt": "Экраны десктопной версии Kara Fox: главная, портфолио и контакты",
+          "w": 4632,
+          "h": 2400
+        }
+      ]
     },
     {
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/picturewithframe.png",
+        "image": "img/projects/kara-fox/mock-phone-angle.png",
+        "alt": "Главная страница сайта Kara Fox на экране смартфона"
+      },
+      "right": {
+        "image": "img/projects/kara-fox/shot-frame-table.png",
         "alt": "Работа Kara Fox в рамке на столе"
-      },
-      "right": {
-        "image": "img/projects/kara-fox/karamockup2.png",
-        "alt": "Первый экран сайта Kara Fox"
       }
     },
     {
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/karamockup3.png",
-        "alt": "Страница контактов и записи на съёмку Kara Fox"
+        "image": "img/projects/kara-fox/shot-frame-wall.png",
+        "alt": "Работа Kara Fox в интерьере на стене"
       },
       "right": {
-        "image": "img/projects/kara-fox/picframeonthewall.png",
-        "alt": "Работа Kara Fox в интерьере на стене"
+        "image": "img/projects/kara-fox/mock-contacts.png",
+        "alt": "Страница контактов и записи на съёмку Kara Fox"
       }
     },
     {
