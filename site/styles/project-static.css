@@ -805,7 +805,20 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project p.uma-project__card-h { margin-top: 16px; gap: 12px; }
   .uma-project p.uma-project__card-x { margin-top: 8px; }
 }
-/* Kara Fox: компактные пары 16:10, мокапы целиком на --up-panel, фокус фото */
+/* Kara Fox: обложка сверху, как медиа в Black Sable; название — под ней */
+html [data-case="kara-fox"] .uma-project {
+  display: flex;
+  flex-direction: column;
+}
+html [data-case="kara-fox"] .uma-project__cover {
+  order: -1;
+  margin-top: 0;
+}
+html [data-case="kara-fox"] .uma-project__top {
+  margin-top: var(--up-inner);
+}
+
+/* Kara Fox: нижние пары с десктоп-мокапами — 16:10; первые две — натуральная высота */
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair {
     aspect-ratio: 16 / 10;
@@ -814,6 +827,19 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     aspect-ratio: auto;
     height: 100%;
   }
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phone-angle"]),
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="karaphone"]),
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="shot-mirror"]),
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="mirrorpic"]) {
+    aspect-ratio: auto !important;
+  }
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phone-angle"]) > .uma-project__figure,
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="karaphone"]) > .uma-project__figure,
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="shot-mirror"]) > .uma-project__figure,
+  html [data-case="kara-fox"] .uma-project__pair:has(img[src*="mirrorpic"]) > .uma-project__figure {
+    aspect-ratio: var(--ar, auto) !important;
+    height: auto !important;
+  }
 }
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
   background: var(--up-panel);
@@ -821,6 +847,11 @@ html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
   align-items: center;
   justify-content: center;
   padding: calc(32 * var(--u));
+}
+/* Телефон в первой паре — без padding, чтобы не обрезать корпус сверху */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phone-angle"]),
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karaphone"]) {
+  padding: 0;
 }
 /* Прозрачные мокапы в паре — целиком, без обрезки */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,
