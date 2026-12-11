@@ -3,9 +3,9 @@
   "heads": "right",
   "fonts": "https://googleapis.com",
   "cover": {
-  "image": "img/projects/kara-fox/cover-3600.png",
-  "alt": "Портрет из серии Kara Fox на первом экране кейса"
-},
+    "image": "img/projects/kara-fox/cover-3600.png",
+    "alt": "Портрет из серии Kara Fox на первом экране кейса"
+  },
   "lead": "",
   "intro": {
     "at": "7",
@@ -17,8 +17,7 @@
       "crop": "2 / 1",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/kara-fox/shot-emboss-1920.webp",
-        "mobile": "img/projects/kara-fox/shot-emboss-m-1560.webp",
+        "image": "img/projects/kara-fox/shot-emboss-1920.png",
         "alt": "Тиснение логотипа Kara Fox на фактурной бумаге"
       }
     },
@@ -37,8 +36,7 @@
       "crop": "2 / 1",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/kara-fox/shot-frame-1920.webp",
-        "mobile": "img/projects/kara-fox/shot-frame-m-1560.webp",
+        "image": "img/projects/kara-fox/image3.png",
         "alt": "Фотография Kara Fox в деревянной рамке в интерьере"
       }
     },
@@ -52,28 +50,24 @@
       "at": 7,
       "images": [
         {
-          "image": "img/projects/kara-fox/role-concept-1600.webp",
           "alt": "Дизайн-концепт Kara Fox",
           "num": "01",
           "title": "Дизайн-концепт",
           "text": "Передали атмосферу fine art-фотографии через тёплые нейтральные оттенки, крупные поля и сдержанную ритмику, в которой каждый снимок раскрывается как отдельная работа."
         },
         {
-          "image": "img/projects/kara-fox/role-system-1600.webp",
           "alt": "Дизайн-система Kara Fox: сетка, палитра и типографика",
           "num": "02",
           "title": "Дизайн-система",
           "text": "Собрали правила сетки, палитры и отступов для десктопа и мобильной версии. Система позволяет добавлять новые серии и проекты без потери целостности страницы."
         },
         {
-          "image": "img/projects/kara-fox/role-portfolio-1600.webp",
           "alt": "Адаптивная лента портфолио Kara Fox",
           "num": "03",
           "title": "Адаптивное портфолио",
           "text": "Спроектировали гибкую ленту галереи, которая сама подстраивается под горизонтальные и вертикальные форматы кадров и сохраняет чистоту композиции на любом экране."
         },
         {
-          "image": "img/projects/kara-fox/role-dev-1600.webp",
           "alt": "Разработка на WordPress и интеграция Calendly",
           "num": "04",
           "title": "Разработка и запись",
@@ -85,7 +79,7 @@
       "type": "shot",
       "crop": "16 / 10",
       "image": {
-        "image": "img/projects/kara-fox/typo-cormorant-3088.webp",
+        "image": "img/projects/kara-fox/typography.png",
         "alt": "Типографика Kara Fox: шрифт Cormorant Garamond"
       }
     },
@@ -93,32 +87,31 @@
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/mock-phone-angle-1600.webp",
+        "image": "img/projects/kara-fox/karaphone.png",
         "alt": "Главная страница сайта Kara Fox на экране смартфона"
       },
       "right": {
-        "image": "img/projects/kara-fox/shot-roses-1600.webp",
+        "image": "img/projects/kara-fox/ladyredflowers.png",
         "alt": "Портрет с красными розами из портфолио Kara Fox"
       }
     },
     {
-      "type": "mockup",
-      "side": "left",
-      "image": {
-        "image": "img/projects/kara-fox/shot-mirror-1281.webp",
+      "type": "pair",
+      "gap": false,
+      "left": {
+        "image": "img/projects/kara-fox/mirrorpic.png",
         "alt": "Художественный снимок Kara Fox с зеркалом"
       },
-      "screen": {
-        "video": "img/projects/kara-fox/screen-mobile.mp4",
-        "poster": "img/projects/kara-fox/screen-mobile-poster.webp",
-        "alt": "Мобильная версия портфолио Kara Fox"
+      "right": {
+        "image": "img/projects/kara-fox/3karaphones.png",
+        "alt": "Мобильная версия портфолио Kara Fox на трёх экранах"
       }
     },
     {
       "type": "shot",
       "crop": "16 / 10",
       "image": {
-        "image": "img/projects/kara-fox/screens-desktop-3088.webp",
+        "image": "img/projects/kara-fox/3desktopmockups.png",
         "alt": "Экраны десктопной версии Kara Fox: главная, портфолио и контакты"
       }
     },
@@ -126,11 +119,11 @@
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/shot-table-frame-1600.webp",
+        "image": "img/projects/kara-fox/picturewithframe.png",
         "alt": "Работа Kara Fox в рамке на столе"
       },
       "right": {
-        "image": "img/projects/kara-fox/mock-home-plate-1600.webp",
+        "image": "img/projects/kara-fox/karamockup2.png",
         "alt": "Первый экран сайта Kara Fox"
       }
     },
@@ -138,11 +131,11 @@
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/mock-contacts-plate-1600.webp",
+        "image": "img/projects/kara-fox/karamockup3.png",
         "alt": "Страница контактов и записи на съёмку Kara Fox"
       },
       "right": {
-        "image": "img/projects/kara-fox/shot-wall-frame-1600.webp",
+        "image": "img/projects/kara-fox/picframeonthewall.png",
         "alt": "Работа Kara Fox в интерьере на стене"
       }
     },
