@@ -314,11 +314,6 @@
   "h": 3000,
   "w": 5760
  },
- "img/projects/kara-fox/home-m-3000.webp": {
-  "alpha": false,
-  "h": 7996,
-  "w": 3000
- },
  "img/projects/kara-fox/mock-contacts.png": {
   "alpha": true,
   "h": 1176,
@@ -338,11 +333,6 @@
   "alpha": true,
   "h": 3200,
   "w": 3056
- },
- "img/projects/kara-fox/portfolio-m-3184.webp": {
-  "alpha": false,
-  "h": 4510,
-  "w": 3184
  },
  "img/projects/kara-fox/screens-desktop.png": {
   "alpha": true,
