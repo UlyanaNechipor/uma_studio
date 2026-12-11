@@ -314,6 +314,26 @@
   "h": 3000,
   "w": 5760
  },
+ "img/projects/kara-fox/image3.png": {
+  "alpha": false,
+  "h": 2400,
+  "w": 4632
+ },
+ "img/projects/kara-fox/karaphone.png": {
+  "alpha": true,
+  "h": 3200,
+  "w": 3056
+ },
+ "img/projects/kara-fox/shot-emboss-1920.png": {
+  "alpha": false,
+  "h": 3200,
+  "w": 6176
+ },
+ "img/projects/kara-fox/typography.png": {
+  "alpha": false,
+  "h": 3196,
+  "w": 6176
+ },
  "img/projects/rosi/account-3600.webp": {
   "alpha": false,
   "h": 1930,
