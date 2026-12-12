@@ -918,28 +918,29 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     }, { passive: true });
     addEventListener('pointerdown', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      pulse = 1.6;
-      if (mx !== -1000) {
-        // явный отпечаток в точке клика — иначе на стоячем курсоре импульс не виден
-        pts.unshift({ x: sx === -1000 ? mx : sx, y: sy === -1000 ? my : sy, h: 1.2, age: 0 });
-        if (pts.length > MAX) pts.length = MAX;
-        wake();
-      }
+      // как ReactiveField: snap позиции + burst 1.4
+      pulse = 1.4;
+      if (mx !== -1000) { sx = mx; sy = my; }
+      else if (e.clientX != null) { mx = sx = e.clientX; my = sy = e.clientY; }
+      pts.unshift({ x: sx, y: sy, h: 0.84 * boost, age: 0 });
+      if (pts.length > MAX) pts.length = MAX;
+      wake();
     }, { passive: true });
     function wake() { if (running) return; running = true; last = performance.now(); cv.style.visibility = 'visible'; if (hc) hc.style.visibility = 'visible'; requestAnimationFrame(frame); }
     function frame(now) {
       var dtMs = Math.min(64, Math.max(0, now - last)); var dt = dtMs / 1000; last = now;
-      var follow = lerpK(0.11, dtMs);   // ленивое следование, как phosphor-trail на khasiyev
+      var follow = lerpK(0.11, dtMs);   // ReactiveField: lerp 0.11
       ctx.clearRect(0, 0, innerWidth, innerHeight);
-      spd *= Math.pow(0.86, dt * 60);   // затухание скорости
-      pulse *= Math.pow(0.82, dt * 60);
+      spd *= Math.pow(0.86, dt * 60);   // speed *= 0.86 / frame
+      pulse *= Math.pow(0.8, dt * 60);  // burst *= 0.8 / frame
       if (mx !== -1000) {
         var ox = sx, oy = sy;
         sx += (mx - sx) * follow; sy += (my - sy) * follow;
         vx = sx - ox; vy = sy - oy;
         var p0 = pts[0];
         var dd = p0 ? Math.hypot(sx - p0.x, sy - p0.y) : 0;
-        var heat = (0.55 + 0.35 * (hot ? 1 : 0) + 0.45 * pulse) * boost;
+        // inject ≈ 0.275*speed + 0.6*burst (+ hover boost поверх нашей палитры)
+        var heat = (0.28 * spd + 0.6 * pulse + 0.35 * (hot ? 1 : 0) + 0.22) * boost;
         if (!p0) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
         else if (dd > 4) {
           var ns = Math.min(36, Math.ceil(dd / 4));
@@ -1412,7 +1413,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
           var vel = (x - lx) * (1000 / 60) / Math.max(1, dtMs);
           vx += (vel - vx) * lerpK(0.2, dtMs);
         }
-        var targetTilt = reduce ? 0 : clamp(0.9 * vx, -12, 12);
+        var targetTilt = reduce ? 0 : clamp(0.55 * vx, -12, 12);
         root._tilt = (root._tilt || 0) + (targetTilt - (root._tilt || 0)) * (reduce ? 1 : lerpK(0.11, dtMs));
         root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + root._tilt.toFixed(2) + 'deg)';
         var settled = Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2 && Math.abs(root._tilt) < .05;
