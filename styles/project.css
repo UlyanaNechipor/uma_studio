@@ -308,7 +308,8 @@ html #sos-page .uma-project{
   flex-direction: column;
   min-width: 0;
   max-width: 100%;
-}html #sos-page [data-case="kara-fox"] .uma-project > *{
+  padding-top: 0; 
+}html #sos-page [data-case="kara-fox"] .uma-project > *:not(.uma-project__cover){
   min-width: 0;
   max-width: 100%;
 }@media (max-width: 767px){html #sos-page [data-case="kara-fox"] .uma-project,html.light-theme #sos-page [data-case="kara-fox"] .uma-project{
@@ -316,7 +317,23 @@ html #sos-page .uma-project{
   }
 }html #sos-page [data-case="kara-fox"] .uma-project__cover{
   order: -1;
-  margin-top: 0;
+  box-sizing: border-box;
+  width: calc(100% + 2 * var(--up-pad));
+  max-width: none;
+  margin: 0 calc(var(--up-pad) * -1);
+  aspect-ratio: auto !important;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: var(--up-ph, #111);
+  flex: none;
+}html #sos-page [data-case="kara-fox"] .uma-project__cover img{
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center;
 }html #sos-page [data-case="kara-fox"] .uma-project__top{
   margin-top: var(--up-inner);
 }html #sos-page [data-case="kara-fox"] .uma-project p.uma-project__line{
@@ -393,20 +410,26 @@ html #sos-page .uma-project{
   max-width: 100%;
   height: auto !important;
   object-fit: contain !important;
+}html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel{
+  background: var(--up-panel) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  min-width: 0;
+  overflow: hidden;
+}html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel img{
+  width: 100%;
+  max-width: 100%;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center;
+  margin: auto;
 }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]){
     margin-top: var(--gap-12);
   }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair{
     margin-top: var(--gap-12);
-  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure{
+  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel{
     aspect-ratio: 1544 / 800 !important;
-    background: transparent !important;
-    overflow: hidden;
-    min-width: 0;
-  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure img{
-    width: 100%;
-    max-width: 100%;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center;
   }
 }
