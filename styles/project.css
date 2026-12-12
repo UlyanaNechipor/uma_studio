@@ -352,6 +352,15 @@ html #sos-page .uma-project{
   width: 100%;
   height: 100% !important;
   margin: auto;
+}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) img{
+    width: calc(553 / 764 * 100%);
+    max-width: calc(553 / 764 * 100%);
+    height: auto !important;
+    max-height: calc(350 / 800 * 100%);
+    aspect-ratio: 553 / 350;
+    object-fit: contain !important;
+    flex: none;
+  }
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"]{
   object-position: 35% center !important;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-frame-wall"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"]{
