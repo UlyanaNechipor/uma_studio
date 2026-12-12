@@ -907,7 +907,7 @@ html [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"] {
     aspect-ratio: var(--crop, var(--ar, auto));
   }
 }
-/* Широкие фото-кадры — без серых полей; прозрачные мокапы с plate сохраняют --up-panel */
+/* Широкие фото-кадры — без серых полей */
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
   background: transparent !important;
   aspect-ratio: auto !important;
@@ -920,4 +920,24 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel {
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   height: auto !important;
   object-fit: contain !important;
+}
+/* Три десктоп-экрана: ряд 1544×800 по макету, тёмные зазоры 16px из PNG */
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) {
+    margin-top: 16px;
+  }
+  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair {
+    margin-top: 16px;
+  }
+  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure {
+    aspect-ratio: 1544 / 800 !important;
+    background: transparent !important;
+    overflow: hidden;
+  }
+  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure img {
+    width: 100%;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center;
+  }
 }
