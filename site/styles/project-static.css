@@ -878,6 +878,21 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   height: 100% !important;
   margin: auto;
 }
+/* Десктоп-мокапы в нижних парах: 553×350 в карточке 764×800, по центру */
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]) img,
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) img {
+    width: calc(553 / 764 * 100%);
+    max-width: calc(553 / 764 * 100%);
+    height: auto !important;
+    max-height: calc(350 / 800 * 100%);
+    aspect-ratio: 553 / 350;
+    object-fit: contain !important;
+    flex: none;
+  }
+}
 /* Фокус фото в паре: зеркало и картина на стене */
 html [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],
 html [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"] {
