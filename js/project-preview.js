@@ -211,7 +211,7 @@
           y += (ty - y) * lerpK(FOLLOW_Y, dtMs);
           var vel = (x - lx) * (1000 / 60) / Math.max(1, dtMs);
           vx += (vel - vx) * lerpK(0.2, dtMs);
-          var targetTilt = Math.max(-TILT_MAX, Math.min(TILT_MAX, 0.55 * vx));
+          var targetTilt = Math.max(-TILT_MAX, Math.min(TILT_MAX, 0.9 * vx));
           tilt += (targetTilt - tilt) * lerpK(TILT_K, dtMs);
         }
         root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';

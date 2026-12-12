@@ -73,7 +73,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { passive: true });
   window.addEventListener('pointerdown', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    pulse = 1; if (mouseX !== -1000) wake();
+    pulse = 1.6;
+    if (mouseX !== -1000) {
+      points.unshift({
+        x: smoothedX === -1000 ? mouseX : smoothedX,
+        y: smoothedY === -1000 ? mouseY : smoothedY,
+        alpha: 1.25
+      });
+      if (points.length > maxPoints) points.length = maxPoints;
+      wake();
+    }
   }, { passive: true });
 
   function wake() {
