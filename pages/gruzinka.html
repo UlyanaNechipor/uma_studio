@@ -1195,7 +1195,13 @@ var t=q(s),pg=b.querySelector('.cs-book__page');pg.appendChild(t.content.cloneNo
     }, { passive: true });
     addEventListener('pointerdown', function (e) {
       if (e.pointerType && e.pointerType !== 'mouse') return;
-      pulse = 1; if (mx !== -1000) wake();
+      pulse = 1.6;
+      if (mx !== -1000) {
+        // явный отпечаток в точке клика — иначе на стоячем курсоре импульс не виден
+        pts.unshift({ x: sx === -1000 ? mx : sx, y: sy === -1000 ? my : sy, h: 1.2, age: 0 });
+        if (pts.length > MAX) pts.length = MAX;
+        wake();
+      }
     }, { passive: true });
     function wake() { if (running) return; running = true; last = performance.now(); cv.style.visibility = 'visible'; if (hc) hc.style.visibility = 'visible'; requestAnimationFrame(frame); }
     function frame(now) {
@@ -1683,7 +1689,7 @@ var t=q(s),pg=b.querySelector('.cs-book__page');pg.appendChild(t.content.cloneNo
           var vel = (x - lx) * (1000 / 60) / Math.max(1, dtMs);
           vx += (vel - vx) * lerpK(0.2, dtMs);
         }
-        var targetTilt = reduce ? 0 : clamp(0.55 * vx, -12, 12);
+        var targetTilt = reduce ? 0 : clamp(0.9 * vx, -12, 12);
         root._tilt = (root._tilt || 0) + (targetTilt - (root._tilt || 0)) * (reduce ? 1 : lerpK(0.11, dtMs));
         root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + root._tilt.toFixed(2) + 'deg)';
         var settled = Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2 && Math.abs(root._tilt) < .05;
