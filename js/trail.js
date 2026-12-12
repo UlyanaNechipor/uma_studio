@@ -73,16 +73,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { passive: true });
   window.addEventListener('pointerdown', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    pulse = 1.6;
-    if (mouseX !== -1000) {
-      points.unshift({
-        x: smoothedX === -1000 ? mouseX : smoothedX,
-        y: smoothedY === -1000 ? mouseY : smoothedY,
-        alpha: 1.25
-      });
-      if (points.length > maxPoints) points.length = maxPoints;
-      wake();
+    pulse = 1.4;
+    if (e.clientX != null) {
+      mouseX = e.clientX; mouseY = e.clientY;
+      smoothedX = mouseX; smoothedY = mouseY;
     }
+    points.unshift({
+      x: smoothedX === -1000 ? mouseX : smoothedX,
+      y: smoothedY === -1000 ? mouseY : smoothedY,
+      alpha: 0.84 * boost
+    });
+    if (points.length > maxPoints) points.length = maxPoints;
+    wake();
   }, { passive: true });
 
   function wake() {
@@ -99,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     spd *= Math.pow(0.86, (dtMs / 1000) * 60);
-    pulse *= Math.pow(0.82, (dtMs / 1000) * 60);
+    pulse *= Math.pow(0.8, (dtMs / 1000) * 60);
 
     if (mouseX !== -1000) {
       var ox = smoothedX, oy = smoothedY;
@@ -109,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var p0 = points[0];
       var dist = p0 ? Math.hypot(smoothedX - p0.x, smoothedY - p0.y) : 0;
-      var heat = (0.85 + 0.35 * (hot ? 1 : 0) + 0.45 * pulse) * boost;
+      var heat = (0.28 * spd + 0.6 * pulse + 0.35 * (hot ? 1 : 0) + 0.22) * boost;
       if (!p0) {
         points.unshift({ x: smoothedX, y: smoothedY, alpha: heat });
       } else if (dist > 2) {
