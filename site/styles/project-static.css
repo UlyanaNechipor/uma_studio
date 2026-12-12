@@ -805,10 +805,19 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project p.uma-project__card-h { margin-top: 16px; gap: 12px; }
   .uma-project p.uma-project__card-x { margin-top: 8px; }
 }
-/* Kara Fox: обложка сверху, как медиа в Black Sable; название — под ней */
-html [data-case="kara-fox"] .uma-project {
+/* Kara Fox: обложка сверху, как медиа в Black Sable; название — под ней.
+   Подложки мокапов (--up-panel) всегда #D6CEC3, без смены при теме. */
+html [data-case="kara-fox"] .uma-project,
+html.light-theme [data-case="kara-fox"] .uma-project {
+  --up-panel: #D6CEC3;
   display: flex;
   flex-direction: column;
+}
+@media (max-width: 767px) {
+  html [data-case="kara-fox"] .uma-project,
+  html.light-theme [data-case="kara-fox"] .uma-project {
+    --up-panel: #D6CEC3;
+  }
 }
 html [data-case="kara-fox"] .uma-project__cover {
   order: -1;
