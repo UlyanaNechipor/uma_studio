@@ -111,18 +111,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var p0 = points[0];
       var dist = p0 ? Math.hypot(smoothedX - p0.x, smoothedY - p0.y) : 0;
-      // inject только от скорости и burst — на месте шлейф тухнет
-      var heat = (0.28 * spd + 0.6 * pulse) * boost;
-      if (hot) heat += 0.12 * spd * boost;
-      if (!p0 && heat > 0.04) {
+      var moving = dist > 2 || spd > 0.08;
+      var heat = 0;
+      if (pulse > 0.05) heat = Math.max(heat, 0.9 * pulse * boost);
+      if (moving) heat = Math.max(heat, (0.55 + 0.45 * spd + (hot ? 0.2 : 0)) * boost);
+      if (!p0 && heat > 0.08) {
         points.unshift({ x: smoothedX, y: smoothedY, alpha: heat });
-      } else if (dist > 2 && heat > 0.04) {
-        var ns = Math.min(24, Math.ceil(dist / 4));
+      } else if (dist > 2 && heat > 0.08) {
+        var ns = Math.min(24, Math.ceil(dist / 3.5));
         for (var k = 1; k <= ns; k++) {
           points.unshift({
             x: p0.x + (smoothedX - p0.x) * k / ns,
             y: p0.y + (smoothedY - p0.y) * k / ns,
-            alpha: heat * (0.65 + 0.35 * spd)
+            alpha: heat * (0.7 + 0.3 * spd)
           });
         }
         if (points.length > maxPoints) points.length = maxPoints;
