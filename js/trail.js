@@ -111,10 +111,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var p0 = points[0];
       var dist = p0 ? Math.hypot(smoothedX - p0.x, smoothedY - p0.y) : 0;
-      var heat = (0.28 * spd + 0.6 * pulse + 0.35 * (hot ? 1 : 0) + 0.22) * boost;
-      if (!p0) {
+      // inject только от скорости и burst — на месте шлейф тухнет
+      var heat = (0.28 * spd + 0.6 * pulse) * boost;
+      if (hot) heat += 0.12 * spd * boost;
+      if (!p0 && heat > 0.04) {
         points.unshift({ x: smoothedX, y: smoothedY, alpha: heat });
-      } else if (dist > 2) {
+      } else if (dist > 2 && heat > 0.04) {
         var ns = Math.min(24, Math.ceil(dist / 4));
         for (var k = 1; k <= ns; k++) {
           points.unshift({
@@ -124,14 +126,12 @@ document.addEventListener('DOMContentLoaded', function () {
           });
         }
         if (points.length > maxPoints) points.length = maxPoints;
-      } else {
-        p0.alpha = Math.min(1.2, p0.alpha + (dtMs / 1000) * (0.9 + pulse));
       }
     } else {
       smoothedX = smoothedY = -1000;
     }
 
-    var fade = 0.014 + 0.008 * (1 - Math.min(1, spd)); // медленнее остывание → длиннее шлейф
+    var fade = 0.014 + 0.008 * (1 - Math.min(1, spd));
     for (var i = 0; i < points.length; i++) points[i].alpha -= fade * (dtMs / 16.67);
     points = points.filter(function (p) { return p.alpha > 0; });
 
@@ -160,8 +160,7 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    var settled = mouseX === -1000 || (Math.abs(mouseX - smoothedX) < 1 && Math.abs(mouseY - smoothedY) < 1);
-    if (!points.length && settled && pulse < 0.02) {
+    if (!points.length && pulse < 0.02 && spd < 0.02) {
       running = false;
       canvas.style.visibility = 'hidden';
       return;

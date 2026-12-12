@@ -3,8 +3,8 @@
   "heads": "right",
   "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap",
   "cover": {
-    "image": "img/projects/kara-fox/cover-2400.webp",
-    "alt": "Главный портрет девушки в белом на первом экране кейса"
+    "image": "img/projects/kara-fox/mock-phone-angle.png",
+    "alt": "iPhone с главной страницей сайта Kara Fox на первом экране кейса"
   },
   "lead": "",
   "intro": {

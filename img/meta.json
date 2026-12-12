@@ -1,477 +1,502 @@
 {
- "img/covers/arine-atelier-mockup.webp": {
-  "alpha": false,
-  "h": 960,
-  "w": 1520
- },
- "img/covers/black-sable-laptop.webp": {
-  "alpha": false,
-  "h": 960,
-  "w": 1520
- },
- "img/covers/gruzinka-soon.webp": {
-  "alpha": false,
-  "h": 960,
-  "w": 1520
- },
- "img/covers/kara-fox-glass.webp": {
-  "alpha": false,
-  "h": 960,
-  "w": 1520
- },
- "img/covers/rosi-mockup.webp": {
-  "alpha": false,
-  "h": 960,
-  "w": 1520
- },
- "img/covers/sure-steel.webp": {
-  "alpha": false,
-  "h": 960,
-  "w": 1520
- },
- "img/gallery/arine-mockup-2400.webp": {
-  "alpha": false,
-  "h": 1263,
-  "w": 2400
- },
- "img/gallery/kara-fox-mockup-2400.webp": {
-  "alpha": false,
-  "h": 1263,
-  "w": 2400
- },
- "img/gallery/rosi-1536.webp": {
-  "alpha": false,
-  "h": 1024,
-  "w": 1536
- },
- "img/gallery/sure-2400.webp": {
-  "alpha": false,
-  "h": 1803,
-  "w": 2400
- },
- "img/mobile/arine-atelier-2g.webp": {
-  "alpha": false,
-  "h": 1000,
-  "w": 1600
- },
- "img/mobile/arine-atelier-mockup.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/black-sable-laptop.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/black-sable-slats.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/gruzinka-soon-1.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/gruzinka-soon-2.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/kara-fox-glass.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/kara-fox-table.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/rosi-laptop.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/rosi-phone.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/sure-blue.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/mobile/sure-steel.webp": {
-  "alpha": false,
-  "h": 900,
-  "w": 1600
- },
- "img/og/arine-atelier.jpg": {
-  "alpha": false,
-  "h": 630,
-  "w": 1200
- },
- "img/og/black-sable.jpg": {
-  "alpha": false,
-  "h": 630,
-  "w": 1200
- },
- "img/og/gruzinka.jpg": {
-  "alpha": false,
-  "h": 630,
-  "w": 1200
- },
- "img/og/kara-fox.jpg": {
-  "alpha": false,
-  "h": 630,
-  "w": 1200
- },
- "img/og/rosi.jpg": {
-  "alpha": false,
-  "h": 630,
-  "w": 1200
- },
- "img/og/sure.jpg": {
-  "alpha": false,
-  "h": 630,
-  "w": 1200
- },
- "img/projects/arine-atelier/about-3600.webp": {
-  "alpha": false,
-  "h": 7343,
-  "w": 3600
- },
- "img/projects/arine-atelier/about-m-3025.webp": {
-  "alpha": false,
-  "h": 7425,
-  "w": 3025
- },
- "img/projects/arine-atelier/cover-3600.webp": {
-  "alpha": false,
-  "h": 1563,
-  "w": 3600
- },
- "img/projects/arine-atelier/directions-3600.webp": {
-  "alpha": false,
-  "h": 4053,
-  "w": 3600
- },
- "img/projects/arine-atelier/directions-m-3600.webp": {
-  "alpha": false,
-  "h": 6816,
-  "w": 3600
- },
- "img/projects/arine-atelier/phones-3600.webp": {
-  "alpha": false,
-  "h": 2847,
-  "w": 3600
- },
- "img/projects/arine-atelier/phones-m-2386.webp": {
-  "alpha": false,
-  "h": 2219,
-  "w": 2386
- },
- "img/projects/arine-atelier/phones-news-3598.webp": {
-  "alpha": false,
-  "h": 2974,
-  "w": 3598
- },
- "img/projects/arine-atelier/phones-news-m-2392.webp": {
-  "alpha": false,
-  "h": 2219,
-  "w": 2392
- },
- "img/projects/arine-atelier/project-3600.webp": {
-  "alpha": false,
-  "h": 3833,
-  "w": 3600
- },
- "img/projects/arine-atelier/project-m-3600.webp": {
-  "alpha": false,
-  "h": 6415,
-  "w": 3600
- },
- "img/projects/arine-atelier/tablet-3597.webp": {
-  "alpha": false,
-  "h": 2851,
-  "w": 3597
- },
- "img/projects/arine-atelier/tablet-m-3480.webp": {
-  "alpha": false,
-  "h": 2348,
-  "w": 3480
- },
- "img/projects/arine-atelier/tablet-news-3600.webp": {
-  "alpha": false,
-  "h": 2970,
-  "w": 3600
- },
- "img/projects/arine-atelier/tablet-news-m-1694.webp": {
-  "alpha": false,
-  "h": 2368,
-  "w": 1694
- },
- "img/projects/black-sable/desk-home-poster.webp": {
-  "alpha": false,
-  "h": 1200,
-  "w": 1920
- },
- "img/projects/black-sable/film-poster-v.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1080
- },
- "img/projects/black-sable/film-poster.webp": {
-  "alpha": false,
-  "h": 1080,
-  "w": 1920
- },
- "img/projects/black-sable/mock-macbook-2896.webp": {
-  "alpha": false,
-  "h": 2172,
-  "w": 2896
- },
- "img/projects/black-sable/role-concept-1600.webp": {
-  "alpha": true,
-  "h": 877,
-  "w": 1600
- },
- "img/projects/black-sable/role-stock-1600.webp": {
-  "alpha": true,
-  "h": 877,
-  "w": 1600
- },
- "img/projects/black-sable/role-system-1600.webp": {
-  "alpha": false,
-  "h": 877,
-  "w": 1600
- },
- "img/projects/black-sable/role-tracking-1600.webp": {
-  "alpha": true,
-  "h": 877,
-  "w": 1600
- },
- "img/projects/black-sable/role-ux-1600.webp": {
-  "alpha": true,
-  "h": 877,
-  "w": 1600
- },
- "img/projects/black-sable/screen-catalog-poster.webp": {
-  "alpha": false,
-  "h": 1688,
-  "w": 780
- },
- "img/projects/black-sable/screen-home-poster.webp": {
-  "alpha": false,
-  "h": 1688,
-  "w": 780
- },
- "img/projects/black-sable/screen-product-poster.webp": {
-  "alpha": false,
-  "h": 1688,
-  "w": 780
- },
- "img/projects/black-sable/shot-cape-m-1560.webp": {
-  "alpha": false,
-  "h": 2338,
-  "w": 1560
- },
- "img/projects/black-sable/shot-chair-1281.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1281
- },
- "img/projects/black-sable/shot-collar-m-1560.webp": {
-  "alpha": false,
-  "h": 2338,
-  "w": 1560
- },
- "img/projects/black-sable/shot-hands-1920.webp": {
-  "alpha": false,
-  "h": 1281,
-  "w": 1920
- },
- "img/projects/black-sable/shot-knit-1920.webp": {
-  "alpha": false,
-  "h": 1281,
-  "w": 1920
- },
- "img/projects/black-sable/shot-red-1281.webp": {
-  "alpha": false,
-  "h": 1920,
-  "w": 1281
- },
- "img/projects/black-sable/typo-3088.webp": {
-  "alpha": false,
-  "h": 1930,
-  "w": 3088
- },
- "img/projects/kara-fox/cover-2400.webp": {
-  "alpha": false,
-  "h": 1409,
-  "w": 2400
- },
- "img/projects/kara-fox/mock-contacts.png": {
-  "alpha": true,
-  "h": 1176,
-  "w": 1761
- },
- "img/projects/kara-fox/mock-home.png": {
-  "alpha": true,
-  "h": 1176,
-  "w": 1761
- },
- "img/projects/kara-fox/mock-phone-angle.png": {
-  "alpha": true,
-  "h": 3200,
-  "w": 3056
- },
- "img/projects/kara-fox/mock-phones-trio.png": {
-  "alpha": true,
-  "h": 3200,
-  "w": 3056
- },
- "img/projects/kara-fox/screens-desktop.png": {
-  "alpha": true,
-  "h": 1865,
-  "w": 3600
- },
- "img/projects/kara-fox/shot-emboss-1920.png": {
-  "alpha": false,
-  "h": 1865,
-  "w": 3600
- },
- "img/projects/kara-fox/shot-frame-interior.png": {
-  "alpha": false,
-  "h": 1865,
-  "w": 3600
- },
- "img/projects/kara-fox/shot-frame-table.png": {
-  "alpha": false,
-  "h": 2400,
-  "w": 2292
- },
- "img/projects/kara-fox/shot-frame-wall.png": {
-  "alpha": false,
-  "h": 2400,
-  "w": 2292
- },
- "img/projects/kara-fox/shot-mirror.png": {
-  "alpha": false,
-  "h": 3200,
-  "w": 3056
- },
- "img/projects/kara-fox/shot-roses.png": {
-  "alpha": false,
-  "h": 3200,
-  "w": 3056
- },
- "img/projects/kara-fox/typo-cormorant.png": {
-  "alpha": true,
-  "h": 1656,
-  "w": 3319
- },
- "img/projects/rosi/account-3600.webp": {
-  "alpha": false,
-  "h": 1930,
-  "w": 3600
- },
- "img/projects/rosi/catalog-3600.webp": {
-  "alpha": false,
-  "h": 5409,
-  "w": 3600
- },
- "img/projects/rosi/catalog-desktop-3600.webp": {
-  "alpha": false,
-  "h": 2217,
-  "w": 3600
- },
- "img/projects/rosi/cover-3600.webp": {
-  "alpha": false,
-  "h": 2217,
-  "w": 3600
- },
- "img/projects/rosi/home-3600.webp": {
-  "alpha": false,
-  "h": 4365,
-  "w": 3600
- },
- "img/projects/rosi/mobile-3600.webp": {
-  "alpha": false,
-  "h": 3571,
-  "w": 3600
- },
- "img/projects/rosi/product-3600.webp": {
-  "alpha": false,
-  "h": 4613,
-  "w": 3600
- },
- "img/projects/rosi/typography-3600.webp": {
-  "alpha": false,
-  "h": 1695,
-  "w": 3600
- },
- "img/projects/sure/catalog-3600.webp": {
-  "alpha": false,
-  "h": 2385,
-  "w": 3600
- },
- "img/projects/sure/catalog-m-1800.webp": {
-  "alpha": false,
-  "h": 3358,
-  "w": 1800
- },
- "img/projects/sure/cover-3600.webp": {
-  "alpha": false,
-  "h": 2025,
-  "w": 3600
- },
- "img/projects/sure/duo-a-2400.webp": {
-  "alpha": false,
-  "h": 2655,
-  "w": 2400
- },
- "img/projects/sure/duo-b-2400.webp": {
-  "alpha": false,
-  "h": 2773,
-  "w": 2400
- },
- "img/projects/sure/home-3600.webp": {
-  "alpha": false,
-  "h": 7865,
-  "w": 3600
- },
- "img/projects/sure/mobile-3600.webp": {
-  "alpha": false,
-  "h": 1616,
-  "w": 3600
- },
- "img/projects/sure/mobile-m-2906.webp": {
-  "alpha": false,
-  "h": 1616,
-  "w": 2906
- },
- "img/projects/sure/palette-poster-v.webp": {
-  "alpha": false,
-  "h": 1350,
-  "w": 1080
- },
- "img/projects/sure/palette-poster.webp": {
-  "alpha": false,
-  "h": 1080,
-  "w": 1920
- },
- "img/projects/sure/product-3600.webp": {
-  "alpha": false,
-  "h": 2804,
-  "w": 3600
- },
- "img/projects/sure/product-m-1800.webp": {
-  "alpha": false,
-  "h": 4698,
-  "w": 1800
- }
+  "img/covers/arine-atelier-mockup.webp": {
+    "alpha": false,
+    "h": 960,
+    "w": 1520
+  },
+  "img/covers/black-sable-laptop.webp": {
+    "alpha": false,
+    "h": 960,
+    "w": 1520
+  },
+  "img/covers/gruzinka-soon.webp": {
+    "alpha": false,
+    "h": 960,
+    "w": 1520
+  },
+  "img/covers/kara-fox-glass.webp": {
+    "alpha": false,
+    "h": 960,
+    "w": 1520
+  },
+  "img/covers/rosi-mockup.webp": {
+    "alpha": false,
+    "h": 960,
+    "w": 1520
+  },
+  "img/covers/sure-steel.webp": {
+    "alpha": false,
+    "h": 960,
+    "w": 1520
+  },
+  "img/gallery/arine-mockup-2400.webp": {
+    "alpha": false,
+    "h": 1263,
+    "w": 2400
+  },
+  "img/gallery/kara-fox-mockup-2400.webp": {
+    "alpha": false,
+    "h": 1263,
+    "w": 2400
+  },
+  "img/gallery/rosi-1536.webp": {
+    "alpha": false,
+    "h": 1024,
+    "w": 1536
+  },
+  "img/gallery/sure-2400.webp": {
+    "alpha": false,
+    "h": 1803,
+    "w": 2400
+  },
+  "img/mobile/arine-atelier-2g.webp": {
+    "alpha": false,
+    "h": 1000,
+    "w": 1600
+  },
+  "img/mobile/arine-atelier-mockup.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/black-sable-laptop.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/black-sable-slats.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/gruzinka-soon-1.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/gruzinka-soon-2.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/kara-fox-glass.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/kara-fox-table.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/rosi-laptop.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/rosi-phone.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/sure-blue.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/mobile/sure-steel.webp": {
+    "alpha": false,
+    "h": 900,
+    "w": 1600
+  },
+  "img/og/arine-atelier.jpg": {
+    "alpha": false,
+    "h": 630,
+    "w": 1200
+  },
+  "img/og/black-sable.jpg": {
+    "alpha": false,
+    "h": 630,
+    "w": 1200
+  },
+  "img/og/gruzinka.jpg": {
+    "alpha": false,
+    "h": 630,
+    "w": 1200
+  },
+  "img/og/kara-fox.jpg": {
+    "alpha": false,
+    "h": 630,
+    "w": 1200
+  },
+  "img/og/rosi.jpg": {
+    "alpha": false,
+    "h": 630,
+    "w": 1200
+  },
+  "img/og/sure.jpg": {
+    "alpha": false,
+    "h": 630,
+    "w": 1200
+  },
+  "img/projects/arine-atelier/about-3600.webp": {
+    "alpha": false,
+    "h": 7343,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/about-m-3025.webp": {
+    "alpha": false,
+    "h": 7425,
+    "w": 3025
+  },
+  "img/projects/arine-atelier/cover-3600.webp": {
+    "alpha": false,
+    "h": 1563,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/directions-3600.webp": {
+    "alpha": false,
+    "h": 4053,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/directions-m-3600.webp": {
+    "alpha": false,
+    "h": 6816,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/phones-3600.webp": {
+    "alpha": false,
+    "h": 2847,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/phones-m-2386.webp": {
+    "alpha": false,
+    "h": 2219,
+    "w": 2386
+  },
+  "img/projects/arine-atelier/phones-news-3598.webp": {
+    "alpha": false,
+    "h": 2974,
+    "w": 3598
+  },
+  "img/projects/arine-atelier/phones-news-m-2392.webp": {
+    "alpha": false,
+    "h": 2219,
+    "w": 2392
+  },
+  "img/projects/arine-atelier/project-3600.webp": {
+    "alpha": false,
+    "h": 3833,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/project-m-3600.webp": {
+    "alpha": false,
+    "h": 6415,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/tablet-3597.webp": {
+    "alpha": false,
+    "h": 2851,
+    "w": 3597
+  },
+  "img/projects/arine-atelier/tablet-m-3480.webp": {
+    "alpha": false,
+    "h": 2348,
+    "w": 3480
+  },
+  "img/projects/arine-atelier/tablet-news-3600.webp": {
+    "alpha": false,
+    "h": 2970,
+    "w": 3600
+  },
+  "img/projects/arine-atelier/tablet-news-m-1694.webp": {
+    "alpha": false,
+    "h": 2368,
+    "w": 1694
+  },
+  "img/projects/black-sable/desk-home-poster.webp": {
+    "alpha": false,
+    "h": 1200,
+    "w": 1920
+  },
+  "img/projects/black-sable/film-poster-v.webp": {
+    "alpha": false,
+    "h": 1920,
+    "w": 1080
+  },
+  "img/projects/black-sable/film-poster.webp": {
+    "alpha": false,
+    "h": 1080,
+    "w": 1920
+  },
+  "img/projects/black-sable/mock-macbook-2896.webp": {
+    "alpha": false,
+    "h": 2172,
+    "w": 2896
+  },
+  "img/projects/black-sable/role-concept-1600.webp": {
+    "alpha": true,
+    "h": 877,
+    "w": 1600
+  },
+  "img/projects/black-sable/role-stock-1600.webp": {
+    "alpha": true,
+    "h": 877,
+    "w": 1600
+  },
+  "img/projects/black-sable/role-system-1600.webp": {
+    "alpha": false,
+    "h": 877,
+    "w": 1600
+  },
+  "img/projects/black-sable/role-tracking-1600.webp": {
+    "alpha": true,
+    "h": 877,
+    "w": 1600
+  },
+  "img/projects/black-sable/role-ux-1600.webp": {
+    "alpha": true,
+    "h": 877,
+    "w": 1600
+  },
+  "img/projects/black-sable/screen-catalog-poster.webp": {
+    "alpha": false,
+    "h": 1688,
+    "w": 780
+  },
+  "img/projects/black-sable/screen-home-poster.webp": {
+    "alpha": false,
+    "h": 1688,
+    "w": 780
+  },
+  "img/projects/black-sable/screen-product-poster.webp": {
+    "alpha": false,
+    "h": 1688,
+    "w": 780
+  },
+  "img/projects/black-sable/shot-cape-m-1560.webp": {
+    "alpha": false,
+    "h": 2338,
+    "w": 1560
+  },
+  "img/projects/black-sable/shot-chair-1281.webp": {
+    "alpha": false,
+    "h": 1920,
+    "w": 1281
+  },
+  "img/projects/black-sable/shot-collar-m-1560.webp": {
+    "alpha": false,
+    "h": 2338,
+    "w": 1560
+  },
+  "img/projects/black-sable/shot-hands-1920.webp": {
+    "alpha": false,
+    "h": 1281,
+    "w": 1920
+  },
+  "img/projects/black-sable/shot-knit-1920.webp": {
+    "alpha": false,
+    "h": 1281,
+    "w": 1920
+  },
+  "img/projects/black-sable/shot-red-1281.webp": {
+    "alpha": false,
+    "h": 1920,
+    "w": 1281
+  },
+  "img/projects/black-sable/typo-3088.webp": {
+    "alpha": false,
+    "h": 1930,
+    "w": 3088
+  },
+  "img/projects/kara-fox/cover-1200.webp": {
+    "alpha": false,
+    "h": 1257,
+    "w": 1200
+  },
+  "img/projects/kara-fox/cover-2400.webp": {
+    "alpha": false,
+    "h": 2513,
+    "w": 2400
+  },
+  "img/projects/kara-fox/mock-contacts-1200.webp": {
+    "alpha": false,
+    "h": 801,
+    "w": 1200
+  },
+  "img/projects/kara-fox/mock-contacts-1761.webp": {
+    "alpha": false,
+    "h": 1176,
+    "w": 1761
+  },
+  "img/projects/kara-fox/mock-contacts.png": {
+    "alpha": true,
+    "h": 1176,
+    "w": 1761
+  },
+  "img/projects/kara-fox/mock-home-1200.webp": {
+    "alpha": false,
+    "h": 801,
+    "w": 1200
+  },
+  "img/projects/kara-fox/mock-home-1761.webp": {
+    "alpha": false,
+    "h": 1176,
+    "w": 1761
+  },
+  "img/projects/kara-fox/mock-home.png": {
+    "alpha": true,
+    "h": 1176,
+    "w": 1761
+  },
+  "img/projects/kara-fox/mock-phone-angle.png": {
+    "alpha": true,
+    "h": 3200,
+    "w": 3056
+  },
+  "img/projects/kara-fox/mock-phones-trio.png": {
+    "alpha": true,
+    "h": 3200,
+    "w": 3056
+  },
+  "img/projects/kara-fox/screens-desktop.png": {
+    "alpha": true,
+    "h": 1865,
+    "w": 3600
+  },
+  "img/projects/kara-fox/shot-emboss-1920.png": {
+    "alpha": false,
+    "h": 1865,
+    "w": 3600
+  },
+  "img/projects/kara-fox/shot-frame-interior.png": {
+    "alpha": false,
+    "h": 1865,
+    "w": 3600
+  },
+  "img/projects/kara-fox/shot-frame-table.png": {
+    "alpha": false,
+    "h": 2400,
+    "w": 2292
+  },
+  "img/projects/kara-fox/shot-frame-wall.png": {
+    "alpha": false,
+    "h": 2400,
+    "w": 2292
+  },
+  "img/projects/kara-fox/shot-mirror.png": {
+    "alpha": false,
+    "h": 3200,
+    "w": 3056
+  },
+  "img/projects/kara-fox/shot-roses.png": {
+    "alpha": false,
+    "h": 3200,
+    "w": 3056
+  },
+  "img/projects/kara-fox/typo-cormorant.png": {
+    "alpha": true,
+    "h": 1656,
+    "w": 3319
+  },
+  "img/projects/rosi/account-3600.webp": {
+    "alpha": false,
+    "h": 1930,
+    "w": 3600
+  },
+  "img/projects/rosi/catalog-3600.webp": {
+    "alpha": false,
+    "h": 5409,
+    "w": 3600
+  },
+  "img/projects/rosi/catalog-desktop-3600.webp": {
+    "alpha": false,
+    "h": 2217,
+    "w": 3600
+  },
+  "img/projects/rosi/cover-3600.webp": {
+    "alpha": false,
+    "h": 2217,
+    "w": 3600
+  },
+  "img/projects/rosi/home-3600.webp": {
+    "alpha": false,
+    "h": 4365,
+    "w": 3600
+  },
+  "img/projects/rosi/mobile-3600.webp": {
+    "alpha": false,
+    "h": 3571,
+    "w": 3600
+  },
+  "img/projects/rosi/product-3600.webp": {
+    "alpha": false,
+    "h": 4613,
+    "w": 3600
+  },
+  "img/projects/rosi/typography-3600.webp": {
+    "alpha": false,
+    "h": 1695,
+    "w": 3600
+  },
+  "img/projects/sure/catalog-3600.webp": {
+    "alpha": false,
+    "h": 2385,
+    "w": 3600
+  },
+  "img/projects/sure/catalog-m-1800.webp": {
+    "alpha": false,
+    "h": 3358,
+    "w": 1800
+  },
+  "img/projects/sure/cover-3600.webp": {
+    "alpha": false,
+    "h": 2025,
+    "w": 3600
+  },
+  "img/projects/sure/duo-a-2400.webp": {
+    "alpha": false,
+    "h": 2655,
+    "w": 2400
+  },
+  "img/projects/sure/duo-b-2400.webp": {
+    "alpha": false,
+    "h": 2773,
+    "w": 2400
+  },
+  "img/projects/sure/home-3600.webp": {
+    "alpha": false,
+    "h": 7865,
+    "w": 3600
+  },
+  "img/projects/sure/mobile-3600.webp": {
+    "alpha": false,
+    "h": 1616,
+    "w": 3600
+  },
+  "img/projects/sure/mobile-m-2906.webp": {
+    "alpha": false,
+    "h": 1616,
+    "w": 2906
+  },
+  "img/projects/sure/palette-poster-v.webp": {
+    "alpha": false,
+    "h": 1350,
+    "w": 1080
+  },
+  "img/projects/sure/palette-poster.webp": {
+    "alpha": false,
+    "h": 1080,
+    "w": 1920
+  },
+  "img/projects/sure/product-3600.webp": {
+    "alpha": false,
+    "h": 2804,
+    "w": 3600
+  },
+  "img/projects/sure/product-m-1800.webp": {
+    "alpha": false,
+    "h": 4698,
+    "w": 1800
+  }
 }
