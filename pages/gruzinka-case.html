@@ -1185,17 +1185,19 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
         vx = sx - ox; vy = sy - oy;
         var p0 = pts[0];
         var dd = p0 ? Math.hypot(sx - p0.x, sy - p0.y) : 0;
-        // inject ≈ 0.275*speed + 0.6*burst (+ hover boost поверх нашей палитры)
-        var heat = (0.28 * spd + 0.6 * pulse + 0.35 * (hot ? 1 : 0) + 0.22) * boost;
-        if (!p0) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
-        else if (dd > 4) {
+        // как ReactiveField: inject только от скорости и burst — на месте след тухнет
+        var heat = (0.28 * spd + 0.6 * pulse) * boost;
+        if (hot) heat += 0.12 * spd * boost; // hover усиливает только в движении
+        if (!p0 && heat > 0.04) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
+        else if (dd > 4 && heat > 0.04) {
           var ns = Math.min(36, Math.ceil(dd / 4));
           for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: heat * (0.65 + 0.35 * spd), age: 0 });
           if (pts.length > MAX) pts.length = MAX;
-        } else p0.h = Math.min(1.15, p0.h + dt * (1.1 + 0.9 * (hot ? 1 : 0) + pulse));
+        }
+        // стоим на месте — не греем голову, только остывание ниже
       } else { sx = sy = -1000; }
-      // остывание ~1.4 с — длиннее и мягче прежнего короткого шлейфа
-      pts.forEach(function (p, i) { if (i || mx === -1000) p.h -= dt * 0.72; p.age += dt; });
+      // тушим все точки, включая голову (~1.4 с); на месте пятно исчезает
+      pts.forEach(function (p) { p.h -= dt * 0.72; p.age += dt; });
       pts = pts.filter(function (p) { return p.h > 0; });
       var LT = document.documentElement.classList.contains('light-theme');
       oc.globalCompositeOperation = 'source-over'; oc.fillStyle = '#000'; oc.fillRect(0, 0, innerWidth, innerHeight);
@@ -1221,7 +1223,10 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       }
       ctx.putImageData(img, 0, 0);
       copyHeader();
-      if (!pts.length && mx === -1000 && pulse < 0.02) { running = false; cv.style.visibility = 'hidden'; if (hc) hc.style.visibility = 'hidden'; return; }
+      // останавливаем цикл, когда всё остыло (в т.ч. курсор на месте)
+      if (!pts.length && pulse < 0.02 && spd < 0.02) {
+        running = false; cv.style.visibility = 'hidden'; if (hc) hc.style.visibility = 'hidden'; return;
+      }
       requestAnimationFrame(frame);
     }
   }
