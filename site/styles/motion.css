@@ -5,7 +5,7 @@
 @media (min-width: 1025px) and (hover: hover) { html, body, a, button { cursor: pointer;} }
 
 /* ---------- фон за курсором и смена темы ---------- */
-#trail, #wipe { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }
+#trail, #wipe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
 #trail { z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }
 html.light-theme #trail, html.light-theme .hd__trail { mix-blend-mode: multiply; }   /* светлый фон притухает, тёмный подсвечивается — размытие одинаковое */
 /* след курсора виден и на шапке: копия общего холста, обрезанная по шапке */
