@@ -826,6 +826,11 @@ html [data-case="kara-fox"] .uma-project__cover {
 html [data-case="kara-fox"] .uma-project__top {
   margin-top: var(--up-inner);
 }
+/* Акцентная строка — на всю ширину материалов */
+html [data-case="kara-fox"] .uma-project p.uma-project__line {
+  max-width: none;
+  width: 100%;
+}
 
 /* Kara Fox: карточки пар — 764×800 по макету 1920; между блоками 16px */
 html [data-case="kara-fox"] .uma-project__pair {
