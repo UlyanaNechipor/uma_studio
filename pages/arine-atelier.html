@@ -488,15 +488,19 @@
 }html #sos-page [data-case="kara-fox"] .uma-project__top{
   margin-top: var(--up-inner);
 }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair{
-    aspect-ratio: 16 / 10;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure{
     aspect-ratio: auto;
-    height: 100%;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phone-angle"]),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="karaphone"]),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="shot-mirror"]),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mirrorpic"]){
-    aspect-ratio: auto !important;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phone-angle"]) > .uma-project__figure,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="karaphone"]) > .uma-project__figure,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="shot-mirror"]) > .uma-project__figure,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mirrorpic"]) > .uma-project__figure{
-    aspect-ratio: var(--ar, auto) !important;
+    align-items: stretch;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure{
+    aspect-ratio: 764 / 800 !important;
     height: auto !important;
+    position: relative;
+    overflow: hidden;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure:not(.is-clear) img{
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover !important;
   }
 }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear{
   background: var(--up-panel);
@@ -511,37 +515,8 @@
   position: relative !important;
   inset: auto !important;
   width: 100%;
-  height: auto !important;
-  max-height: 100%;
+  height: 100% !important;
   margin: auto;
-}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]){
-    align-items: stretch;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure.is-clear,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure.is-clear{
-    align-self: start;
-    height: auto !important;
-    aspect-ratio: auto !important;
-    padding: 16px;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure.is-clear img,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure.is-clear img{
-    width: 100%;
-    height: auto !important;
-    object-fit: contain !important;
-    position: relative !important;
-    inset: auto !important;
-    margin: 0;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure:not(.is-clear),html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure:not(.is-clear){
-    aspect-ratio: auto !important;
-    height: auto !important;
-    min-height: 100%;
-    align-self: stretch;
-    position: relative;
-    overflow: hidden;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure:not(.is-clear) img,html #sos-page [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure:not(.is-clear) img{
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100%;
-    height: 100% !important;
-    object-fit: cover !important;
-  }
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"]{
   object-position: 35% center !important;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-frame-wall"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"]{
