@@ -850,17 +850,14 @@ html [data-case="kara-fox"] .uma-project__top {
     height: auto !important;
   }
 }
+/* Подложки с мокапами: отступы 16px по макету (Figma), мокап по центру */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
   background: var(--up-panel);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(32 * var(--u));
-}
-/* Телефон в первой паре — без padding, чтобы не обрезать корпус сверху */
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phone-angle"]),
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karaphone"]) {
-  padding: 0;
+  box-sizing: border-box;
+  padding: 16px;
 }
 /* Прозрачные мокапы в паре — целиком, без обрезки */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,
@@ -870,10 +867,11 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   position: relative !important;
   inset: auto !important;
   width: 100%;
-  height: 100%;
+  height: auto !important;
+  max-height: 100%;
   margin: auto;
 }
-/* Пара с тремя телефонами: высота от мокапа, соседнее фото кропается под ту же высоту */
+/* Пара с тремя телефонами: высота от мокапа + 16px, соседнее фото кропается под ту же высоту */
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]),
   html [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) {
@@ -883,8 +881,8 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   html [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure.is-clear {
     align-self: start;
     height: auto !important;
-    aspect-ratio: var(--ar, auto) !important;
-    padding: 0;
+    aspect-ratio: auto !important;
+    padding: 16px;
   }
   html [data-case="kara-fox"] .uma-project__pair:has(img[src*="mock-phones-trio"]) > .uma-project__figure.is-clear img,
   html [data-case="kara-fox"] .uma-project__pair:has(img[src*="3karaphones"]) > .uma-project__figure.is-clear img {
@@ -913,11 +911,6 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
     object-fit: cover !important;
   }
 }
-/* На телефоне трио тоже без лишнего padding */
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-phones-trio"]),
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="3karaphones"]) {
-  padding: 0;
-}
 /* Фокус фото в паре: зеркало и картина на стене */
 html [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],
 html [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"] {
@@ -940,6 +933,8 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-pa
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel {
   background: var(--up-panel) !important;
   aspect-ratio: auto !important;
+  box-sizing: border-box;
+  padding: 16px !important;
 }
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   height: auto !important;
