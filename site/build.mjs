@@ -743,10 +743,10 @@ for (const [f, h] of Object.entries(pages)) writeFileSync(join(OUT, f), version(
 const versioned = version(html);
 
 // Заголовки кеша для хостинга (Netlify / Cloudflare Pages читают этот файл сами; для других — см. README):
-// страница не кешируется, файлы с ?v= — на год.
+// любая HTML-страница (главная и кейсы) — no-cache; файлы с ?v= — на год.
 writeFileSync(join(OUT, '_headers'), `/
   Cache-Control: no-cache
-/index.html
+/*.html
   Cache-Control: no-cache
 /styles/*
   Cache-Control: public, max-age=31536000, immutable

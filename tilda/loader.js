@@ -95,10 +95,29 @@
       window.__sosSha = res.sha; window.__sosRepo = REPO;
       mountPage(mount, res.t, res.base);
       try { if (/^[0-9a-f]{40}$/.test(res.sha)) localStorage.setItem(KEY + '_ok', res.sha); } catch (e) {}
+      // как в core.html: если показали копию из кэша/prefetch, а в static.json уже новый sha — перезагрузка
+      revalidate(res.sha);
     }).catch(function (e) {
       try { console.error('Shape of Sense: страница не загрузилась', e); } catch (_) {}
       html.classList.remove('js', 'sos-wait');
     });
+  }
+
+  function revalidate(shown) {
+    var rawP = fetch('https://raw.githubusercontent.com/' + REPO + '/main/tilda/static.json?t=' + Math.floor(Date.now() / 30000), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    var apiP = fetch('https://api.github.com/repos/' + REPO + '/contents/tilda/static.json?ref=main', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { return JSON.parse(atob(String(j.content).replace(/\s/g, ''))); });
+    timeout(new Promise(function (ok, no) {
+      var useRaw = function () { rawP.then(ok, no); };
+      apiP.then(ok, useRaw); setTimeout(useRaw, 1200);
+    }), 4000).then(function (j) {
+      var sha = j && j.sha;
+      if (!sha || sha === shown || !/^[0-9a-f]{40}$/.test(sha)) return;
+      try { localStorage.setItem(KEY, sha); localStorage.setItem(KEY + '_ok', sha); } catch (e) {}
+      location.reload();
+    }).catch(function () {});
   }
 
   // относительные адреса фрагмента → адреса на jsDelivr; ссылки от корня сайта (/rosi, /#projects) — как есть
