@@ -604,7 +604,7 @@
   }
 }
 </style>
-<style>@media (min-width: 1025px) and (hover: hover){html,html body.t-body,html #sos-page a,html #sos-page button{ cursor: pointer;} }html #sos-page #trail,html #sos-page #wipe{ position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }html #sos-page #trail{ z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }html.light-theme #sos-page #trail,html.light-theme #sos-page .hd__trail{ mix-blend-mode: multiply; }html #sos-page .hd__trail{ position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 120px);   
+<style>@media (min-width: 1025px) and (hover: hover){html,html body.t-body,html #sos-page a,html #sos-page button{ cursor: pointer;} }html #sos-page #trail,html #sos-page #wipe{ position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }html #sos-page #trail{ z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }html.light-theme #sos-page #trail,html.light-theme #sos-page .hd__trail{ mix-blend-mode: multiply; }html #sos-page .hd__trail{ position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 120px);   
   pointer-events: none; z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }html #sos-page .hd > :not(.hd__trail){ position: relative; z-index: 1; }html #sos-page .hd{ isolation: isolate; overflow: hidden; }html #sos-page #wipe{ z-index: -1; }html #sos-page main{ position: relative; z-index: 1; }html #sos-page .ft{ z-index: 10; }html body.t-body{ background: transparent; }html{ background: var(--bg); transition: background-color .5s var(--m-out); }html.is-wiping{ transition: none; }html #sos-page .hd__ic{ position: relative; display: block; width: 100%; height: 100%; transition: transform .6s var(--m-out); }html #sos-page .hd__ic svg{
   position: absolute; top: 29%; left: 29%; width: 42%; height: 42%;   
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
@@ -1119,22 +1119,23 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     });
   }
 
-  /* ---------------- фон за курсором ---------------- */
+  /* ---------------- фон за курсором ----------------
+     Физика как на khasiyev.com: ленивый lerp (~0.11), инерция скорости, мягкий длинный шлейф,
+     на hover/click — сильнее «нагрев». Только fine-pointer; на таче выключен. */
   function trail() {
-    if (reduce) return;
+    if (reduce || !mouse) return;
     var cv = $('#trail'), ctx = cv.getContext('2d'), RES = 0.5;
-    // шапка непрозрачная и лежит поверх общего холста — в неё копируется верхняя полоса следа
     var hc = $('.hd__trail'), hctx = hc && hc.getContext('2d'), hd = $('.hd');
-    var off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true }), img = null;   // off — маска мазка (яркость = «нагрев»)
-    /* тон по нагреву: фон как будто сам чувствителен к теплу — след остаётся в тоне самого фона,
-       тёмный (#111211) слегка подсвечивается тем же оттенком, светлый (#fbfbfb) слегка притухает */
+    var off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true }), img = null;
     var LUT_L = new Uint8ClampedArray(256), LUT_D = new Uint8ClampedArray(256 * 3);
-    var INK = [17, 18, 17], LIFT = 50;   // пик подсветки тёмной темы, в пропорциях самого фона
+    var INK = [17, 18, 17], LIFT = 50;
     for (var q = 0; q < 256; q++) {
-      var m = q / 255, d = Math.pow(m, .8);
-      LUT_L[q] = 255 - 34 * d;
-      for (var c = 0; c < 3; c++) LUT_D[q * 3 + c] = LIFT * d * INK[c] / 18;
+      var m0 = q / 255, d0 = Math.pow(m0, .8);
+      LUT_L[q] = 255 - 34 * d0;
+      for (var c = 0; c < 3; c++) LUT_D[q * 3 + c] = LIFT * d0 * INK[c] / 18;
     }
+    /* k — доля сглаживания за кадр 60fps; dt мс → независимый от FPS lerp (как lerpK на khasiyev) */
+    function lerpK(k, dtMs) { return 1 - Math.pow(1 - k, 60 * Math.min(64, Math.max(0, dtMs)) / 1000); }
     function size() {
       cv.width = Math.ceil(innerWidth * RES); cv.height = Math.ceil(innerHeight * RES); ctx.setTransform(RES, 0, 0, RES, 0, 0);
       off.width = cv.width; off.height = cv.height; oc.setTransform(RES, 0, 0, RES, 0, 0); img = ctx.createImageData(cv.width, cv.height);
@@ -1146,44 +1147,61 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       hctx.drawImage(cv, 0, 0, cv.width, hc.height, 0, 0, hc.width, hc.height);
     }
     size(); addEventListener('resize', size);
-    /* след как на термочувствительной плёнке: где курсор задержался — «нагрелось» пятно тона темы;
-       быстрый проход оставляет бледный след, задержка — заметнее; пятна медленно остывают и расплываются */
-    var mx = -1000, my = -1000, sx = -1000, sy = -1000, pts = [], MAX = 120, running = false, last = 0;
-    function input(x, y) { mx = x; my = y; if (sx === -1000) { sx = x; sy = y; } wake(); }
-    addEventListener('mousemove', function (e) { input(e.clientX, e.clientY); });
-    addEventListener('touchstart', function (e) { if (e.touches[0]) input(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    addEventListener('touchmove', function (e) { if (e.touches[0]) input(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    function off() { mx = my = -1000; }
-    addEventListener('touchend', off); addEventListener('touchcancel', off); document.addEventListener('mouseleave', off);
+    var mx = -1000, my = -1000, sx = -1000, sy = -1000, vx = 0, vy = 0, spd = 0;
+    var pts = [], MAX = 140, running = false, last = 0, boost = 1, pulse = 0, hot = false;
+    function input(x, y) {
+      if (sx !== -1000) { var dx = x - mx, dy = y - my; spd = Math.min(1, spd + Math.hypot(dx, dy) / 90); }
+      mx = x; my = y; if (sx === -1000) { sx = x; sy = y; } wake();
+    }
+    addEventListener('mousemove', function (e) { input(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener('mouseleave', function () { mx = my = -1000; hot = false; boost = 1; });
+    document.addEventListener('mouseenter', function (e) { if (e && e.clientX != null) input(e.clientX, e.clientY); });
+    // интерактив: ссылки/кнопки — сильнее след; клик — короткий импульс
+    function isHit(el) { return !!(el && el.closest && el.closest('a, button, [role="button"], .prow, .hd__theme, .btn')); }
+    addEventListener('pointerover', function (e) { if (isHit(e.target)) { hot = true; boost = 1.45; } }, { passive: true });
+    addEventListener('pointerout', function (e) {
+      if (isHit(e.target) && !isHit(e.relatedTarget)) { hot = false; boost = 1; }
+    }, { passive: true });
+    addEventListener('pointerdown', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      pulse = 1; if (mx !== -1000) wake();
+    }, { passive: true });
     function wake() { if (running) return; running = true; last = performance.now(); cv.style.visibility = 'visible'; if (hc) hc.style.visibility = 'visible'; requestAnimationFrame(frame); }
     function frame(now) {
-      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+      var dtMs = Math.min(64, Math.max(0, now - last)); var dt = dtMs / 1000; last = now;
+      var follow = lerpK(0.11, dtMs);   // ленивое следование, как phosphor-trail на khasiyev
       ctx.clearRect(0, 0, innerWidth, innerHeight);
+      spd *= Math.pow(0.86, dt * 60);   // затухание скорости
+      pulse *= Math.pow(0.82, dt * 60);
       if (mx !== -1000) {
-        sx += (mx - sx) * .55; sy += (my - sy) * .55;   // голова следа идёт почти вплотную за курсором
+        var ox = sx, oy = sy;
+        sx += (mx - sx) * follow; sy += (my - sy) * follow;
+        vx = sx - ox; vy = sy - oy;
         var p0 = pts[0];
         var dd = p0 ? Math.hypot(sx - p0.x, sy - p0.y) : 0;
-        if (!p0) pts.unshift({ x: sx, y: sy, h: .7, age: 0 });
-        else if (dd > 5) {   // резкий рывок — дробим отрезок на частые отпечатки, чтобы мазок оставался сплошным
-          var ns = Math.min(40, Math.ceil(dd / 5));
-          for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: .7, age: 0 });
+        var heat = (0.55 + 0.35 * (hot ? 1 : 0) + 0.45 * pulse) * boost;
+        if (!p0) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
+        else if (dd > 4) {
+          var ns = Math.min(36, Math.ceil(dd / 4));
+          for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: heat * (0.65 + 0.35 * spd), age: 0 });
           if (pts.length > MAX) pts.length = MAX;
-        }
-        else p0.h = Math.min(1, p0.h + dt * 1.6);   // курсор стоит — пятно «нагревается»
+        } else p0.h = Math.min(1.15, p0.h + dt * (1.1 + 0.9 * (hot ? 1 : 0) + pulse));
       } else { sx = sy = -1000; }
-      pts.forEach(function (p, i) { if (i || mx === -1000) p.h -= dt * 1.15; p.age += dt; });   // остывание ~0,9 с — короткий шлейф
+      // остывание ~1.4 с — длиннее и мягче прежнего короткого шлейфа
+      pts.forEach(function (p, i) { if (i || mx === -1000) p.h -= dt * 0.72; p.age += dt; });
       pts = pts.filter(function (p) { return p.h > 0; });
-      /* единый мазок: отпечатки складываются по максимуму (lighten), а не накладываются — без бусин в следе;
-         затем маска переводится в тон самой темы: в тёмной подсветка поверх фона (screen), в светлой притухание (multiply) */
       var LT = document.documentElement.classList.contains('light-theme');
       oc.globalCompositeOperation = 'source-over'; oc.fillStyle = '#000'; oc.fillRect(0, 0, innerWidth, innerHeight);
       oc.globalCompositeOperation = 'lighten';
+      var stretch = 1 + Math.min(0.55, Math.hypot(vx, vy) * 0.045);   // растяжение по скорости
       for (var i = pts.length - 1; i >= 0; i--) {
-        var p = pts[i], r = 46 + 18 * Math.min(1, p.age / 1.2), v = Math.round(255 * Math.pow(p.h, .7));
-        oc.save(); oc.translate(p.x, p.y); oc.scale(.78, 1);   // овал, как отпечаток пальца
+        var p = pts[i], r = (50 + 22 * Math.min(1, p.age / 1.4)) * (0.9 + 0.15 * Math.min(1, p.h));
+        var v = Math.round(255 * Math.pow(Math.min(1, p.h), .68));
+        oc.save(); oc.translate(p.x, p.y);
+        if (Math.hypot(vx, vy) > 0.4) oc.rotate(Math.atan2(vy, vx));
+        oc.scale(stretch * 0.72, 1 / Math.sqrt(stretch));
         var g = oc.createRadialGradient(0, 0, 0, 0, 0, r);
-        // яркость красного канала — «нагрев» в этой точке (lighten берёт максимум, поэтому отпечатки не складываются)
-        g.addColorStop(0, 'rgb(' + v + ',0,0)'); g.addColorStop(.5, 'rgb(' + (v * .6 | 0) + ',0,0)'); g.addColorStop(1, '#000');
+        g.addColorStop(0, 'rgb(' + v + ',0,0)'); g.addColorStop(.48, 'rgb(' + (v * .55 | 0) + ',0,0)'); g.addColorStop(1, '#000');
         oc.fillStyle = g; oc.beginPath(); oc.arc(0, 0, r, 0, 6.2832); oc.fill();
         oc.restore();
       }
@@ -1196,7 +1214,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
       }
       ctx.putImageData(img, 0, 0);
       copyHeader();
-      if (!pts.length && mx === -1000) { running = false; cv.style.visibility = 'hidden'; if (hc) hc.style.visibility = 'hidden'; return; }
+      if (!pts.length && mx === -1000 && pulse < 0.02) { running = false; cv.style.visibility = 'hidden'; if (hc) hc.style.visibility = 'hidden'; return; }
       requestAnimationFrame(frame);
     }
   }
@@ -1621,12 +1639,25 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     function hide() { if (hideT) return; hideT = setTimeout(function () { hideT = 0; open = false; root.classList.remove('is-open'); }, 140); }
     function loop() {
       cancelAnimationFrame(raf);
-      (function step() {
-        var dx = (tx - x) * (reduce ? 1 : 0.12); x += dx; y += (ty - y) * (reduce ? 1 : 0.12);
-        vx += (dx - vx) * 0.2; var tilt = reduce ? 0 : clamp(vx * 0.35, -5, 5);
-        root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
-        if (open || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) raf = requestAnimationFrame(step);
-      })();
+      var last = performance.now();
+      // физика как IndexList на khasiyev: разные оси, tilt от скорости, lerp независим от FPS
+      function lerpK(k, dtMs) { return 1 - Math.pow(1 - k, 60 * Math.min(64, Math.max(0, dtMs)) / 1000); }
+      (function step(now) {
+        var dtMs = Math.min(64, Math.max(0, now - last)); last = now;
+        if (reduce) { x = tx; y = ty; vx = 0; }
+        else {
+          var lx = x;
+          x += (tx - x) * lerpK(0.16, dtMs);
+          y += (ty - y) * lerpK(0.13, dtMs);
+          var vel = (x - lx) * (1000 / 60) / Math.max(1, dtMs);
+          vx += (vel - vx) * lerpK(0.2, dtMs);
+        }
+        var targetTilt = reduce ? 0 : clamp(0.55 * vx, -12, 12);
+        root._tilt = (root._tilt || 0) + (targetTilt - (root._tilt || 0)) * (reduce ? 1 : lerpK(0.11, dtMs));
+        root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + root._tilt.toFixed(2) + 'deg)';
+        var settled = Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2 && Math.abs(root._tilt) < .05;
+        if (open || !settled) raf = requestAnimationFrame(step);
+      })(last);
     }
     // строка под курсором: полоса во всю ширину списка
     var pend = false;
