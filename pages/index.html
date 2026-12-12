@@ -939,19 +939,20 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
         vx = sx - ox; vy = sy - oy;
         var p0 = pts[0];
         var dd = p0 ? Math.hypot(sx - p0.x, sy - p0.y) : 0;
-        // как ReactiveField: inject только от скорости и burst — на месте след тухнет
-        var heat = (0.28 * spd + 0.6 * pulse) * boost;
-        if (hot) heat += 0.12 * spd * boost; // hover усиливает только в движении
-        if (!p0 && heat > 0.04) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
-        else if (dd > 4 && heat > 0.04) {
-          var ns = Math.min(36, Math.ceil(dd / 4));
-          for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: heat * (0.65 + 0.35 * spd), age: 0 });
+        // inject только при движении/burst — на месте не греем (главное правило)
+        var moving = dd > 3 || spd > 0.08;
+        var heat = 0;
+        if (pulse > 0.05) heat = Math.max(heat, 0.9 * pulse * boost);
+        if (moving) heat = Math.max(heat, (0.55 + 0.45 * spd + (hot ? 0.2 : 0)) * boost);
+        if (!p0 && heat > 0.08) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
+        else if (dd > 3 && heat > 0.08) {
+          var ns = Math.min(36, Math.ceil(dd / 3.5));
+          for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: heat * (0.7 + 0.3 * spd), age: 0 });
           if (pts.length > MAX) pts.length = MAX;
         }
-        // стоим на месте — не греем голову, только остывание ниже
       } else { sx = sy = -1000; }
-      // тушим все точки, включая голову (~1.4 с); на месте пятно исчезает
-      pts.forEach(function (p) { p.h -= dt * 0.72; p.age += dt; });
+      // остывание всех точек ~1.3 с от полной яркости; на месте — только оно
+      pts.forEach(function (p) { p.h -= dt * 0.75; p.age += dt; });
       pts = pts.filter(function (p) { return p.h > 0; });
       var LT = document.documentElement.classList.contains('light-theme');
       oc.globalCompositeOperation = 'source-over'; oc.fillStyle = '#000'; oc.fillRect(0, 0, innerWidth, innerHeight);
