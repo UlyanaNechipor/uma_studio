@@ -548,6 +548,20 @@
 }html #sos-page [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img{
   height: auto !important;
   object-fit: contain !important;
+}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]){
+    margin-top: 16px;
+  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair{
+    margin-top: 16px;
+  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure{
+    aspect-ratio: 1544 / 800 !important;
+    background: transparent !important;
+    overflow: hidden;
+  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure img{
+    width: 100%;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center;
+  }
 }
 </style>
 <style>@media (min-width: 1025px) and (hover: hover){html,html body.t-body,html #sos-page a,html #sos-page button{ cursor: pointer;} }html #sos-page #trail,html #sos-page #wipe{ position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }html #sos-page #trail{ z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }html.light-theme #sos-page #trail,html.light-theme #sos-page .hd__trail{ mix-blend-mode: multiply; }html #sos-page .hd__trail{ position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 120px);   
