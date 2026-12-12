@@ -306,6 +306,11 @@ html #sos-page .uma-project{
   --up-panel: #D6CEC3;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}html #sos-page [data-case="kara-fox"] .uma-project > *{
+  min-width: 0;
+  max-width: 100%;
 }@media (max-width: 767px){html #sos-page [data-case="kara-fox"] .uma-project,html.light-theme #sos-page [data-case="kara-fox"] .uma-project{
     --up-panel: #D6CEC3;
   }
@@ -316,25 +321,29 @@ html #sos-page .uma-project{
   margin-top: var(--up-inner);
 }html #sos-page [data-case="kara-fox"] .uma-project p.uma-project__line{
   max-width: none;
-  width: 100%;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair{
-  gap: 16px;
+  gap: var(--up-gap);
+  min-width: 0;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__pair{
-  margin-top: 16px;
+  margin-top: var(--up-gap);
 }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair{
-    grid-template-columns: 1fr 1fr;
-    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap-12);
     aspect-ratio: auto;
     align-items: stretch;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__pair{
+    margin-top: var(--gap-12);
   }html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure{
     aspect-ratio: 764 / 800 !important;
     height: auto !important;
+    min-width: 0;
     position: relative;
     overflow: hidden;
   }html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure:not(.is-clear) img{
     position: absolute !important;
     inset: 0 !important;
     width: 100%;
+    max-width: 100%;
     height: 100% !important;
     object-fit: cover !important;
   }
@@ -344,12 +353,14 @@ html #sos-page .uma-project{
   align-items: center;
   justify-content: center;
   padding: 0;
+  min-width: 0;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img{
   object-fit: contain !important;
   object-position: center;
   position: relative !important;
   inset: auto !important;
   width: 100%;
+  max-width: 100%;
   height: 100% !important;
   margin: auto;
 }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]) img,html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) img{
@@ -371,23 +382,29 @@ html #sos-page .uma-project{
 }html #sos-page [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel){
   background: transparent !important;
   aspect-ratio: auto !important;
+  min-width: 0;
 }html #sos-page [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel{
   background: var(--up-panel) !important;
   aspect-ratio: auto !important;
   padding: 0 !important;
+  min-width: 0;
 }html #sos-page [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img{
+  width: 100%;
+  max-width: 100%;
   height: auto !important;
   object-fit: contain !important;
 }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]){
-    margin-top: 16px;
+    margin-top: var(--gap-12);
   }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair{
-    margin-top: 16px;
+    margin-top: var(--gap-12);
   }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure{
     aspect-ratio: 1544 / 800 !important;
     background: transparent !important;
     overflow: hidden;
+    min-width: 0;
   }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure img{
     width: 100%;
+    max-width: 100%;
     height: 100% !important;
     object-fit: contain !important;
     object-position: center;
