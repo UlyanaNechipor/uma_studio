@@ -806,12 +806,19 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project p.uma-project__card-x { margin-top: 8px; }
 }
 /* Kara Fox: обложка сверху, как медиа в Black Sable; название — под ней.
-   Подложки мокапов (--up-panel) всегда #D6CEC3, без смены при теме. */
+   Подложки мокапов (--up-panel) всегда #D6CEC3, без смены при теме.
+   Размеры из макета 1920 — только через --u / --gap-12 / доли, без жёстких px. */
 html [data-case="kara-fox"] .uma-project,
 html.light-theme [data-case="kara-fox"] .uma-project {
   --up-panel: #D6CEC3;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+html [data-case="kara-fox"] .uma-project > * {
+  min-width: 0;
+  max-width: 100%;
 }
 @media (max-width: 767px) {
   html [data-case="kara-fox"] .uma-project,
@@ -826,29 +833,33 @@ html [data-case="kara-fox"] .uma-project__cover {
 html [data-case="kara-fox"] .uma-project__top {
   margin-top: var(--up-inner);
 }
-/* Акцентная строка — на всю ширину материалов */
+/* Акцентная строка — на всю ширину материалов (без width:100%: у .is-heads-right уже есть боковые margin) */
 html [data-case="kara-fox"] .uma-project p.uma-project__line {
   max-width: none;
-  width: 100%;
 }
 
-/* Kara Fox: карточки пар — 764×800 по макету 1920; между блоками 16px */
+/* Карточки пар: пропорция 764:800 с макета; шаг между блоками — gutter сетки */
 html [data-case="kara-fox"] .uma-project__pair {
-  gap: 16px;
+  gap: var(--up-gap);
+  min-width: 0;
 }
 html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
-  margin-top: 16px;
+  margin-top: var(--up-gap);
 }
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap-12);
     aspect-ratio: auto;
     align-items: stretch;
+  }
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
+    margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure {
     aspect-ratio: 764 / 800 !important;
     height: auto !important;
+    min-width: 0;
     position: relative;
     overflow: hidden;
   }
@@ -856,17 +867,19 @@ html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
     position: absolute !important;
     inset: 0 !important;
     width: 100%;
+    max-width: 100%;
     height: 100% !important;
     object-fit: cover !important;
   }
 }
-/* Подложки с мокапами — без внутреннего padding; мокап по центру contain */
+/* Подложки с мокапами — мокап по центру contain */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
   background: var(--up-panel);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
+  min-width: 0;
 }
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,
 html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img {
@@ -875,10 +888,11 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   position: relative !important;
   inset: auto !important;
   width: 100%;
+  max-width: 100%;
   height: 100% !important;
   margin: auto;
 }
-/* Десктоп-мокапы в нижних парах: 553×350 в карточке 764×800, по центру */
+/* Десктоп-мокапы в нижних парах: доля 553/764 × 350/800 от карточки, по центру */
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,
   html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,
@@ -911,31 +925,37 @@ html [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"] {
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
   background: transparent !important;
   aspect-ratio: auto !important;
+  min-width: 0;
 }
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel {
   background: var(--up-panel) !important;
   aspect-ratio: auto !important;
   padding: 0 !important;
+  min-width: 0;
 }
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
+  width: 100%;
+  max-width: 100%;
   height: auto !important;
   object-fit: contain !important;
 }
-/* Три десктоп-экрана: ряд 1544×800 по макету, тёмные зазоры 16px из PNG */
+/* Три десктоп-экрана: пропорция 1544:800 с макета; шаг — gutter сетки */
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) {
-    margin-top: 16px;
+    margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair {
-    margin-top: 16px;
+    margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure {
     aspect-ratio: 1544 / 800 !important;
     background: transparent !important;
     overflow: hidden;
+    min-width: 0;
   }
   html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure img {
     width: 100%;
+    max-width: 100%;
     height: 100% !important;
     object-fit: contain !important;
     object-position: center;
