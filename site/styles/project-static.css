@@ -827,9 +827,17 @@ html [data-case="kara-fox"] .uma-project__top {
   margin-top: var(--up-inner);
 }
 
-/* Kara Fox: карточки пар — 764×800 по макету 1920 */
+/* Kara Fox: карточки пар — 764×800 по макету 1920; между блоками 16px */
+html [data-case="kara-fox"] .uma-project__pair {
+  gap: 16px;
+}
+html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
+  margin-top: 16px;
+}
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
     aspect-ratio: auto;
     align-items: stretch;
   }
@@ -847,14 +855,13 @@ html [data-case="kara-fox"] .uma-project__top {
     object-fit: cover !important;
   }
 }
-/* Подложки с мокапами: отступы 16px по макету, мокап по центру */
+/* Подложки с мокапами — без внутреннего padding; мокап по центру contain */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
   background: var(--up-panel);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  padding: 16px;
+  padding: 0;
 }
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,
 html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img {
@@ -888,8 +895,7 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-pa
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel {
   background: var(--up-panel) !important;
   aspect-ratio: auto !important;
-  box-sizing: border-box;
-  padding: 16px !important;
+  padding: 0 !important;
 }
 html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   height: auto !important;
