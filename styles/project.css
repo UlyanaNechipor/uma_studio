@@ -316,24 +316,28 @@ html #sos-page .uma-project{
     --up-panel: #D6CEC3;
   }
 }html #sos-page [data-case="kara-fox"] .uma-project__cover{
+  --kf-hd: max(44px, calc(48 * var(--u)));
   order: -1;
   box-sizing: border-box;
   width: calc(100% + 2 * var(--up-pad));
   max-width: none;
-  margin: 0 calc(var(--up-pad) * -1);
+  margin: var(--kf-hd) calc(var(--up-pad) * -1) 0;
   aspect-ratio: auto !important;
-  height: 100svh;
+  height: calc(100svh - var(--kf-hd));
   position: relative;
   overflow: hidden;
   background: var(--up-ph, #111);
   flex: none;
+}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__cover{
+    --kf-hd: max(44px, calc(76.8 * var(--u)));
+  }
 }html #sos-page [data-case="kara-fox"] .uma-project__cover img{
   display: block;
   width: 100%;
   max-width: none;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center;
+  object-position: top center;
 }html #sos-page [data-case="kara-fox"] .uma-project__top{
   margin-top: var(--up-inner);
 }html #sos-page [data-case="kara-fox"] .uma-project p.uma-project__line{
