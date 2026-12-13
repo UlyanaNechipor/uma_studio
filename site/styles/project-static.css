@@ -866,6 +866,10 @@ html [data-case="kara-fox"] .uma-project__pair {
 html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
   margin-top: var(--up-gap);
 }
+/* Типографика Cormorant → следующая пара: ровно 16px (макет) */
+html [data-case="kara-fox"] .uma-project__shot:has(img[src*="typo-cormorant"]) + .uma-project__pair {
+  margin-top: 16px;
+}
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

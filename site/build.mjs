@@ -298,7 +298,7 @@ const inkFor = (hex) => { const n = parseInt(hex.replace('#', ''), 16), r = n >>
   return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#1a1514' : '#f2efea'; };
 const pad2 = (n) => String(n).padStart(2, '0');
 const arrowSvg = '<svg viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0 10 8H0Z"/></svg>';   // маленький треугольник с острыми углами
-function projectFigure(slug, im, cls = '') {
+function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 1856px') {
   if (!im) return '';
   // clear — картинка с прозрачным фоном: на телефоне лежит на плашке; mscroll — на телефоне картинка шире экрана в N раз и листается вбок
   const c = 'uma-project__figure' + (cls ? ' ' + cls : '') + (im.clear ? ' is-clear' : '') + (im.mscroll ? ' is-scroll' : '') + (im.panel ? ' is-panel' + (im.panel === 'top' ? ' is-panel-top' : '') : '');   // panel — плашка и на десктопе (top — картинка уходит под нижний край)
@@ -317,13 +317,13 @@ function projectFigure(slug, im, cls = '') {
   const ratio = vars.length ? ` style="${vars.join(';')}"` : '';
   const cap = im.cap ? `<figcaption class="uma-project__cap">${typo(im.cap)}</figcaption>` : '';
   if (!src) return `<figure class="${c} is-empty"${ratio}${im.cap ? '' : ` data-label="${esc(im.alt)}"`}>${cap}</figure>`;
-  let pic = img(src, im.alt, '', /uma-project__cover/.test(c), '(max-width: 1920px) 97vw, 1856px');
+  let pic = img(src, im.alt, '', /uma-project__cover/.test(c), sizes);
   if (m) {
     const v = variants(m.src || `img/projects/${slug}/${m.name}-1200.webp`) || [{ path: m.src, w: m.w }];
     pic = `<picture><source media="(max-width: 767px)" srcset="${v.map((x) => `${esc(x.path)} ${x.w}w`).join(', ')}" sizes="100vw">${pic}</picture>`;
   }
   if (im.dark) {   // два варианта: светлая тема — основной, тёмная — свой; показывается тот, что под тему сайта
-    let dp = img(im.dark.src, im.alt, 'tv-d', false, '(max-width: 1920px) 97vw, 1856px');
+    let dp = img(im.dark.src, im.alt, 'tv-d', false, sizes);
     if (im.dark.m) { const v = variants(im.dark.m) || [{ path: im.dark.m, w: 1200 }];
       dp = `<picture class="tv-d"><source media="(max-width: 767px)" srcset="${v.map((x) => `${esc(x.path)} ${x.w}w`).join(', ')}" sizes="100vw">${dp}</picture>`; }
     pic = pic.replace(/^<picture>/, '<picture class="tv-l">').replace(/^<img class="/, '<img class="tv-l ');
@@ -388,7 +388,8 @@ function projectPage(d) {
   const total = (d.sections || []).filter((x) => x.title).length; let num = 0;
   for (const sec of d.sections || []) {
     // две картинки рядом, без заголовка и текста
-    if (sec.layout === 'pair') { m += `<section class="uma-project__pair${sec.gap ? ' is-gap' : ''}">${(sec.images || []).map((im) => projectFigure(s, im)).join('')}</section>`; continue; }
+    // пара — половина ширины: не качаем полноэкранный 2400/3600w (иначе reveal на Kara Fox и др. подвисает)
+    if (sec.layout === 'pair') { m += `<section class="uma-project__pair${sec.gap ? ' is-gap' : ''}">${(sec.images || []).map((im) => projectFigure(s, im, '', '(max-width: 767px) 100vw, (max-width: 1920px) 48vw, 928px')).join('')}</section>`; continue; }
     // кадр во всю ширину контента (span — на сколько колонок из 12, по умолчанию на все)
     if (sec.layout === 'shot') {
       const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : '',
