@@ -564,21 +564,24 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__row { display: grid; grid-template-columns: 1fr; gap: var(--up-gap); }   /* на телефоне кадры идут один под другим */
 .uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
 
-/* ряд под своим текстом (at-7) на телефоне листается вбок: карточка чуть шире половины экрана,
-   следующая выглядывает за краем — видно, что ряд продолжается */
+/* «Наша роль» (.uma-project__roles): общая горизонтальная лента со scroll-snap.
+   На телефоне карточка чуть шире половины — следующая выглядывает, ряд читается как продолжение. */
 @media (max-width: 767px) {
-  .uma-project__row.at-7 {
+  .uma-project__roles {
+    --roles-pad: var(--up-pad);
     display: flex; gap: var(--up-gap);
     margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
-    padding-left: var(--up-pad); scroll-padding-left: var(--up-pad);
-    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    padding-left: var(--roles-pad); padding-right: var(--roles-pad);
+    scroll-padding-left: var(--roles-pad);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
   }
-  .uma-project__row.at-7::-webkit-scrollbar { display: none; }
-  .uma-project__row.at-7 > * { flex: 0 0 78%; scroll-snap-align: start; }
-  .uma-project__row.at-7 .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
+  .uma-project__roles::-webkit-scrollbar { display: none; }
+  .uma-project__roles > * { flex: 0 0 78%; min-width: 0; scroll-snap-align: start; }
+  .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
   /* обложки плашек — на прозрачном фоне, без подложки, которую телефон обычно ставит под такие картинки */
-  .uma-project__row.at-7 .uma-project__figure.is-clear { background: none; padding: 0; }
+  .uma-project__roles .uma-project__figure.is-clear { background: none; padding: 0; }
 }
 
 /* на телефоне подложка под мокапом — во всю ширину блока, как соседнее фото, телефон стоит по её центру */
@@ -766,30 +769,36 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 }
 
 
-/* ---------- «Наша роль»: лента плашек от 7-й колонки ----------
-   Плашки одного размера, кадр горизонтальный. Лента начинается там же, где текст раздела,
-   и уходит за правый край экрана — видно, что она продолжается. Листается колесом и свайпом. */
+/* ---------- «Наша роль» (.uma-project__roles): лента от 7-й колонки ----------
+   Общий компонент для всех кейсов. Плашки одного размера; 01 садится на левый гайд сетки
+   (scroll-padding-left = inset 7-й колонки). В конце — поле как у страницы, последняя
+   карточка целиком в кадре, не к самому краю экрана. Листается трекпадом / тачем, без стрелок. */
 @media (min-width: 768px) {
-  .uma-project .uma-project__row.at-7 {
-    /* полоса идёт от края до края экрана, а до 7-й колонки доводит внутреннее поле:
-       так уехавшие плашки видны до самого левого края и ничем не срезаются */
-    --rail-in: calc((100% - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12) + var(--up-pad));
+  .uma-project .uma-project__roles {
+    /* полоса от края до края; до 7-й колонки — внутреннее поле (--roles-pad) */
+    --roles-card: calc(366 * var(--u));
+    --roles-pad: calc((100% - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12) + var(--up-pad));
     display: flex; gap: var(--up-gap);
     margin-left: calc(-1 * var(--up-pad));
     margin-right: calc(-1 * var(--up-pad));
-    padding-left: var(--rail-in); scroll-padding-left: var(--rail-in);
-    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    padding-left: var(--roles-pad);
+    /* справа: страница (--up-pad) + запас, чтобы последняя карточка доскроллилась целиком */
+    padding-right: max(var(--up-pad), calc(100% - var(--roles-card) - var(--roles-pad) + var(--up-pad)));
+    scroll-padding-left: var(--roles-pad);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
   }
-  .uma-project .uma-project__row.at-7 > * { flex: 0 0 calc(366 * var(--u)); }
-  .uma-project .uma-project__row.at-7::-webkit-scrollbar { display: none; }
-  .uma-project .uma-project__row.at-7 > * { scroll-snap-align: start; }
-  .uma-project .uma-project__row.at-7 .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
+  .uma-project .uma-project__roles > * { flex: 0 0 var(--roles-card); min-width: 0; scroll-snap-align: start; }
+  .uma-project .uma-project__roles::-webkit-scrollbar { display: none; }
+  .uma-project .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
 }
 
 /* на планшете полоса ленты узкая: плашку считаем от её ширины, иначе текст не прочитать */
 @media (min-width: 768px) and (max-width: 1199px) {
-  .uma-project .uma-project__row.at-7 > * { flex: 0 0 70%; }
+  .uma-project .uma-project__roles {
+    --roles-card: 70%;
+  }
 }
 
 /* плашка: кадр, под ним номер с названием и описание */

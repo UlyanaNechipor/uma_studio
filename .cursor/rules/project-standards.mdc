@@ -51,3 +51,14 @@ alwaysApply: true
 | Загрузка на Тильде | `tilda/loader.js`, указатель `tilda/static.json` (пишет publish) |
 
 Перед правкой стиля/скрипта/кэша открой соседний рабочий кейс (например Black Sable) и повтори тот же приём.
+
+## «Наша роль» — общий scroll-snap
+
+Блок плашек «Наша роль» — **один общий компонент** для всех кейсов (текущих и новых):
+
+- В JSON: `"type": "row"` с `"at": 7` (и карточки с `num` / `title` / `text` / `image`).
+- Сборка (`site/build.mjs`) вешает классы `uma-project__row uma-project__roles at-7` и внутри — `uma-project__card` (+ `uma-project__card-h` / `__card-n` / `__card-t` / `__card-x`).
+- Стили ленты и snap — только в `site/styles/project-static.css` на `.uma-project__roles` (и карточки). `scroll-snap-type: x mandatory`, `scroll-snap-align: start`, `scroll-padding-left` = inset 7-й колонки; без стрелок и drag-UI.
+- **Запрещено:** дублировать стили ленты под `#slug` / `[data-case="…"]`, отдельный кэш/JS/CSS только для одного кейса, свои стрелки или свой scroll-snap мимо `.uma-project__roles`.
+
+Новый или перенесённый кейс подключает этот же компонент; правки поведения ленты — только в общих правилах выше.

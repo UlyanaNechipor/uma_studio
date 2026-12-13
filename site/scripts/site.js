@@ -285,7 +285,7 @@
         if (!e.isIntersecting) return;
         // лента «Нашей роли»: плашки за правым краем в кадр не попадают — появляются вместе с первыми,
         // иначе висят сдвинутыми вниз, распирают ленту и всплывают по одной при листании вбок
-        var rail = e.target.parentNode && e.target.parentNode.matches && e.target.parentNode.matches('.uma-project__row.at-7');
+        var rail = e.target.parentNode && e.target.parentNode.matches && e.target.parentNode.matches('.uma-project__roles');
         (rail ? [].slice.call(e.target.parentNode.children) : [e.target]).forEach(function (el) {
           if (queue.indexOf(el) < 0 && !el.classList.contains('is-in')) { io.unobserve(el); queue.push(el); }
         });

@@ -405,7 +405,9 @@ function projectPage(d) {
           `<span class="uma-project__card-t">${typo(im.title || '')}</span></p>` +
           (im.text ? `<p class="uma-project__card-x">${typo(im.text)}</p>` : '') + '</article>';
       };
-      m += `<section class="uma-project__row${sec.at ? ' at-' + sec.at : ''}" style="--n:${sec.images.length}">` +
+      // at-7 = лента «Наша роль»: общий компонент .uma-project__roles (scroll-snap), без кейс-стилей
+      const roles = +sec.at === 7 ? ' uma-project__roles' : '';
+      m += `<section class="uma-project__row${roles}${sec.at ? ' at-' + sec.at : ''}" style="--n:${sec.images.length}">` +
         sec.images.map(card).join('') + '</section>'; continue;
     }
     // живой мокап: внутри телефона прокручивается макет, рядом кадр кампейна
