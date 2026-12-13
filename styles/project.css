@@ -391,6 +391,17 @@ html #sos-page .uma-project{
     object-fit: contain !important;
     flex: none;
   }
+}html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure{
+  aspect-ratio: var(--crop-m, var(--crop, auto)) !important;
+  overflow: hidden;
+}html #sos-page [data-case="kara-fox"] .uma-project__shot img[src*="shot-first-block"]{
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure{
+    aspect-ratio: var(--crop, auto) !important;
+  }
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"]{
   object-position: 35% center !important;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="shot-frame-wall"],html #sos-page [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"]{
