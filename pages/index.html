@@ -772,13 +772,27 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     if (innerWidth < 768) $$('.svc').forEach(function (el) { el.style.setProperty('--rv-x', '-56px'); el.style.setProperty('--rv-y', '0px'); });
     if (reduce || !window.IntersectionObserver) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
     var queue = [], timer = 0;
+    // картинки внутри кадра: не стартуем opacity-анимацию, пока декод не готов — иначе «дрожит» появление
+    function whenReady(el, done) {
+      var imgs = $$('img', el).filter(function (im) { return !im.complete; });
+      if (!imgs.length) { done(); return; }
+      var left = imgs.length, doneOnce = false;
+      function one() { if (--left <= 0 && !doneOnce) { doneOnce = true; done(); } }
+      imgs.forEach(function (im) {
+        im.addEventListener('load', one, { once: true });
+        im.addEventListener('error', one, { once: true });
+      });
+      setTimeout(function () { if (!doneOnce) { doneOnce = true; done(); } }, 900);
+    }
     function flush() {
       timer = 0;
       queue.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
       queue.forEach(function (el, i) {
         el.style.setProperty('--rv-d', (i * STEP / 1000) + 's');
-        el.classList.add('is-in');
-        if (el.hasAttribute('data-fill')) leadFill(el);
+        whenReady(el, function () {
+          el.classList.add('is-in');
+          if (el.hasAttribute('data-fill')) leadFill(el);
+        });
       });
       queue = [];
     }
@@ -802,9 +816,10 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     ready.push(function () { setTimeout(function () { items.forEach(function (el) { io.observe(el); }); }, (reduce || !$('#preloader')) ? 0 : HERO_DELAY + 300); });
   }
 
-  /* ---------------- видео-обложка кейса ----------------
-     ролик запускается сразу, как только страница кейса на экране; за кадром встаёт на паузу.
-     На узких экранах берётся облегчённая версия. При «меньше движения» видео не грузится — остаётся постер. */
+  /* ---------------- видео кейса ----------------
+     src ставится только когда ролик близко к экрану (постер до этого).
+     За кадром — пауза. На узких экранах — вертикальная версия, если есть.
+     При «меньше движения» видео не грузится — остаётся постер. */
   function video(root) {
     var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
     var narrow = innerWidth < 768;   // телефон: вертикальная версия ролика; планшеты и десктоп — горизонтальная
@@ -813,32 +828,41 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     // что умеет webm, а ролик не декодирует и не сообщает об ошибке — остаётся стоп-кадр. Ему отдаём mp4.
     var ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua);
     var vp9 = !safari && !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"') === 'probably');
+    // один и тот же mp4/webm на странице (мокап + блок телефонов) качаем один раз
+    var shared = Object.create(null);
     function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    function start(v) {
-      if (v.dataset.on) { play(v); return; }
+    function load(v) {
+      if (v.dataset.on) return;
       v.dataset.on = '1';
       v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.autoplay = true;
-      // автозапуск может не сработать с первого раза, пока нет данных — пробуем снова, как только они появились
       v.addEventListener('loadeddata', function () { play(v); });
       v.addEventListener('canplay', function () { play(v); });
       if (narrow && v.getAttribute('data-poster-m')) v.poster = v.getAttribute('data-poster-m');
-      // VP9 весит вдвое меньше; берём его, если браузер умеет, иначе mp4
       var heavy = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
       var light = vp9 && ((narrow && v.getAttribute('data-src-m-webm')) || v.getAttribute('data-src-webm'));
-      // если лёгкая версия не доехала — молча возвращаемся к mp4, иначе остался бы стоп-кадр
+      var pick = light || heavy;
       function fallback() {
-        if (v.dataset.fallback || !light || v.src.indexOf(heavy) === 0) return;
-        v.dataset.fallback = '1'; v.src = heavy; v.load(); play(v);
+        if (v.dataset.fallback || !light || !heavy || v.src.indexOf(heavy.split('?')[0]) >= 0) return;
+        v.dataset.fallback = '1'; v.src = heavy; shared[heavy] = v; v.load(); play(v);
       }
       v.addEventListener('error', fallback);
-      v.src = light || heavy;
+      // повтор того же URL: браузерный HTTP-кэш; src всё равно нужен каждому <video>
+      v.src = pick;
+      if (pick) shared[pick] = v;
       v.load(); play(v);
-      // страховка на молчаливый отказ: если лёгкая версия за 8 с не дала ни кадра, переходим на mp4
       if (light) setTimeout(function () { if (v.readyState < 2 && v.networkState !== 2) fallback(); }, 8000);
-      if (!window.IntersectionObserver) return;
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);
     }
-    list.forEach(start);
+    function bind(v) {
+      if (!window.IntersectionObserver) { load(v); return; }
+      // подгружаем заранее (~экран), чтобы к появлению уже был кадр, но не все ролики сразу
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { load(e.target); play(e.target); }
+          else if (e.target.dataset.on) e.target.pause();
+        });
+      }, { rootMargin: '240px 0px', threshold: 0.02 }).observe(v);
+    }
+    list.forEach(bind);
   }
 
   /* ---------------- тема ---------------- */
