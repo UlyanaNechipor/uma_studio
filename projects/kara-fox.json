@@ -14,11 +14,11 @@
   "sections": [
     {
       "type": "shot",
-      "crop": "6176 / 3200",
+      "crop": "8036 / 5260",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/kara-fox/shot-emboss-1920.png",
-        "alt": "Тиснение логотипа Kara Fox на фактурной бумаге"
+        "image": "img/projects/kara-fox/shot-first-block.png",
+        "alt": "Портрет девочки в белом платье на песке — кадр Kara Fox"
       }
     },
     {
