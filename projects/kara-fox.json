@@ -41,15 +41,6 @@
       }
     },
     {
-      "type": "shot",
-      "crop": "8036 / 5260",
-      "crop_mobile": "8036 / 5260",
-      "image": {
-        "image": "img/projects/kara-fox/shot-first-block.png",
-        "alt": "Портрет девочки в белом платье на песке — кадр Kara Fox"
-      }
-    },
-    {
       "type": "text",
       "title": "Наша роль",
       "at": "7"
