@@ -41,6 +41,24 @@
       }
     },
     {
+      "type": "text",
+      "title": "Наша роль",
+      "at": "7"
+    },
+    {
+      "type": "row",
+      "images": [
+        {
+          "image": "img/projects/kara-fox/role-system-1600.webp",
+          "alt": "Дизайн-система Kara Fox: типографика Cormorant и Plus Jakarta Sans, палитра Red Fox",
+          "num": "01",
+          "title": "Дизайн-система",
+          "text": "Собрали визуальные правила сайта: антиква Cormorant Garamond для акцента, Plus Jakarta Sans для структуры и палитра с доминантным Red Fox — чтобы новые экраны держали тот же характер."
+        }
+      ],
+      "at": 7
+    },
+    {
       "type": "shot",
       "crop": "3319 / 1656",
       "image": {
@@ -104,24 +122,6 @@
         "image": "img/projects/kara-fox/shot-frame-wall.png",
         "alt": "Работа Kara Fox в рамке на стене в интерьере"
       }
-    },
-    {
-      "type": "text",
-      "title": "Наша роль",
-      "at": "7"
-    },
-    {
-      "type": "row",
-      "images": [
-        {
-          "image": "img/projects/kara-fox/role-system-1600.webp",
-          "alt": "Дизайн-система Kara Fox: типографика Cormorant и Plus Jakarta Sans, палитра Red Fox",
-          "num": "01",
-          "title": "Дизайн-система",
-          "text": "Собрали визуальные правила сайта: антиква Cormorant Garamond для акцента, Plus Jakarta Sans для структуры и палитра с доминантным Red Fox — чтобы новые экраны держали тот же характер."
-        }
-      ],
-      "at": 7
     },
     {
       "type": "text",
