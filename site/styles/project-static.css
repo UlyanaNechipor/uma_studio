@@ -931,6 +931,22 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
     flex: none;
   }
 }
+/* Первый кадр после обложки: высокий портрет в широком кропе — якорь сверху, глаза в кадре */
+html [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure {
+  aspect-ratio: var(--crop-m, var(--crop, auto)) !important;
+  overflow: hidden;
+}
+html [data-case="kara-fox"] .uma-project__shot img[src*="shot-first-block"] {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure {
+    aspect-ratio: var(--crop, auto) !important;
+  }
+}
 /* Фокус фото в паре: зеркало и картина на стене */
 html [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],
 html [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"] {
