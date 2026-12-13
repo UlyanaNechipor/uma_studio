@@ -14,11 +14,11 @@
   "sections": [
     {
       "type": "shot",
-      "crop": "8036 / 5260",
-      "crop_mobile": "8036 / 5260",
+      "crop": "6176 / 3200",
+      "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/kara-fox/shot-first-block.png",
-        "alt": "Портрет девочки в белом платье на песке — кадр Kara Fox"
+        "image": "img/projects/kara-fox/shot-emboss-1920.png",
+        "alt": "Тиснение логотипа Kara Fox на фактурной бумаге"
       }
     },
     {
@@ -38,6 +38,15 @@
       "image": {
         "image": "img/projects/kara-fox/shot-frame-interior.png",
         "alt": "Фотография Kara Fox в деревянной рамке на полу"
+      }
+    },
+    {
+      "type": "shot",
+      "crop": "8036 / 5260",
+      "crop_mobile": "8036 / 5260",
+      "image": {
+        "image": "img/projects/kara-fox/shot-first-block.png",
+        "alt": "Портрет девочки в белом платье на песке — кадр Kara Fox"
       }
     },
     {
