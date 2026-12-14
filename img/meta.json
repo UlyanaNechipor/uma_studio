@@ -329,6 +329,11 @@
   "h": 1865,
   "w": 3600
  },
+ "img/projects/kara-fox/shot-burgundy-still.png": {
+  "alpha": false,
+  "h": 1196,
+  "w": 1315
+ },
  "img/projects/kara-fox/shot-emboss-1920.png": {
   "alpha": false,
   "h": 1865,
@@ -339,30 +344,25 @@
   "h": 1024,
   "w": 682
  },
- "img/projects/kara-fox/shot-frame-interior.jpg": {
-  "alpha": false,
-  "h": 424,
-  "w": 819
- },
- "img/projects/kara-fox/shot-frame-table.png": {
-  "alpha": false,
-  "h": 2400,
-  "w": 2292
- },
- "img/projects/kara-fox/shot-frame-wall.jpg": {
-  "alpha": false,
-  "h": 1024,
-  "w": 769
- },
  "img/projects/kara-fox/shot-mirror.png": {
   "alpha": false,
   "h": 3200,
   "w": 3056
  },
+ "img/projects/kara-fox/shot-quiet-still.png": {
+  "alpha": false,
+  "h": 1086,
+  "w": 1448
+ },
  "img/projects/kara-fox/shot-roses.png": {
   "alpha": false,
   "h": 3200,
   "w": 3056
+ },
+ "img/projects/kara-fox/shot-vintage-piano.png": {
+  "alpha": false,
+  "h": 1448,
+  "w": 1086
  },
  "img/projects/kara-fox/typo-cormorant.png": {
   "alpha": false,
