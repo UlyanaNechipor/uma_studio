@@ -349,10 +349,10 @@
   "h": 2400,
   "w": 2292
  },
- "img/projects/kara-fox/shot-frame-wall.png": {
+ "img/projects/kara-fox/shot-frame-wall.jpg": {
   "alpha": false,
-  "h": 2400,
-  "w": 2292
+  "h": 1024,
+  "w": 769
  },
  "img/projects/kara-fox/shot-mirror.png": {
   "alpha": false,
