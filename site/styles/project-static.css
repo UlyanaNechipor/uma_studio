@@ -565,22 +565,32 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
 
 /* «Наша роль» (.uma-project__roles): общая горизонтальная лента со scroll-snap.
-   На телефоне карточка чуть шире половины — следующая выглядывает, ряд читается как продолжение. */
+   Телефон — пропорции как у AKQA ROLE: поле сетки слева, карточка ~85–90% vw,
+   узкий gap, справа выглядывает следующая (~поле), snap к левому гайду. */
 @media (max-width: 767px) {
   .uma-project__roles {
-    --roles-pad: var(--up-pad);
-    display: flex; gap: var(--up-gap);
+    --roles-pad: var(--up-pad);                 /* 16px — поле телефона из дизайн-системы */
+    --roles-gap: var(--up-gap);                 /* ~2.5vw, как gutter между плашками в рефе */
+    --roles-peek: var(--up-pad);                /* выглядывание следующей ≈ левому полю */
+    /* 100vw: одна база для ширины, padding и scroll-padding (не 100% / не 78%) */
+    --roles-card: calc(100vw - var(--roles-pad) - var(--roles-gap) - var(--roles-peek));
+    display: flex; gap: var(--roles-gap);
     margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
-    padding-left: var(--roles-pad); padding-right: var(--roles-pad);
+    padding-left: var(--roles-pad);
+    /* запас справа: последняя плашка садится на тот же гайд */
+    padding-right: max(var(--roles-pad), calc(100vw - var(--roles-card) - var(--roles-pad)));
     scroll-padding-left: var(--roles-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
   }
   .uma-project__roles::-webkit-scrollbar { display: none; }
-  .uma-project__roles > * { flex: 0 0 78%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: normal; }
-  .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
-  /* обложки плашек — на прозрачном фоне, без подложки, которую телефон обычно ставит под такие картинки */
+  .uma-project__roles > * {
+    flex: 0 0 var(--roles-card); min-width: 0;
+    scroll-snap-align: start; scroll-snap-stop: normal;
+  }
+  /* кадр ~16/9 как в рефе; --ar с картинки (1600/877) если задан */
+  .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 16 / 9); margin: 0; }
   .uma-project__roles .uma-project__figure.is-clear { background: none; padding: 0; }
 }
 
@@ -820,6 +830,9 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 @media (max-width: 767px) {
   .uma-project p.uma-project__card-h { margin-top: 16px; gap: 12px; }
   .uma-project p.uma-project__card-x { margin-top: 8px; }
+  /* «Наша роль»: ритм как у AKQA ROLE (~4% vw под кадром, плотнее между заголовком и текстом) */
+  .uma-project .uma-project__roles p.uma-project__card-h { margin-top: calc(16 * var(--u)); gap: calc(12 * var(--u)); }
+  .uma-project .uma-project__roles p.uma-project__card-x { margin-top: calc(12 * var(--u)); }
 }
 /* Kara Fox: обложка сверху, как медиа в Black Sable; название — под ней.
    Подложки мокапов (--up-panel) всегда #D6CEC3, без смены при теме.
