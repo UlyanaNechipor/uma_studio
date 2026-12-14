@@ -577,12 +577,19 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     display: flex; gap: var(--roles-gap);
     margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
     padding-left: var(--roles-pad);
-    /* запас справа: последняя плашка садится на тот же гайд */
-    padding-right: max(var(--roles-pad), calc(100vw - var(--roles-card) - var(--roles-pad)));
+    padding-right: 0;
     scroll-padding-left: var(--roles-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
+  }
+  .uma-project__roles::after {
+    content: '';
+    flex: 0 0 calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-peek));
+    width: calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-peek));
+    min-height: 1px;
+    pointer-events: none;
+    scroll-snap-align: none;
   }
   .uma-project__roles::-webkit-scrollbar { display: none; }
   .uma-project__roles > * {
@@ -803,13 +810,23 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     margin-left: calc(-1 * var(--roles-edge));
     margin-right: calc(-1 * var(--roles-edge));
     padding-left: var(--roles-pad);
-    /* справа: чтобы последняя плашка доскроллилась на тот же гайд (scroll-padding = roles-pad).
-       Нужно ≥ 100vw − roles-pad − card; roles-edge в max — минимальный край страницы. */
-    padding-right: max(var(--roles-edge), calc(100vw - var(--roles-pad) - var(--roles-card)));
+    /* padding-right для last-snap ненадёжен (часто не расширяет scrollWidth) —
+       конец ленты — flex::after на ширину «до гайда», плюс небольшой запас. */
+    padding-right: 0;
     scroll-padding-left: var(--roles-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
+  }
+  /* распорка: последняя плашка может доехать до scroll-padding (= гайд 7-й колонки) */
+  .uma-project .uma-project__roles::after {
+    content: '';
+    flex: 0 0 calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-edge));
+    width: calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-edge));
+    min-height: 1px;
+    pointer-events: none;
+    /* не snap-точка */
+    scroll-snap-align: none;
   }
   .uma-project .uma-project__roles > * {
     flex: 0 0 var(--roles-card); min-width: 0;
