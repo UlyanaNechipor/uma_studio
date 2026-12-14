@@ -974,6 +974,26 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
     flex: none;
   }
 }
+/* Мобильные мокапы mock-home / mock-contacts: ~72% бежевой плашки (доля 553/764), по центру H+V */
+@media (max-width: 767px) {
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]),
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]),
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]),
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) {
+    aspect-ratio: var(--ar, 1761 / 1176);
+  }
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]) img,
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) img {
+    width: calc(553 / 764 * 100%);
+    max-width: calc(553 / 764 * 100%);
+    height: auto !important;
+    max-height: calc(553 / 764 * 100%);
+    object-fit: contain !important;
+    flex: none;
+  }
+}
 /* Первый кадр после обложки: высокий портрет в широком кропе — якорь сверху, глаза в кадре */
 html [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure {
   aspect-ratio: var(--crop-m, var(--crop, auto)) !important;
