@@ -785,19 +785,27 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
    Общий компонент для всех кейсов. Плашки одного размера; 01 садится на левый гайд сетки
    (scroll-padding-left = inset 7-й колонки). В конце — поле как у страницы, последняя
    карточка целиком в кадре, не к самому краю экрана. Листается трекпадом / тачем, без стрелок.
-   --roles-pad через 100vw, не 100%: у padding % считается от родителя, у scroll-padding —
-   от самого скроллпорта, и при разных базах snap уезжает с гайда. */
+   Важно: --roles-edge / --roles-pad только из 100vw + --u / --content / --gap-12.
+   Нельзя подставлять --up-pad/--pad-x: там есть 100%, и для padding % считается от
+   родителя, а для scroll-padding — от скроллпорта → после листания плашка садится
+   правее гайда «Проекты» / «Наша роль». */
 @media (min-width: 768px) {
   .uma-project .uma-project__roles {
-    /* полоса от края до края; до 7-й колонки — внутреннее поле (--roles-pad) */
     --roles-card: calc(366 * var(--u));
-    --roles-pad: calc((100vw - 2 * var(--up-pad) - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12) + var(--up-pad));
+    /* то же поле, что --pad-x, но на 100vw — одна база для margin, padding и scroll-padding */
+    --roles-edge: max(calc(32 * var(--u)), calc((100vw - var(--content)) / 2));
+    --roles-pad: calc(
+      var(--roles-edge)
+      + 6 * ((100vw - 2 * var(--roles-edge) - 11 * var(--gap-12)) / 12)
+      + 6 * var(--gap-12)
+    );
     display: flex; gap: var(--up-gap);
-    margin-left: calc(-1 * var(--up-pad));
-    margin-right: calc(-1 * var(--up-pad));
+    margin-left: calc(-1 * var(--roles-edge));
+    margin-right: calc(-1 * var(--roles-edge));
     padding-left: var(--roles-pad);
-    /* справа: страница (--up-pad) + запас, чтобы последняя карточка доскроллилась целиком */
-    padding-right: max(var(--up-pad), calc(100vw - var(--up-pad) - var(--roles-card) - var(--roles-pad)));
+    /* справа: чтобы последняя плашка доскроллилась на тот же гайд (scroll-padding = roles-pad).
+       Нужно ≥ 100vw − roles-pad − card; roles-edge в max — минимальный край страницы. */
+    padding-right: max(var(--roles-edge), calc(100vw - var(--roles-pad) - var(--roles-card)));
     scroll-padding-left: var(--roles-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
@@ -811,10 +819,10 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
 }
 
-/* на планшете полоса ленты узкая: плашку считаем от её ширины, иначе текст не прочитать */
+/* на планшете: плашка от гайда до края с peek (как на телефоне), без % — иначе end-padding/snap плывут */
 @media (min-width: 768px) and (max-width: 1199px) {
   .uma-project .uma-project__roles {
-    --roles-card: 70%;
+    --roles-card: calc(100vw - var(--roles-pad) - var(--up-gap) - var(--roles-edge));
   }
 }
 
