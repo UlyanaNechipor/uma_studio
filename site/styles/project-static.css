@@ -526,18 +526,6 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 /* ---------- лента кадров кейса: кадр во всю ширину, ряд кадров, живой мокап, ролик ----------
    Шаг между кадрами — 16 на 1920 (как промежуток сетки), от текста к ленте и обратно — шаг раздела.
    Пропорция кадра задаётся в projects/*.json полем crop; картинка обрезается по центру. */
-/* Строка антиквой перед кадром: стоит по левому краю материалов, набрана Forum.
-   Кегль и воздух сняты с макета: 27 на 1920, отступ сверху — шаг «текст → содержимое». */
-/* Акцентная строка антиквой: 28 по макету 1920 — свой уровень шкалы (--t-accent в tokens.css),
-   с минимумом, иначе на планшете строка проваливается до нечитаемых 11 px. */
-.uma-project p.uma-project__line { font-family: 'Forum', Georgia, serif; font-weight: 400;
-  font-size: max(var(--min-accent), calc(var(--t-accent) * var(--u))); line-height: 1.35; letter-spacing: .005em;
-  /* сверху — шаг «текст → содержимое»; на десктопе снизу мелкий шаг внутри блока (51) */
-  margin: var(--up-inner) 0; max-width: 30em; }
-@media (min-width: 768px) {
-  .uma-project p.uma-project__line { margin-bottom: calc(51.2 * var(--u)); }
-}
-
 .uma-project__shot, .uma-project__row, .uma-project__mock, .uma-project__clip { margin-top: var(--up-gap); }
 .uma-project__intro + .uma-project__shot,
 .uma-project__intro + .uma-project__row,
@@ -696,7 +684,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
      (иначе inset перебивает .uma-project__roles и ломает snap к 7-й колонке). */
   .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row:not(.uma-project__roles), .uma-project__mock,
     .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__show,
-    .uma-project__pair, .uma-project__line) {
+    .uma-project__pair) {
     margin-left: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
     margin-right: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
   }
@@ -913,11 +901,6 @@ html [data-case="kara-fox"] .uma-project__cover img {
 html [data-case="kara-fox"] .uma-project__top {
   margin-top: var(--up-inner);
 }
-/* Акцентная строка — на всю ширину материалов (без width:100%: у .is-heads-right уже есть боковые margin) */
-html [data-case="kara-fox"] .uma-project p.uma-project__line {
-  max-width: none;
-}
-
 /* Карточки пар: пропорция 764:800 с макета; шаг между блоками — gutter сетки */
 html [data-case="kara-fox"] .uma-project__pair {
   gap: var(--up-gap);
