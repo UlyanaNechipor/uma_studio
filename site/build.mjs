@@ -436,7 +436,6 @@ function projectPage(d) {
     // телефоны в ряд на светлой подложке
     if (sec.layout === 'phones') { m += `<section class="uma-project__phones" style="--n:${sec.screens.length}">${sec.screens.map((sc) => phoneMock(s, sc)).join('')}</section>`; continue; }
     // ролик внутри кейса
-    if (sec.layout === 'line') { m += `<p class="uma-project__line rv">${typo(sec.text)}</p>`; continue; }
     if (sec.layout === 'clip') {
       const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : ''].filter(Boolean);
       m += `<section class="uma-project__clip"${st.length ? ` style="${st.join(';')}"` : ''}>${projectVideo(sec.video)}</section>`; continue;
@@ -556,8 +555,6 @@ function loadProject(file) {
     if (x.type === 'phones') return { layout: 'phones', screens: (x.screens || []).map(screenOf).filter(Boolean) };
     // ролик внутри кейса (не обложка)
     if (x.type === 'clip') return { layout: 'clip', video: x.video, label: x.label || '', crop: x.crop || '', cropM: x.crop_mobile || '' };
-    // строка антиквой перед кадром: короткая мысль, набранная Forum
-    if (x.type === 'line') return { layout: 'line', text: x.text || '' };
     const cols = [x.text, x.text2].filter((t) => String(t || '').trim()).map(textCol);
     const sec = { title: x.title };
     if (cols.length) { sec.columns = cols; sec.layout = cols.length > 1 ? 'split' : 'side'; sec.at = +x.at || 10; }
