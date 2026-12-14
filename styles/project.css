@@ -239,15 +239,24 @@ html #sos-page .uma-project{
   
   margin: var(--up-inner) 0; max-width: 30em; }@media (min-width: 768px){html #sos-page .uma-project p.uma-project__line{ margin-bottom: calc(51.2 * var(--u)); }
 }html #sos-page .uma-project__shot,html #sos-page .uma-project__row,html #sos-page .uma-project__mock,html #sos-page .uma-project__clip{ margin-top: var(--up-gap); }html #sos-page .uma-project__intro + .uma-project__shot,html #sos-page .uma-project__intro + .uma-project__row,html #sos-page .uma-project__intro + .uma-project__mock,html #sos-page .uma-project__intro + .uma-project__clip,html #sos-page .uma-project__intro + .uma-project__phones,html #sos-page .uma-project__intro + .uma-project__screens{ margin-top: var(--up-sec); }html #sos-page .uma-project__section + .uma-project__shot,html #sos-page .uma-project__section + .uma-project__row,html #sos-page .uma-project__section + .uma-project__mock,html #sos-page .uma-project__section + .uma-project__clip{ margin-top: var(--up-inner); }html #sos-page .uma-project__shot + .uma-project__section,html #sos-page .uma-project__row + .uma-project__section,html #sos-page .uma-project__mock + .uma-project__section,html #sos-page .uma-project__clip + .uma-project__section{ margin-top: var(--up-sec); }html #sos-page .uma-project__shot > .uma-project__figure,html #sos-page .uma-project__row > .uma-project__figure,html #sos-page .uma-project__mock > .uma-project__figure{ margin: 0; aspect-ratio: var(--crop-m, var(--crop, 4 / 5)); }html #sos-page .uma-project__shot > .uma-project__figure img,html #sos-page .uma-project__row > .uma-project__figure img,html #sos-page .uma-project__mock > .uma-project__figure img{ width: 100%; height: 100%; object-fit: cover; }html #sos-page .uma-project__row{ display: grid; grid-template-columns: 1fr; gap: var(--up-gap); }html #sos-page .uma-project__row > .uma-project__figure{ aspect-ratio: 2 / 3; }@media (max-width: 767px){html #sos-page .uma-project__roles{
-    --roles-pad: var(--up-pad);
-    display: flex; gap: var(--up-gap);
+    --roles-pad: var(--up-pad);                 
+    --roles-gap: var(--up-gap);                 
+    --roles-peek: var(--up-pad);                
+    
+    --roles-card: calc(100vw - var(--roles-pad) - var(--roles-gap) - var(--roles-peek));
+    display: flex; gap: var(--roles-gap);
     margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
-    padding-left: var(--roles-pad); padding-right: var(--roles-pad);
+    padding-left: var(--roles-pad);
+    
+    padding-right: max(var(--roles-pad), calc(100vw - var(--roles-card) - var(--roles-pad)));
     scroll-padding-left: var(--roles-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
-  }html #sos-page .uma-project__roles::-webkit-scrollbar{ display: none; }html #sos-page .uma-project__roles > *{ flex: 0 0 78%; min-width: 0; scroll-snap-align: start; }html #sos-page .uma-project__roles .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); margin: 0; }html #sos-page .uma-project__roles .uma-project__figure.is-clear{ background: none; padding: 0; }
+  }html #sos-page .uma-project__roles::-webkit-scrollbar{ display: none; }html #sos-page .uma-project__roles > *{
+    flex: 0 0 var(--roles-card); min-width: 0;
+    scroll-snap-align: start; scroll-snap-stop: normal;
+  }html #sos-page .uma-project__roles .uma-project__figure{ aspect-ratio: var(--ar, 16 / 9); margin: 0; }html #sos-page .uma-project__roles .uma-project__figure.is-clear{ background: none; padding: 0; }
 }html #sos-page .uma-project__mock{ display: grid; gap: var(--up-gap); justify-items: stretch; }html #sos-page .uma-project__mock > .uma-project__figure{ width: 100%; aspect-ratio: 2 / 3; }html #sos-page .uma-project__clip > .uma-project__video{ margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }html #sos-page .uma-phone{
   --pw: calc(144 * var(--u));   
   position: relative; width: var(--pw); aspect-ratio: 629 / 1321; flex: none;
@@ -274,7 +283,7 @@ html #sos-page .uma-project{
   }html #sos-page .uma-project__phones .uma-phone{ --pw: calc((100vw - 2 * var(--up-pad) - 32px - 16px) / 3); }
 }@media (min-width: 768px){html #sos-page .uma-project__screens{ grid-template-columns: 1fr 1fr; }html #sos-page .uma-project__screens > :only-child{ grid-column: 1 / -1; }html #sos-page .uma-project__phones{ grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }html #sos-page .uma-project__phones .uma-phone{ --pw: calc(270 * var(--u)); }
-}@media (min-width: 768px){html #sos-page .uma-project.is-heads-right .uma-project__left{ grid-column: 7 / 13; }html #sos-page .uma-project.is-heads-right .uma-project__meta{ display: none; }html #sos-page .uma-project.is-heads-right .uma-project__h2{ grid-column: 7 / 13; }html #sos-page .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row, .uma-project__mock,
+}@media (min-width: 768px){html #sos-page .uma-project.is-heads-right .uma-project__left{ grid-column: 7 / 13; }html #sos-page .uma-project.is-heads-right .uma-project__meta{ display: none; }html #sos-page .uma-project.is-heads-right .uma-project__h2{ grid-column: 7 / 13; }html #sos-page .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row:not(.uma-project__roles), .uma-project__mock,
     .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__show,
     .uma-project__pair, .uma-project__line){
     margin-left: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
@@ -294,24 +303,27 @@ html #sos-page .uma-project{
 }@media (min-width: 768px){html #sos-page .uma-project .uma-project__roles{
     
     --roles-card: calc(366 * var(--u));
-    --roles-pad: calc((100% - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12) + var(--up-pad));
+    --roles-pad: calc((100vw - 2 * var(--up-pad) - 11 * var(--gap-12)) / 12 * 6 + 6 * var(--gap-12) + var(--up-pad));
     display: flex; gap: var(--up-gap);
     margin-left: calc(-1 * var(--up-pad));
     margin-right: calc(-1 * var(--up-pad));
     padding-left: var(--roles-pad);
     
-    padding-right: max(var(--up-pad), calc(100% - var(--roles-card) - var(--roles-pad) + var(--up-pad)));
+    padding-right: max(var(--up-pad), calc(100vw - var(--up-pad) - var(--roles-card) - var(--roles-pad)));
     scroll-padding-left: var(--roles-pad);
     overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
     padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
-  }html #sos-page .uma-project .uma-project__roles > *{ flex: 0 0 var(--roles-card); min-width: 0; scroll-snap-align: start; }html #sos-page .uma-project .uma-project__roles::-webkit-scrollbar{ display: none; }html #sos-page .uma-project .uma-project__roles .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); margin: 0; }
+  }html #sos-page .uma-project .uma-project__roles > *{
+    flex: 0 0 var(--roles-card); min-width: 0;
+    scroll-snap-align: start; scroll-snap-stop: normal;
+  }html #sos-page .uma-project .uma-project__roles::-webkit-scrollbar{ display: none; }html #sos-page .uma-project .uma-project__roles .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); margin: 0; }
 }@media (min-width: 768px) and (max-width: 1199px){html #sos-page .uma-project .uma-project__roles{
     --roles-card: 70%;
   }
 }html #sos-page .uma-project__card{ display: block; }html #sos-page .uma-project__card .uma-project__figure{ aspect-ratio: var(--ar, 3 / 2); }html #sos-page .uma-project p.uma-project__card-h{ display: flex; gap: calc(20 * var(--u));
   align-items: baseline; margin-top: calc(28 * var(--u)); font-family: 'Forum', Georgia, serif;
-  font-size: max(var(--min-accent), calc(var(--t-accent) * var(--u))); line-height: 1.2; }html #sos-page .uma-project__card-n{ color: var(--up-muted); }html #sos-page .uma-project p.uma-project__card-x{ margin-top: calc(14 * var(--u)); color: var(--up-muted); }@media (max-width: 767px){html #sos-page .uma-project p.uma-project__card-h{ margin-top: 16px; gap: 12px; }html #sos-page .uma-project p.uma-project__card-x{ margin-top: 8px; }
+  font-size: max(var(--min-accent), calc(var(--t-accent) * var(--u))); line-height: 1.2; }html #sos-page .uma-project__card-n{ color: var(--up-muted); }html #sos-page .uma-project p.uma-project__card-x{ margin-top: calc(14 * var(--u)); color: var(--up-muted); }@media (max-width: 767px){html #sos-page .uma-project p.uma-project__card-h{ margin-top: 16px; gap: 12px; }html #sos-page .uma-project p.uma-project__card-x{ margin-top: 8px; }html #sos-page .uma-project .uma-project__roles p.uma-project__card-h{ margin-top: calc(16 * var(--u)); gap: calc(12 * var(--u)); }html #sos-page .uma-project .uma-project__roles p.uma-project__card-x{ margin-top: calc(12 * var(--u)); }
 }html #sos-page [data-case="kara-fox"] .uma-project,html.light-theme #sos-page [data-case="kara-fox"] .uma-project{
   --up-panel: #D6CEC3;
   display: flex;
