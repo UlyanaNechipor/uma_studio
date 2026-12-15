@@ -452,9 +452,54 @@
   gap: calc(32 * var(--u)); padding: calc(40 * var(--u)) var(--up-pad); }@media (max-width: 767px){html #sos-page .uma-project__phones{
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px; padding: 24px 16px; align-items: center;
-  }html #sos-page .uma-project__phones .uma-phone{ --pw: calc((100vw - 2 * var(--up-pad) - 32px - 16px) / 3); }
+  }html #sos-page .uma-project__phones .uma-phone{ --pw: calc((100vw - 2 * var(--up-pad) - 32px - 16px) / 3); }html #sos-page .uma-project__phones.is-mobile-split{
+    display: flex; flex-direction: column;
+    gap: var(--up-gap); padding: 0; background: transparent;
+    aspect-ratio: auto; align-items: stretch; overflow-x: clip;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane{
+    background: var(--up-panel); box-sizing: border-box; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: visible;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-phone{
+    background: #0a0a0a;
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255,255,255,.65),
+      inset 0 0 0 3px rgba(255,255,255,.12),
+      0 0 0 1px rgba(255,255,255,.28),
+      0 calc(var(--pw) * .04) calc(var(--pw) * .12) rgba(0,0,0,.55);
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-phone__island{
+    z-index: 2; background: #000;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.35);
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-phone__btn{
+    background: #4a4a4a; z-index: 2;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main{
+    
+    --main-pw: min(26.5vw, calc(94 * var(--u)));
+    --main-phone-h: calc(var(--main-pw) * 1321 / 629);
+    --main-pad-x: calc(48 * var(--u));
+    --main-pad-top: calc(40 * var(--u));
+    
+    height: calc(var(--main-pad-top) + var(--main-phone-h) * 0.72);
+    padding: var(--main-pad-top) var(--main-pad-x) 0;
+    align-items: flex-start; justify-content: center;
+    overflow: hidden;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone{
+    --pw: var(--main-pw);
+    width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone__screen video,html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone__screen img{
+    object-fit: cover; object-position: center top;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo{
+    display: flex; justify-content: center; align-items: center;
+    gap: calc(16 * var(--u));
+    padding: calc(40 * var(--u)) calc(32 * var(--u));
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone{
+    --pw: min(28vw, calc(110 * var(--u)));
+    width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none; min-width: 0;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone__screen video,html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone__screen img{
+    object-fit: cover; object-position: top center;
+  }html #sos-page .uma-project__phones.is-mobile-split .uma-phone.is-a{ order: 2; }html #sos-page .uma-project__phones.is-mobile-split .uma-phone.is-c{ order: 1; }
 }@media (min-width: 768px){html #sos-page .uma-project__screens{ grid-template-columns: 1fr 1fr; }html #sos-page .uma-project__screens > :only-child{ grid-column: 1 / -1; }html #sos-page .uma-project__phones{ grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
-    gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }html #sos-page .uma-project__phones .uma-phone{ --pw: calc(270 * var(--u)); }
+    gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }html #sos-page .uma-project__phones .uma-phone{ --pw: calc(270 * var(--u)); }html #sos-page .uma-project__phones.is-mobile-split .uma-project__phones-pane{ display: contents; }html #sos-page .uma-project__phones.is-mobile-split .uma-phone.is-a{ order: 1; }html #sos-page .uma-project__phones.is-mobile-split .uma-phone.is-main{ order: 2; }html #sos-page .uma-project__phones.is-mobile-split .uma-phone.is-c{ order: 3; }
 }@media (min-width: 768px){html #sos-page .uma-project.is-heads-right .uma-project__left{ grid-column: 7 / 13; }html #sos-page .uma-project.is-heads-right .uma-project__meta{ display: none; }html #sos-page .uma-project.is-heads-right .uma-project__h2{ grid-column: 7 / 13; }html #sos-page .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row:not(.uma-project__roles), .uma-project__mock,
     .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__show,
     .uma-project__pair){
