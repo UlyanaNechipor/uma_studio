@@ -295,11 +295,15 @@ html #sos-page .uma-project{
   object-fit: fill; object-position: center top;
   transform: translate3d(0, 0, 0); will-change: transform;
 }html #sos-page .uma-phone.is-loop.is-play .uma-phone__reel img{
-  animation: uma-phone-scroll 14s ease-in-out infinite;
+  animation-name: uma-phone-scroll;
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
 }@keyframes uma-phone-scroll{
-  0%, 8% { transform: translate3d(0, 0, 0); }
+  0%, 7% { transform: translate3d(0, 0, 0); }
   46%, 54% { transform: translate3d(0, calc(-1 * var(--scroll-distance)), 0); }
-  92%, 100% { transform: translate3d(0, 0, 0); }
+  93%, 100% { transform: translate3d(0, 0, 0); }
 }html #sos-page .uma-phone.is-loop .uma-phone__top{
   position: absolute; left: 0; right: 0; top: 0; z-index: 2;
   aspect-ratio: var(--iw) / var(--head); overflow: hidden; background: #fff; pointer-events: none;
