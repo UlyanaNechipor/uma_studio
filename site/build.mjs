@@ -431,7 +431,8 @@ function projectPage(d) {
           `<video data-video muted loop playsinline autoplay preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
           ` data-src="${esc(im.video)}"${lightSrc(im.video) ? ` data-src-webm="${esc(lightSrc(im.video))}"` : ''}` +
           `${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
-        : projectFigure(s, im))).join('') + '</section>'; continue;
+        // статичный десктоп-мокап: та же рамка дисплея (.is-frame), что у видео в этом блоке
+        : projectFigure(s, im, 'is-frame'))).join('') + '</section>'; continue;
     }
     // телефоны в ряд на подложке (мобилка и десктоп — одна тройка)
     if (sec.layout === 'phones') {

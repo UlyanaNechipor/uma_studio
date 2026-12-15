@@ -104,21 +104,27 @@
         "alt": "Бордовая рамка с натюрмортом граната"
       },
       "right": {
-        "image": "img/projects/kara-fox/mock-home.png",
-        "alt": "Мокап первого экрана сайта Kara Fox"
-      }
-    },
-    {
-      "type": "pair",
-      "gap": false,
-      "left": {
-        "image": "img/projects/kara-fox/mock-contacts.png",
-        "alt": "Мокап страницы контактов с записью через Calendly"
-      },
-      "right": {
         "image": "img/projects/kara-fox/shot-vintage-piano.png",
         "alt": "Винтажная пианистка в старинной раме"
       }
+    },
+    {
+      "type": "screens",
+      "images": [
+        {
+          "image": "img/projects/kara-fox/screen-open.png",
+          "alt": "Главная Kara Fox: KARA FOX / Fine Art Photography"
+        }
+      ]
+    },
+    {
+      "type": "screens",
+      "images": [
+        {
+          "image": "img/projects/kara-fox/screen-contact.png",
+          "alt": "Страница контактов Kara Fox с формой и Calendly"
+        }
+      ]
     },
     {
       "type": "text",

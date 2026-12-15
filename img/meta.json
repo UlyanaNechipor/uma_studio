@@ -309,16 +309,6 @@
   "h": 1066,
   "w": 2048
  },
- "img/projects/kara-fox/mock-contacts.png": {
-  "alpha": true,
-  "h": 1176,
-  "w": 1761
- },
- "img/projects/kara-fox/mock-home.png": {
-  "alpha": true,
-  "h": 1176,
-  "w": 1761
- },
  "img/projects/kara-fox/mock-phone-angle.png": {
   "alpha": true,
   "h": 3200,
@@ -333,6 +323,16 @@
   "alpha": false,
   "h": 877,
   "w": 1600
+ },
+ "img/projects/kara-fox/screen-contact.png": {
+  "alpha": true,
+  "h": 1011,
+  "w": 1620
+ },
+ "img/projects/kara-fox/screen-open.png": {
+  "alpha": true,
+  "h": 1355,
+  "w": 2160
  },
  "img/projects/kara-fox/screens-desktop.png": {
   "alpha": true,
