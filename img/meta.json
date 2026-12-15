@@ -344,11 +344,6 @@
   "h": 1353,
   "w": 2160
  },
- "img/projects/kara-fox/shot-burgundy-still.png": {
-  "alpha": false,
-  "h": 1196,
-  "w": 1315
- },
  "img/projects/kara-fox/shot-emboss-1920.png": {
   "alpha": false,
   "h": 1865,
@@ -373,6 +368,11 @@
   "alpha": false,
   "h": 3200,
   "w": 3056
+ },
+ "img/projects/kara-fox/shot-soft-light.png": {
+  "alpha": false,
+  "h": 941,
+  "w": 1672
  },
  "img/projects/kara-fox/shot-vintage-piano.png": {
   "alpha": false,
