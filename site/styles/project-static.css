@@ -707,10 +707,26 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__mock.is-right .uma-phone { order: 0; }
 }
 
-/* экран на подложке: скруглённая рамка с тонкой тёмной обводкой */
+/* экран на подложке (витрина show): лёгкая скруглённая обводка */
 .uma-project__figure.is-frame { margin: 0; overflow: hidden; background: #fbfbfb;
   border: 1px solid rgba(10,10,10,.55); border-radius: calc(10 * var(--u)); }
 .uma-project__figure.is-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* десктопный мокап в .screens: лаконичная рамка планшета/дисплея
+   (как у Kurppa Hosk) — тёмный безель, тонкий металлический контур, крупный масштаб.
+   Скругления и безель в px: это «железо», не резина макета. */
+.uma-project__screens > .uma-project__figure.is-frame {
+  box-sizing: border-box; min-width: 0;
+  background: #0A0A0A;
+  border: 1px solid #6E6E73;
+  border-radius: 22px;
+  padding: 8px;
+  box-shadow: 0 calc(12 * var(--u)) calc(36 * var(--u)) rgba(0, 0, 0, .4);
+}
+.uma-project__screens > .uma-project__figure.is-frame video {
+  border-radius: 14px;
+  background: #fbfbfb;
+}
 
 /* после ряда карточек с подписями следующий блок отбивается шагом раздела */
 .uma-project__row + .uma-project__shot,
@@ -720,11 +736,18 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__row + .uma-project__show,
 .uma-project__row + .uma-project__mock { margin-top: var(--up-sec); }
 
-/* 5. мокап десктопа в финале: по центру подложки, вокруг больше воздуха — высота блока та же */
+/* 5. мокап десктопа в финале: по центру подложки, крупный — подложка 16/10 как сам экран,
+   боковые поля дают вертикальный воздух, рамка не вылезает */
 @media (min-width: 768px) {
-  .uma-project__screens > .uma-project__figure.is-frame { max-width: calc(948 * var(--u)); justify-self: center; width: 100%; }
-  /* общий порядок высот: подложки кейса либо 2:1, либо 16:10 */
-  .uma-project__screens:has(> .is-frame:only-child) { aspect-ratio: 2 / 1; padding-top: 0; padding-bottom: 0; align-content: center; }
+  .uma-project__screens > .uma-project__figure.is-frame {
+    max-width: calc(1600 * var(--u)); justify-self: center; width: 100%; height: auto;
+  }
+  /* Специфичность выше планшетного `.uma-project .uma-project__screens`, чтобы поля не схлопнулись. */
+  .uma-project .uma-project__screens:has(> .is-frame:only-child) {
+    aspect-ratio: 16 / 10;
+    padding: 0 calc(64 * var(--u));
+    align-content: center; justify-items: center;
+  }
   .uma-project__phones { aspect-ratio: 16 / 10; padding-top: 0; padding-bottom: 0; align-content: center; align-items: center; }
 }
 
