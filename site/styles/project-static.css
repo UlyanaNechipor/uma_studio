@@ -675,16 +675,18 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     padding: 24px 16px;
   }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone {
-    /* крупный одиночный мокап по центру подложки */
-    --pw: min(56vw, calc(100% - 32px));
+    /* длина в vw — иначе % в --pw ломает calc(var(--pw)*…) у радиусов/полей */
+    --pw: min(56vw, calc(100vw - 2 * var(--up-pad) - 64px));
+    width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none;
   }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px; justify-items: stretch; align-items: center;
+    gap: 8px; justify-items: center; align-items: center;
   }
-  /* ширина колонки сетки уже половина подложки — --pw = 100% ячейки, не /2 ещё раз */
+  /* --pw только как длина (vw), не %: иначе рамка и скругления выглядят «квадратными» */
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone {
-    --pw: 100%; width: 100%; min-width: 0; justify-self: stretch;
+    --pw: calc((100vw - 2 * var(--up-pad) - 32px - 8px) / 2);
+    width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none; min-width: 0;
   }
   /* в рефе слева крафт (product / is-c), справа редакция (catalog / is-a) */
   .uma-project__phones.is-mobile-split .uma-phone.is-a { order: 2; }
