@@ -690,27 +690,35 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__phones.is-mobile-split .uma-phone__btn {
     background: #4a4a4a; z-index: 2;
   }
-  /* главный: меньше, целиком в подложке, воздух со всех сторон */
+  /* главный: обрезан снизу как ref-5 / magenta на ref-4 (~верх телефона до конца видео) */
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main {
-    padding: calc(56 * var(--u)) calc(36 * var(--u));
+    --main-pw: min(44vw, calc(156 * var(--u)));
+    --main-phone-h: calc(var(--main-pw) * 1321 / 629);
+    --main-pad-x: calc(48 * var(--u));
+    --main-pad-top: calc(40 * var(--u));
+    /* ~0.72 высоты корпуса: низ телефона и белый футер обрезаются overflow */
+    height: calc(var(--main-pad-top) + var(--main-phone-h) * 0.72);
+    padding: var(--main-pad-top) var(--main-pad-x) 0;
+    align-items: flex-start; justify-content: center;
+    overflow: hidden;
   }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone {
-    --pw: min(42vw, calc(148 * var(--u)));
+    --pw: var(--main-pw);
     width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none;
   }
-  /* шапка + низ страницы в кадре: якорь сверху, без внутренного скролла */
+  /* видео заполняет видимую часть экрана; без внутреннего скролла */
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone__screen video,
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone__screen img {
-    object-fit: cover; object-position: top center;
+    object-fit: cover; object-position: center top;
   }
-  /* пара: крупнее и ближе, по центру подложки */
+  /* пара: меньше (magenta на ref-4), по центру, рамки и островок сохраняем */
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo {
     display: flex; justify-content: center; align-items: center;
-    gap: calc(12 * var(--u));
-    padding: calc(48 * var(--u)) calc(20 * var(--u));
+    gap: calc(16 * var(--u));
+    padding: calc(40 * var(--u)) calc(32 * var(--u));
   }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone {
-    --pw: min(40vw, calc(152 * var(--u)));
+    --pw: min(28vw, calc(110 * var(--u)));
     width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none; min-width: 0;
   }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone__screen video,
