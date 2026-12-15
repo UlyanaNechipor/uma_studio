@@ -1104,18 +1104,19 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
+    --trio-gap: calc(40 * var(--u));
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--gap-12);
+    gap: var(--trio-gap);
     overflow: hidden;
     aspect-ratio: 1544 / 800;
     padding: 0;
     grid-template-columns: none;
   }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame {
-    flex: 0 0 calc((100% - 2 * var(--gap-12)) / 2.7);
-    width: calc((100% - 2 * var(--gap-12)) / 2.7);
+    flex: 0 0 calc((100% - 2 * var(--trio-gap)) / 2.7);
+    width: calc((100% - 2 * var(--trio-gap)) / 2.7);
     max-width: none;
     min-width: 0;
     /* одинаковый обод, как в screens-desktop; экраны разного AR — cover */
