@@ -394,15 +394,45 @@
   "h": 2217,
   "w": 3600
  },
- "img/projects/rosi/mobile-3600.webp": {
+ "img/projects/rosi/cover-rh.jpg": {
   "alpha": false,
-  "h": 3571,
-  "w": 3600
+  "h": 530,
+  "w": 1024
+ },
+ "img/projects/rosi/pdp-long.jpg": {
+  "alpha": false,
+  "h": 1024,
+  "w": 177
+ },
+ "img/projects/rosi/phones.jpg": {
+  "alpha": false,
+  "h": 530,
+  "w": 1024
  },
  "img/projects/rosi/product-3600.webp": {
   "alpha": false,
   "h": 4613,
   "w": 3600
+ },
+ "img/projects/rosi/shot-cafe.jpg": {
+  "alpha": false,
+  "h": 530,
+  "w": 1024
+ },
+ "img/projects/rosi/shot-cream-bag.jpg": {
+  "alpha": false,
+  "h": 1024,
+  "w": 884
+ },
+ "img/projects/rosi/shot-letters.jpg": {
+  "alpha": false,
+  "h": 530,
+  "w": 1024
+ },
+ "img/projects/rosi/shot-striped-bag.jpg": {
+  "alpha": false,
+  "h": 1024,
+  "w": 884
  },
  "img/projects/rosi/typography-3600.webp": {
   "alpha": false,

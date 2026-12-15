@@ -333,17 +333,30 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
   if (im.frame) pic = `<div class="uma-project__desk is-frame">${pic}</div>`;
   return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
-/* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
-   Макет едет вверх по мере того, как блок проходит экран (phones() в site.js); без скрипта виден верх макета. */
+/* Живой мокап: рамка телефона, внутри — снимок экрана.
+   loop — длинная карточка товара: статус-бар и шапка закреплены, страница едет
+   внутри скруглённого экрана, полоса «ADD TO CART» стоит у нижнего края (phoneLoop в site.js). */
 function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
-  const inner = sc.video
-    ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
-      ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}` +
-      `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
-    : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
+  const screenImg = () => img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
-  return `<div class="uma-phone">${btns}<div class="uma-phone__screen">${inner}` +
+  const mark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h10a1 1 0 0 1 1 1V21l-6-3.4L6 21V4.8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  let phoneCls = 'uma-phone', data = '', inner;
+  if (sc.loop && sc.src && sc.w && sc.h) {
+    const head = sc.head || 0, stop = sc.stop || sc.h;
+    phoneCls += ' is-loop';
+    data = ` data-ih="${sc.h}" data-stop="${stop}" style="--iw:${sc.w};--head:${head}"`;
+    inner = `<div class="uma-phone__reel">${screenImg()}</div>` +
+      `<div class="uma-phone__top" aria-hidden="true">${img(sc.src, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` +
+      `<div class="uma-phone__bar" aria-hidden="true"><span class="uma-phone__buy">ADD TO CART</span><span class="uma-phone__mark">${mark}</span></div>`;
+  } else {
+    inner = sc.video
+      ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
+        ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}` +
+        `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
+      : screenImg();
+  }
+  return `<div class="${phoneCls}"${data}>${btns}<div class="uma-phone__screen">${inner}` +
     '<span class="uma-phone__island"></span></div>' +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
@@ -512,7 +525,9 @@ function textCol(str) {
 function screenOf(o) {
   if (!o) return null;
   if (o.video) return { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
-  return imgOf(o);
+  const r = imgOf(o);
+  if (r && o.loop) { r.loop = true; r.head = +o.head || 0; r.stop = +o.stop || r.h || 0; }
+  return r;
 }
 function imgOf(o) {
   // кадра ещё нет, но место под него известно: пустая рамка с подписью (правило дизайн-системы)

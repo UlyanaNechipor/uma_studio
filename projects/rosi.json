@@ -3,9 +3,8 @@
   "heads": "right",
   "cover": {
     "hero": true,
-    "alt": "Обложка ROSI — кампейн",
-    "w": 1920,
-    "h": 1080
+    "image": "img/projects/rosi/cover-rh.jpg",
+    "alt": "Женщина в фиолетовом свитере с монограммой RH на улице — обложка ROSI"
   },
   "lead": "",
   "intro": {
@@ -18,9 +17,8 @@
       "crop": "2 / 1",
       "crop_mobile": "2 / 3",
       "image": {
-        "alt": "Кампейн ROSI — кадр 1",
-        "w": 1920,
-        "h": 960
+        "image": "img/projects/rosi/shot-cafe.jpg",
+        "alt": "Женщина в оранжевом свитере за столиком в кафе"
       }
     },
     {
@@ -96,47 +94,46 @@
     },
     {
       "type": "shot",
-      "crop": "2 / 1",
+      "crop": "1024 / 530",
       "image": {
-        "alt": "Брендовый графический блок",
-        "w": 1920,
-        "h": 960
+        "image": "img/projects/rosi/shot-letters.jpg",
+        "alt": "Красные и коричневые вязаные буквы на белом"
       }
     },
     {
-      "type": "pair",
-      "gap": false,
-      "left": {
-        "alt": "Мобильный экран — телефон слева",
-        "w": 900,
-        "h": 1600
+      "type": "mockup",
+      "side": "left",
+      "screen": {
+        "image": "img/projects/rosi/pdp-long.jpg",
+        "alt": "Карточка товара ROSI: тренч, описание и блок «дополните образ»",
+        "loop": true,
+        "head": 42,
+        "stop": 984
       },
-      "right": {
-        "alt": "Кампейн — портрет справа",
-        "w": 900,
-        "h": 1200
+      "image": {
+        "image": "img/projects/rosi/shot-striped-bag.jpg",
+        "alt": "Полосатая рубашка, коричневая плетёная сумка и кремовый картхолдер"
       }
     },
     {
       "type": "pair",
       "gap": false,
       "left": {
-        "alt": "Кампейн — портрет слева",
-        "w": 900,
-        "h": 1200
+        "image": "img/projects/rosi/shot-cream-bag.jpg",
+        "alt": "Кремовая плиссированная сумка и красный картхолдер, джинсы"
       },
       "right": {
         "alt": "Мобильный экран — телефон справа",
-        "w": 900,
-        "h": 1600
+        "w": 884,
+        "h": 1024
       }
     },
     {
       "type": "shot",
-      "crop": "16 / 10",
+      "crop": "1024 / 530",
       "image": {
-        "image": "img/projects/rosi/mobile-3600.webp",
-        "alt": "Мобильная версия ROSI на трёх смартфонах"
+        "image": "img/projects/rosi/phones.jpg",
+        "alt": "Три iPhone: магазин ROSI, модель в полосатом свитере и Holiday Collection ’24"
       }
     },
     {

@@ -1079,7 +1079,7 @@
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video, phoneLoop].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1343,6 +1343,46 @@
     upd();
   }
 
+  /* ---------------- телефон с длинной карточкой ----------------
+     Статус-бар и шапка стоят, полоса «ADD TO CART» прижата к низу экрана.
+     Страница сама едет вниз, коротко стоит и возвращается наверх. Без привязки
+     к прокрутке страницы: у соседних кейсов такого жеста нет (у Black Sable в
+     телефоне ролик). Движение — только translate3d внутри скруглённого экрана. */
+  function phoneLoop(root) {
+    if (reduce) return;
+    $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
+      if (phone.__loop) return;
+      var img = $('.uma-phone__reel img', phone);
+      var screen = $('.uma-phone__screen', phone);
+      var bar = $('.uma-phone__bar', phone);
+      if (!img || !screen || !bar) return;
+      phone.__loop = 1;
+      var DOWN = 3400, HOLD = 650, UP = 2600, REST = 800, CYCLE = DOWN + HOLD + UP + REST;
+      function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function travel() {
+        var imgH = img.offsetHeight, screenH = screen.clientHeight, barH = bar.offsetHeight;
+        var ih = +phone.getAttribute('data-ih') || img.naturalHeight || 1;
+        var stop = +phone.getAttribute('data-stop') || ih;
+        if (!imgH || !screenH) return 0;
+        return Math.max(0, (stop / ih) * imgH - (screenH - barH));
+      }
+      function run() {
+        var t0 = performance.now();
+        (function frame(now) {
+          if (!phone.isConnected) return;
+          var end = travel(), p = (now - t0) % CYCLE, y = 0;
+          if (p < DOWN) y = ease(p / DOWN) * end;
+          else if (p < DOWN + HOLD) y = end;
+          else if (p < DOWN + HOLD + UP) y = (1 - ease((p - DOWN - HOLD) / UP)) * end;
+          img.style.transform = 'translate3d(0,' + (-y).toFixed(2) + 'px,0)';
+          requestAnimationFrame(frame);
+        })(t0);
+      }
+      if (img.complete && img.naturalHeight) run();
+      else img.addEventListener('load', run, { once: true });
+    });
+  }
+
   /* ---------------- запуск ---------------- */
   function init() {
     window.__umaBoot = 1;   // для страховки в <head>: скрипт запустился
@@ -1383,6 +1423,7 @@
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
     safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
+    safe(function () { phoneLoop(); }, 'phoneLoop');
     safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');

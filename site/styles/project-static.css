@@ -642,6 +642,36 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   border-radius: calc(var(--pw) * .118);
 }
 .uma-phone__screen img, .uma-phone__screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Длинная карточка внутри телефона: шапка и «ADD TO CART» стоят, страница едет translate3d. */
+.uma-phone.is-loop .uma-phone__screen { background: #fff; }
+.uma-phone.is-loop .uma-phone__reel { position: absolute; left: 0; right: 0; top: 0; }
+.uma-phone.is-loop .uma-phone__reel img {
+  width: 100%; height: auto; max-width: none; object-fit: fill;
+  transform: translate3d(0, 0, 0); will-change: transform;
+}
+.uma-phone.is-loop .uma-phone__top {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  aspect-ratio: var(--iw) / var(--head); overflow: hidden; background: #fff; pointer-events: none;
+}
+.uma-phone.is-loop .uma-phone__top img { width: 100%; height: auto; max-width: none; object-fit: fill; }
+.uma-phone.is-loop .uma-phone__bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center; gap: calc(var(--pw) * .02);
+  padding: calc(var(--pw) * .028) calc(var(--pw) * .032) calc(var(--pw) * .036);
+  background: #fff; pointer-events: none;
+}
+.uma-phone.is-loop .uma-phone__buy {
+  flex: 1 1 auto; min-width: 0; background: #161616; color: #fff; text-align: center;
+  font-size: calc(var(--pw) * .042); line-height: 1; letter-spacing: .14em; font-weight: 500;
+  padding: calc(var(--pw) * .042) 0; border-radius: calc(var(--pw) * .012);
+}
+.uma-phone.is-loop .uma-phone__mark {
+  flex: none; width: calc(var(--pw) * .145); aspect-ratio: 1; color: #161616;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(22, 22, 22, .18); border-radius: calc(var(--pw) * .012); background: #fff;
+}
+.uma-phone.is-loop .uma-phone__mark svg { width: 58%; height: 58%; display: block; }
+.uma-phone.is-loop .uma-phone__island { z-index: 3; }
 .uma-phone__island {
   position: absolute; left: 50%; top: calc(var(--pw) * .017); transform: translateX(-50%);
   width: calc(var(--pw) * .293); height: calc(var(--pw) * .0845);
@@ -1127,4 +1157,8 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     height: 100%;
     object-fit: cover;
   }
+}
+/* ROSI: обложка на весь первый экран. Кадр шире окна — держим профиль и монограмму RH. */
+html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img {
+  object-position: 40% top;
 }
