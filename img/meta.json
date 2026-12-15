@@ -319,11 +319,6 @@
   "h": 3200,
   "w": 3056
  },
- "img/projects/kara-fox/mock-phones-trio.png": {
-  "alpha": true,
-  "h": 3200,
-  "w": 3056
- },
  "img/projects/kara-fox/role-system-1600.webp": {
   "alpha": false,
   "h": 877,
@@ -358,6 +353,11 @@
   "alpha": false,
   "h": 1024,
   "w": 682
+ },
+ "img/projects/kara-fox/shot-mirror.png": {
+  "alpha": false,
+  "h": 3200,
+  "w": 3056
  },
  "img/projects/kara-fox/shot-quiet-still.png": {
   "alpha": false,
