@@ -943,37 +943,11 @@ html [data-case="kara-fox"] .uma-project > *:not(.uma-project__cover) {
     --up-panel: #D6CEC3;
   }
 }
-/* Обложка — почти весь экран, но НИЖЕ фиксированной шапки (.hd),
-   иначе лицо обрезается шапкой (у BS-ролика первый кадр чёрный — там ок). */
-html [data-case="kara-fox"] .uma-project__cover {
-  --kf-hd: max(44px, calc(48 * var(--u)));
-  order: -1;
-  box-sizing: border-box;
-  width: calc(100% + 2 * var(--up-pad));
-  max-width: none;
-  margin: var(--kf-hd) calc(var(--up-pad) * -1) 0;
-  aspect-ratio: auto !important;
-  height: calc(100svh - var(--kf-hd));
-  position: relative;
-  overflow: hidden;
-  background: var(--up-ph, #111);
-  flex: none;
-}
-@media (min-width: 768px) {
-  html [data-case="kara-fox"] .uma-project__cover {
-    --kf-hd: max(44px, calc(76.8 * var(--u)));
-  }
-}
-html [data-case="kara-fox"] .uma-project__cover img {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: 100% !important;
+/* Обложка — cover.hero / 100svh. Кадр: длинный shot-first-block + top,
+   чтобы под непрозрачной шапкой оставались лоб и глаза (короткий cover их резал). */
+html [data-case="kara-fox"] .uma-project.is-cover-hero > .uma-project__cover img {
   object-fit: cover !important;
-  object-position: top center;
-}
-html [data-case="kara-fox"] .uma-project__top {
-  margin-top: var(--up-inner);
+  object-position: top center !important;
 }
 /* Карточки пар: пропорция 764:800 с макета; шаг между блоками — gutter сетки */
 html [data-case="kara-fox"] .uma-project__pair {
