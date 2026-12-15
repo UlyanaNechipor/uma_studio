@@ -642,12 +642,25 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   border-radius: calc(var(--pw) * .118);
 }
 .uma-phone__screen img, .uma-phone__screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Длинная карточка внутри телефона: шапка и «ADD TO CART» стоят, страница едет translate3d. */
+/* Длинная карточка: шапка и «ADD TO CART» стоят над слоем, который едет translate3d.
+   Картинка на всю ширину стекла и в своей высоте — без cover и без фиксированной высоты. */
 .uma-phone.is-loop .uma-phone__screen { background: #fff; }
-.uma-phone.is-loop .uma-phone__reel { position: absolute; left: 0; right: 0; top: 0; }
+.uma-phone.is-loop .uma-phone__reel {
+  position: absolute; left: 0; right: 0; top: var(--chrome, 0px);
+}
 .uma-phone.is-loop .uma-phone__reel img {
-  width: 100%; height: auto; max-width: none; object-fit: fill;
+  display: block; width: 100%; height: auto; max-width: none;
+  margin-top: calc(-1 * var(--chrome, 0px));
+  object-fit: fill; object-position: center top;
   transform: translate3d(0, 0, 0); will-change: transform;
+}
+.uma-phone.is-loop.is-play .uma-phone__reel img {
+  animation: uma-phone-scroll 14s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes uma-phone-scroll {
+  0%, 10% { transform: translate3d(0, 0, 0); }
+  45%, 55% { transform: translate3d(0, calc(-1 * var(--scroll-distance)), 0); }
+  90%, 100% { transform: translate3d(0, 0, 0); }
 }
 .uma-phone.is-loop .uma-phone__top {
   position: absolute; left: 0; right: 0; top: 0; z-index: 2;

@@ -1344,10 +1344,11 @@
   }
 
   /* ---------------- телефон с длинной карточкой ----------------
-     Статус-бар и шапка стоят, полоса «ADD TO CART» прижата к низу экрана.
-     Страница сама едет вниз, коротко стоит и возвращается наверх. Без привязки
-     к прокрутке страницы: у соседних кейсов такого жеста нет (у Black Sable в
-     телефоне ролик). Движение — только translate3d внутри скруглённого экрана. */
+     Статус-бар, шапка ROSI и полоса «ADD TO CART» стоят. Картинка на всю ширину
+     стекла, в своей высоте. Ход считает JS после загрузки и на ресайзе:
+     высота картинки минус окно между шапкой и полосой, минус полоска шапки,
+     которая уже закрыта фиксированной шапкой — последний пиксель встаёт
+     вплотную к полосе. Крутит keyframes, не скрипт. */
   function phoneLoop(root) {
     if (reduce) return;
     $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
@@ -1355,31 +1356,37 @@
       var img = $('.uma-phone__reel img', phone);
       var screen = $('.uma-phone__screen', phone);
       var bar = $('.uma-phone__bar', phone);
-      if (!img || !screen || !bar) return;
+      var top = $('.uma-phone__top', phone);
+      if (!img || !screen || !bar || !top) return;
       phone.__loop = 1;
-      var DOWN = 3400, HOLD = 650, UP = 2600, REST = 800, CYCLE = DOWN + HOLD + UP + REST;
-      function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-      function travel() {
-        var imgH = img.offsetHeight, screenH = screen.clientHeight, barH = bar.offsetHeight;
-        var ih = +phone.getAttribute('data-ih') || img.naturalHeight || 1;
-        var stop = +phone.getAttribute('data-stop') || ih;
-        if (!imgH || !screenH) return 0;
-        return Math.max(0, (stop / ih) * imgH - (screenH - barH));
+      function place() {
+        if (!phone.isConnected) return;
+        var s = screen.getBoundingClientRect();
+        var h = top.getBoundingClientRect();
+        var b = bar.getBoundingClientRect();
+        if (s.height < 2 || h.height < 1) return;
+        phone.style.setProperty('--chrome', h.height.toFixed(2) + 'px');
+        if (!img.complete || !img.naturalHeight || img.offsetWidth < 2) return;
+        // Картинка сдвинута вверх на высоту шапки и стоит за ней, поэтому ход —
+        // её реальная высота минус путь от верха стекла до полосы.
+        var dist = img.getBoundingClientRect().height - (b.top - s.top);
+        if (dist < 1) return;
+        var next = dist.toFixed(2) + 'px';
+        var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
+        if (phone.classList.contains('is-play') && Math.abs(prev - dist) < 0.5) return;
+        phone.style.setProperty('--scroll-distance', next);
+        phone.classList.remove('is-play');
+        void img.offsetWidth;
+        phone.classList.add('is-play');
       }
-      function run() {
-        var t0 = performance.now();
-        (function frame(now) {
-          if (!phone.isConnected) return;
-          var end = travel(), p = (now - t0) % CYCLE, y = 0;
-          if (p < DOWN) y = ease(p / DOWN) * end;
-          else if (p < DOWN + HOLD) y = end;
-          else if (p < DOWN + HOLD + UP) y = (1 - ease((p - DOWN - HOLD) / UP)) * end;
-          img.style.transform = 'translate3d(0,' + (-y).toFixed(2) + 'px,0)';
-          requestAnimationFrame(frame);
-        })(t0);
+      if (img.complete && img.naturalHeight) place();
+      else img.addEventListener('load', place);
+      addEventListener('resize', place);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(place);
+        ro.observe(screen);
+        ro.observe(img);
       }
-      if (img.complete && img.naturalHeight) run();
-      else img.addEventListener('load', run, { once: true });
     });
   }
 

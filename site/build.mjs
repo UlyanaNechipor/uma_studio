@@ -334,8 +334,9 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
   return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
 /* Живой мокап: рамка телефона, внутри — снимок экрана.
-   loop — длинная карточка товара: статус-бар и шапка закреплены, страница едет
-   внутри скруглённого экрана, полоса «ADD TO CART» стоит у нижнего края (phoneLoop в site.js). */
+   loop — длинная карточка: статус-бар и шапка закреплены, страница едет
+   keyframes внутри скруглённого экрана, «ADD TO CART» стоит у нижнего края.
+   Длину хода считает phoneLoop в site.js, когда картинка уже загружена. */
 function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
   const screenImg = () => img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
