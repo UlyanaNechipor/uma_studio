@@ -662,6 +662,73 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     gap: 8px; padding: 24px 16px; align-items: center;
   }
   .uma-project__phones .uma-phone { --pw: calc((100vw - 2 * var(--up-pad) - 32px - 16px) / 3); }
+
+  /* три экрана → два последовательных блока: главный один, затем пара боковых на подложке */
+  .uma-project__phones.is-mobile-split {
+    display: flex; flex-direction: column;
+    gap: var(--up-gap); padding: 0; background: transparent;
+    aspect-ratio: auto; align-items: stretch; overflow-x: clip;
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane {
+    background: var(--up-panel); box-sizing: border-box; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    overflow: visible;
+  }
+  /* корпус #0a0a0a на --up-panel почти сливается — усиливаем ободок и островок */
+  .uma-project__phones.is-mobile-split .uma-phone {
+    background: #0a0a0a;
+    box-shadow:
+      inset 0 0 0 1.5px rgba(255,255,255,.65),
+      inset 0 0 0 3px rgba(255,255,255,.12),
+      0 0 0 1px rgba(255,255,255,.28),
+      0 calc(var(--pw) * .04) calc(var(--pw) * .12) rgba(0,0,0,.55);
+  }
+  .uma-project__phones.is-mobile-split .uma-phone__island {
+    z-index: 2; background: #000;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.35);
+  }
+  .uma-project__phones.is-mobile-split .uma-phone__btn {
+    background: #4a4a4a; z-index: 2;
+  }
+  /* главный: обрезан снизу как ref-5 / magenta на ref-4 (~верх телефона до конца видео) */
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main {
+    /* ещё ~22% уже (было ~133px → ~103px) */
+    --main-pw: min(26.5vw, calc(94 * var(--u)));
+    --main-phone-h: calc(var(--main-pw) * 1321 / 629);
+    --main-pad-x: calc(48 * var(--u));
+    --main-pad-top: calc(40 * var(--u));
+    /* ~0.72 высоты корпуса: низ телефона и белый футер обрезаются overflow */
+    height: calc(var(--main-pad-top) + var(--main-phone-h) * 0.72);
+    padding: var(--main-pad-top) var(--main-pad-x) 0;
+    align-items: flex-start; justify-content: center;
+    overflow: hidden;
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone {
+    --pw: var(--main-pw);
+    width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none;
+  }
+  /* видео заполняет видимую часть экрана; без внутреннего скролла */
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone__screen video,
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone__screen img {
+    object-fit: cover; object-position: center top;
+  }
+  /* пара: меньше (magenta на ref-4), по центру, рамки и островок сохраняем */
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo {
+    display: flex; justify-content: center; align-items: center;
+    gap: calc(16 * var(--u));
+    padding: calc(40 * var(--u)) calc(32 * var(--u));
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone {
+    --pw: min(28vw, calc(110 * var(--u)));
+    width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none; min-width: 0;
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone__screen video,
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone__screen img {
+    object-fit: cover; object-position: top center;
+  }
+  /* в рефе слева крафт (product / is-c), справа редакция (catalog / is-a) */
+  .uma-project__phones.is-mobile-split .uma-phone.is-a { order: 2; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-c { order: 1; }
 }
 
 @media (min-width: 768px) {
@@ -670,6 +737,11 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__phones { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }
   .uma-project__phones .uma-phone { --pw: calc(270 * var(--u)); }
+  /* мобильный split не меняет десктоп: панели прозрачны для сетки, порядок catalog → home → product */
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane { display: contents; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-a { order: 1; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-main { order: 2; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-c { order: 3; }
 }
 
 /* ---------- кейс с заголовками в правой половине ----------

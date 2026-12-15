@@ -333,15 +333,18 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
 }
 /* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
    Макет едет вверх по мере того, как блок проходит экран (phones() в site.js); без скрипта виден верх макета. */
-function phoneMock(slug, sc, label = '') {
+function phoneMock(slug, sc, label = '', cls = '') {
   if (!sc) return '';
+  const mobile = sc.mobile
+    ? ` data-src-m="${esc(sc.mobile)}"${lightSrc(sc.mobile) ? ` data-src-m-webm="${esc(lightSrc(sc.mobile))}"` : ''}`
+    : '';
   const inner = sc.video
     ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
-      ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}` +
+      ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}${mobile}` +
       `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
     : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
-  return `<div class="uma-phone">${btns}<div class="uma-phone__screen">${inner}` +
+  return `<div class="uma-phone${cls}">${btns}<div class="uma-phone__screen">${inner}` +
     '<span class="uma-phone__island"></span></div>' +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
@@ -433,8 +436,22 @@ function projectPage(d) {
           `${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
         : projectFigure(s, im))).join('') + '</section>'; continue;
     }
-    // телефоны в ряд на светлой подложке
-    if (sec.layout === 'phones') { m += `<section class="uma-project__phones" style="--n:${sec.screens.length}">${sec.screens.map((sc) => phoneMock(s, sc)).join('')}</section>`; continue; }
+    // телефоны в ряд на подложке; на мобилке при трёх экранах — два блока (главный + пара боковых)
+    if (sec.layout === 'phones') {
+      const scs = sec.screens || [];
+      if (scs.length === 3) {
+        const [sideA, main, sideC] = scs;
+        m += `<section class="uma-project__phones is-mobile-split" style="--n:3">` +
+          `<div class="uma-project__phones-pane is-main">${phoneMock(s, main, '', ' is-main')}</div>` +
+          `<div class="uma-project__phones-pane is-duo">` +
+            phoneMock(s, sideA, '', ' is-side is-a') +
+            phoneMock(s, sideC, '', ' is-side is-c') +
+          `</div></section>`;
+      } else {
+        m += `<section class="uma-project__phones" style="--n:${scs.length}">${scs.map((sc) => phoneMock(s, sc)).join('')}</section>`;
+      }
+      continue;
+    }
     // ролик внутри кейса
     if (sec.layout === 'clip') {
       const st = [sec.crop ? `--crop:${sec.crop}` : '', sec.cropM ? `--crop-m:${sec.cropM}` : ''].filter(Boolean);
@@ -503,7 +520,11 @@ function textCol(str) {
 // экран мокапа: ролик (video + poster) или картинка
 function screenOf(o) {
   if (!o) return null;
-  if (o.video) return { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
+  if (o.video) {
+    const r = { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
+    if (o.mobile) r.mobile = clean(o.mobile);
+    return r;
+  }
   return imgOf(o);
 }
 function imgOf(o) {

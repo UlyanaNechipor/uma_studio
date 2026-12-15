@@ -140,6 +140,7 @@
         },
         {
           "video": "img/projects/black-sable/screen-home.mp4",
+          "mobile": "img/projects/black-sable/screen-home-static.mp4",
           "poster": "img/projects/black-sable/screen-home-poster.webp",
           "alt": "Главная на телефоне"
         },
