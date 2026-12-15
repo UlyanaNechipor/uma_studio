@@ -112,8 +112,8 @@
         "alt": "Кампейн Black Sable"
       },
       "screen": {
-        "video": "img/projects/black-sable/screen-catalog.mp4",
-        "poster": "img/projects/black-sable/screen-catalog-poster.webp",
+        "video": "img/projects/black-sable/mockup-catalog.mp4",
+        "poster": "img/projects/black-sable/mockup-catalog-poster.webp",
         "alt": "Каталог Black Sable на телефоне"
       }
     },
@@ -121,8 +121,8 @@
       "type": "mockup",
       "side": "left",
       "screen": {
-        "video": "img/projects/black-sable/screen-product.mp4",
-        "poster": "img/projects/black-sable/screen-product-poster.webp",
+        "video": "img/projects/black-sable/mockup-product.mp4",
+        "poster": "img/projects/black-sable/mockup-product-poster.webp",
         "alt": "Карточка товара Black Sable на телефоне"
       },
       "image": {
