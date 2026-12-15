@@ -531,7 +531,8 @@ function loadProject(file) {
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
   const d = { slug, title: v.title, seo: v.seo || null, fonts: v.fonts || '', heads: v.heads || '', back: { label: 'Назад к проектам', url: '/#projects' } };
   d.meta = [{ title: 'Проект', items: lines(v.project) }, { title: 'Задачи', items: lines(v.tasks) }].filter((g) => g.items.length);
-  if (v.cover && v.cover.image) { const c = imgOf(v.cover); d.cover = { src: c.src, w: c.w, h: c.h, alt: c.alt, m: c.m }; }
+  // обложка: либо файл, либо пустая плашка (alt + w/h) — как у кадров в разделах
+  if (v.cover) { const c = imgOf(v.cover); if (c) d.cover = { src: c.src || '', w: c.w, h: c.h, alt: c.alt, m: c.m }; }
   if (v.video && v.video.src) d.video = v.video;
   const it = v.intro || {};
   d.intro = { lead: lines(v.lead), columns: [textCol(it.text), textCol(it.text2)], at: +it.at || undefined };
