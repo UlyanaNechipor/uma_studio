@@ -287,7 +287,28 @@ html #sos-page .uma-project{
 }html #sos-page .uma-phone__screen{
   position: relative; height: 100%; overflow: hidden; background: #fbfbfb;
   border-radius: calc(var(--pw) * .118);
-}html #sos-page .uma-phone__screen img,html #sos-page .uma-phone__screen video{ display: block; width: 100%; height: 100%; object-fit: cover; }html #sos-page .uma-phone__island{
+}html #sos-page .uma-phone__screen img,html #sos-page .uma-phone__screen video{ display: block; width: 100%; height: 100%; object-fit: cover; }html #sos-page .uma-phone.is-loop .uma-phone__screen{ background: #fff; }html #sos-page .uma-phone.is-loop .uma-phone__reel{
+  position: absolute; left: 0; right: 0; top: var(--chrome, 0px);
+}html #sos-page .uma-phone.is-loop .uma-phone__reel img{
+  display: block; width: 100%; height: auto; max-width: none;
+  margin-top: calc(-1 * var(--chrome, 0px));
+  object-fit: fill; object-position: center top;
+  transform: translate3d(0, 0, 0); will-change: transform;
+}html #sos-page .uma-phone.is-loop.is-play .uma-phone__reel img{
+  animation: uma-phone-scroll 14s ease-in-out infinite;
+}@keyframes uma-phone-scroll{
+  0%, 8% { transform: translate3d(0, 0, 0); }
+  46%, 54% { transform: translate3d(0, calc(-1 * var(--scroll-distance)), 0); }
+  92%, 100% { transform: translate3d(0, 0, 0); }
+}html #sos-page .uma-phone.is-loop .uma-phone__top{
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  aspect-ratio: var(--iw) / var(--head); overflow: hidden; background: #fff; pointer-events: none;
+}html #sos-page .uma-phone.is-loop .uma-phone__top img{ width: 100%; height: auto; max-width: none; object-fit: fill; }html #sos-page .uma-phone.is-loop .uma-phone__bar{
+  position: absolute; left: 0; bottom: 0; width: 100%; z-index: 5;
+  margin: 0; padding: 0; background: none; pointer-events: none;
+}html #sos-page .uma-phone.is-loop .uma-phone__bar img{
+  display: block; width: 100%; height: auto; max-width: none; object-fit: fill;
+}html #sos-page .uma-phone.is-loop .uma-phone__island{ z-index: 3; }html #sos-page .uma-phone__island{
   position: absolute; left: 50%; top: calc(var(--pw) * .017); transform: translateX(-50%);
   width: calc(var(--pw) * .293); height: calc(var(--pw) * .0845);
   border-radius: calc(var(--pw) * .0423); background: #000;
@@ -535,4 +556,6 @@ html #sos-page .uma-project{
     height: 100%;
     object-fit: cover;
   }
+}html #sos-page [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img{
+  object-position: 40% top;
 }

@@ -1587,7 +1587,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video, phoneLoop].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1851,6 +1851,61 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     upd();
   }
 
+  /* ---------------- телефон с длинной карточкой ----------------
+     Статус-бар и шапка ROSI стоят. Полоса «ADD TO BAG» лежит поверх низа экрана.
+     Картинка на всю ширину и в своей высоте. Ход, когда обе картинки уже
+     декодированы и при смене размера: высота карточки минус окно между шапкой
+     и полосой, минус высота встроенной кнопки. Своя шапка карточки закрыта
+     фиксированной, поэтому её тоже вычитаем — встроенная кнопка встаёт
+     ровно под накладную, а не второй кнопкой над ней. */
+  function phoneLoop(root) {
+    if (reduce) return;
+    $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
+      if (phone.__loop) return;
+      var img = $('.uma-phone__reel img', phone);
+      var screen = $('.uma-phone__screen', phone);
+      var bar = $('.uma-phone__bar', phone);
+      var barImg = bar ? $('img', bar) : null;
+      var top = $('.uma-phone__top', phone);
+      if (!img || !screen || !bar || !barImg || !top) return;
+      phone.__loop = 1;
+      function place() {
+        if (!phone.isConnected) return;
+        var s = screen.getBoundingClientRect();
+        var h = top.getBoundingClientRect();
+        var b = bar.getBoundingClientRect();
+        var built = barImg.getBoundingClientRect().height;
+        if (s.height < 2 || h.height < 1 || built < 1) return;
+        phone.style.setProperty('--chrome', h.height.toFixed(2) + 'px');
+        if (!img.complete || !img.naturalHeight || img.offsetWidth < 2) return;
+        var imgH = img.getBoundingClientRect().height;
+        if (imgH < 2) return;
+        var visible = b.top - h.bottom;
+        var dist = imgH - visible - built - h.height;
+        if (dist < 1) return;
+        var next = dist.toFixed(2) + 'px';
+        var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
+        if (phone.classList.contains('is-play') && Math.abs(prev - dist) < 0.5) return;
+        phone.style.setProperty('--scroll-distance', next);
+        phone.classList.remove('is-play');
+        void img.offsetWidth;
+        phone.classList.add('is-play');
+      }
+      function arm(el) {
+        var go = function () { if (el.naturalHeight) place(); };
+        if (el.decode) el.decode().then(go, go);
+        if (el.complete && el.naturalHeight) go();
+        else el.addEventListener('load', go);
+      }
+      arm(img); arm(barImg);
+      addEventListener('resize', place);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(place);
+        ro.observe(screen); ro.observe(img); ro.observe(barImg);
+      }
+    });
+  }
+
   /* ---------------- запуск ---------------- */
   function init() {
     window.__umaBoot = 1;   // для страховки в <head>: скрипт запустился
@@ -1891,6 +1946,7 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
     safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
+    safe(function () { phoneLoop(); }, 'phoneLoop');
     safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');
