@@ -509,26 +509,30 @@ html #sos-page .uma-project{
   max-width: 100%;
   height: auto !important;
   object-fit: contain !important;
-}html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel{
-  background: var(--up-panel) !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 !important;
-  min-width: 0;
-  overflow: hidden;
-}html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel img{
-  width: 100%;
-  max-width: 100%;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center;
-  margin: auto;
-}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]){
+}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__screens{
     margin-top: var(--gap-12);
-  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair{
+  }html #sos-page [data-case="kara-fox"] .uma-project__screens + .uma-project__pair{
     margin-top: var(--gap-12);
-  }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel{
-    aspect-ratio: 1544 / 800 !important;
+  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child){
+    --trio-gap: calc(40 * var(--u));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--trio-gap);
+    overflow: hidden;
+    aspect-ratio: 1544 / 800;
+    padding: 0;
+    grid-template-columns: none;
+  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame{
+    flex: 0 0 calc((100% - 2 * var(--trio-gap)) / 2.7);
+    width: calc((100% - 2 * var(--trio-gap)) / 2.7);
+    max-width: none;
+    min-width: 0;
+    
+    aspect-ratio: 16 / 10;
+  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }

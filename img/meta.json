@@ -329,10 +329,20 @@
   "h": 1355,
   "w": 2160
  },
- "img/projects/kara-fox/screens-desktop.png": {
+ "img/projects/kara-fox/screen-trio-contact.png": {
   "alpha": true,
-  "h": 1865,
-  "w": 3600
+  "h": 1351,
+  "w": 1829
+ },
+ "img/projects/kara-fox/screen-trio-gallery.png": {
+  "alpha": true,
+  "h": 1353,
+  "w": 1829
+ },
+ "img/projects/kara-fox/screen-trio-portfolio.png": {
+  "alpha": true,
+  "h": 1353,
+  "w": 2160
  },
  "img/projects/kara-fox/shot-burgundy-still.png": {
   "alpha": false,
