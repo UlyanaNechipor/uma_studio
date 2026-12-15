@@ -2,6 +2,7 @@
   "title": "Rosi",
   "heads": "right",
   "cover": {
+    "hero": true,
     "alt": "Обложка ROSI — кампейн",
     "w": 1920,
     "h": 1080

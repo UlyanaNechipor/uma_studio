@@ -63,6 +63,31 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 @media (min-width: 768px) { .uma-project > .uma-project__video { aspect-ratio: auto !important; height: 100svh; } }
 @media (min-width: 768px) { .uma-project__video + .uma-project__top { margin-top: var(--up-inner); } }
 .uma-project__cover { margin-top: calc(32 * var(--u)); } @media (min-width: 768px) { .uma-project__cover {margin-top: calc(51.2 * var(--u)); } }
+/* обложка первой в кейсе (перед заголовком) — без лишнего верхнего отступа */
+.uma-project > .uma-project__cover:first-child { margin-top: 0; }
+/* обложка-герой: весь первый экран, во всю ширину (как ролик-обложка); заголовок — под ней */
+.uma-project.is-cover-hero { padding-top: 0; }
+.uma-project.is-cover-hero > .uma-project__cover {
+  width: calc(100% + 2 * var(--up-pad));
+  max-width: none;
+  margin: 0 calc(var(--up-pad) * -1);
+  aspect-ratio: auto !important;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: var(--up-ph, #111);
+}
+.uma-project.is-cover-hero > .uma-project__cover img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.uma-project.is-cover-hero > .uma-project__cover + .uma-project__top { margin-top: calc(40 * var(--u)); }
+@media (min-width: 768px) {
+  .uma-project.is-cover-hero > .uma-project__cover + .uma-project__top { margin-top: var(--up-inner); }
+}
 .uma-project__intro { margin-top: calc(32 * var(--u)); gap: calc(24 * var(--u)); } @media (min-width: 768px) { .uma-project__intro {margin-top: calc(51.2 * var(--u)); gap: calc(38.4 * var(--u)); } }
 .uma-project__cols { gap: 1.4em; }
 .uma-project__head { gap: calc(16 * var(--u)); } @media (min-width: 768px) { .uma-project__head {gap: calc(25.6 * var(--u)); } }
@@ -105,6 +130,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   .uma-project__back { line-height: 1.25;}
 
   .uma-project__cover { margin-top: var(--up-inner);}
+  .uma-project > .uma-project__cover:first-child,
+  .uma-project.is-cover-hero > .uma-project__cover { margin-top: 0; }
 
   /* вступление */
   .uma-project__intro { margin-top: var(--up-inner);}
@@ -258,6 +285,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   .uma-project__left { gap: calc(32 * var(--u)); }
   .uma-project__top > .uma-project__meta { display: none; }
   .uma-project__cover { margin-top: var(--up-inner); }
+  .uma-project > .uma-project__cover:first-child,
+  .uma-project.is-cover-hero > .uma-project__cover { margin-top: 0; }
   .uma-project__intro { margin-top: calc(24 * var(--u)); gap: calc(24 * var(--u)); }
 
   /* текст кейса на телефоне виден целиком: сворачивания под «+» нет */
