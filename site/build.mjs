@@ -333,17 +333,31 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
   if (im.frame) pic = `<div class="uma-project__desk is-frame">${pic}</div>`;
   return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
-/* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
-   Макет едет вверх по мере того, как блок проходит экран (phones() в site.js); без скрипта виден верх макета. */
+/* Живой мокап: рамка телефона, внутри — снимок экрана.
+   loop — длинная карточка: статус-бар и шапка закреплены, страница едет
+   keyframes внутри скруглённого экрана, полоса «ADD TO BAG» лежит поверх.
+   Длину хода считает phoneLoop в site.js, когда картинка уже загружена.
+   Адрес картинки получает ?v= по содержимому, как остальные кадры. */
 function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
-  const inner = sc.video
-    ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
-      ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}` +
-      `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
-    : img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
+  const screenImg = () => img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
-  return `<div class="uma-phone">${btns}<div class="uma-phone__screen">${inner}` +
+  let phoneCls = 'uma-phone', data = '', inner;
+  if (sc.loop && sc.src && sc.w && sc.h) {
+    const head = sc.head || 0;
+    phoneCls += ' is-loop';
+    data = ` style="--iw:${sc.w};--head:${head}"`;
+    inner = `<div class="uma-phone__reel">${screenImg()}</div>` +
+      `<div class="uma-phone__top" aria-hidden="true">${img(sc.src, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` +
+      (sc.bar ? `<div class="uma-phone__bar" aria-hidden="true">${img(sc.bar, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` : '');
+  } else {
+    inner = sc.video
+      ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
+        ` data-src="${esc(sc.video)}"${lightSrc(sc.video) ? ` data-src-webm="${esc(lightSrc(sc.video))}"` : ''}` +
+        `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
+      : screenImg();
+  }
+  return `<div class="${phoneCls}"${data}>${btns}<div class="uma-phone__screen">${inner}` +
     '<span class="uma-phone__island"></span></div>' +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
@@ -512,7 +526,9 @@ function textCol(str) {
 function screenOf(o) {
   if (!o) return null;
   if (o.video) return { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
-  return imgOf(o);
+  const r = imgOf(o);
+  if (r && o.loop) { r.loop = true; r.head = +o.head || 0; if (o.bar) r.bar = clean(o.bar); }
+  return r;
 }
 function imgOf(o) {
   // кадра ещё нет, но место под него известно: пустая рамка с подписью (правило дизайн-системы)
@@ -750,7 +766,10 @@ const vOf = (p) => {
 };
 const version = (html) => html
   .replace(/\b(src|href|poster|data-cover|data-src|data-src-m|data-src-webm|data-src-m-webm|data-poster-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
-  .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => { const [p, w] = e.split(' '); return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e; }).join(', ') + '"');
+  .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => {
+    const bits = e.split(' '); const w = bits.pop(); const p = bits.join(' ');
+    return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e;
+  }).join(', ') + '"');
 for (const [f, h] of Object.entries(pages)) writeFileSync(join(OUT, f), version(h));
 const versioned = version(html);
 
