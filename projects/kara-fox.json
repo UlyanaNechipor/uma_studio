@@ -89,13 +89,21 @@
       }
     },
     {
-      "type": "shot",
-      "crop": "1544 / 800",
-      "image": {
-        "image": "img/projects/kara-fox/screens-desktop.png",
-        "alt": "Три десктопных экрана: главная, портфолио и контакты",
-        "plate": "panel"
-      }
+      "type": "screens",
+      "images": [
+        {
+          "image": "img/projects/kara-fox/screen-trio-contact.png",
+          "alt": "Страница контактов Kara Fox на планшете"
+        },
+        {
+          "image": "img/projects/kara-fox/screen-trio-portfolio.png",
+          "alt": "Портфолио Kara Fox: вступительный экран"
+        },
+        {
+          "image": "img/projects/kara-fox/screen-trio-gallery.png",
+          "alt": "Портфолио Kara Fox: галерея работ"
+        }
+      ]
     },
     {
       "type": "pair",

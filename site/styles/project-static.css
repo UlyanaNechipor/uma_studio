@@ -1094,32 +1094,37 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   height: auto !important;
   object-fit: contain !important;
 }
-/* Три десктоп-экрана: подложка той же высоты, что соседние карточки (1544:800); мокапы по центру */
-html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel {
-  background: var(--up-panel) !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 !important;
-  min-width: 0;
-  overflow: hidden;
-}
-html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel img {
-  width: 100%;
-  max-width: 100%;
-  height: 100% !important;
-  object-fit: contain !important;
-  object-position: center;
-  margin: auto;
-}
+/* Тройка планшетов: как live screens-desktop — боковые ~15% обрезаны краем бежевой ленты.
+   В окне видно 0.85+1+0.85 = 2.7 ширины планшета; трек шире ленты, overflow: hidden. */
 @media (min-width: 768px) {
-  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) {
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__screens {
     margin-top: var(--gap-12);
   }
-  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) + .uma-project__pair {
+  html [data-case="kara-fox"] .uma-project__screens + .uma-project__pair {
     margin-top: var(--gap-12);
   }
-  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="screens-desktop"]) > .uma-project__figure.is-panel {
-    aspect-ratio: 1544 / 800 !important;
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
+    --trio-gap: calc(40 * var(--u));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--trio-gap);
+    overflow: hidden;
+    aspect-ratio: 1544 / 800;
+    padding: 0;
+    grid-template-columns: none;
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame {
+    flex: 0 0 calc((100% - 2 * var(--trio-gap)) / 2.7);
+    width: calc((100% - 2 * var(--trio-gap)) / 2.7);
+    max-width: none;
+    min-width: 0;
+    /* одинаковый обод, как в screens-desktop; экраны разного AR — cover */
+    aspect-ratio: 16 / 10;
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 }
