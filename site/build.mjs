@@ -372,13 +372,15 @@ function projectVideo(v) {
 }
 function projectPage(d) {
   const s = d.slug;
-  let m = `<article class="uma-project${d.video ? ' is-video' : ''}${d.heads === 'right' ? ' is-heads-right' : ''}" aria-labelledby="uma-project-title">`;
+  const coverHero = !!(d.cover && d.cover.hero && !d.video);
+  let m = `<article class="uma-project${d.video ? ' is-video' : ''}${coverHero ? ' is-cover-hero' : ''}${d.heads === 'right' ? ' is-heads-right' : ''}" aria-labelledby="uma-project-title">`;
   if (d.video) m += projectVideo(d.video);
+  // обложка перед заголовком: название проекта всегда под cover (не над ним)
+  if (d.cover && !d.video) m += projectFigure(s, { src: d.cover.src, name: d.cover.image, w: d.cover.w, h: d.cover.h, alt: d.cover.alt, m: d.cover.m }, 'uma-project__cover');
   m += `<header class="uma-project__top"><div class="uma-project__left"><h1 class="uma-project__title" id="uma-project-title">${esc(d.title)}</h1>` +
     (d.back && d.heads !== 'right' ? `<a class="uma-project__back" href="${esc(d.back.url)}">${esc(d.back.label)}</a>` : '') + '</div><div class="uma-project__meta">' +
     (d.meta || []).map((g) => `<dl class="uma-project__meta-group"><dt>${esc(g.title)}</dt>${g.items.map((i) => `<dd>${typo(i)}</dd>`).join('')}</dl>`).join('') +
     '</div></header>';
-  if (d.cover) m += projectFigure(s, { src: d.cover.src, name: d.cover.image, w: d.cover.w, h: d.cover.h, alt: d.cover.alt, m: d.cover.m }, 'uma-project__cover');
   if (d.intro) m += `<section class="uma-project__intro"><div class="uma-project__lead">${d.intro.lead.map(para).join('')}</div><div class="uma-project__cols">` +
     // одна колонка текста во вступлении (вторая пустая) — встаёт по правилу одиночного текста: с 10-й или 11-й колонки
     (d.intro.columns.filter((c) => c.length).length === 1
@@ -531,7 +533,9 @@ function loadProject(file) {
   const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean);
   const d = { slug, title: v.title, seo: v.seo || null, fonts: v.fonts || '', heads: v.heads || '', back: { label: 'Назад к проектам', url: '/#projects' } };
   d.meta = [{ title: 'Проект', items: lines(v.project) }, { title: 'Задачи', items: lines(v.tasks) }].filter((g) => g.items.length);
-  if (v.cover && v.cover.image) { const c = imgOf(v.cover); d.cover = { src: c.src, w: c.w, h: c.h, alt: c.alt, m: c.m }; }
+  // обложка: либо файл, либо пустая плашка (alt + w/h) — как у кадров в разделах;
+  // hero — во весь первый экран (как ролик-обложка)
+  if (v.cover) { const c = imgOf(v.cover); if (c) d.cover = { src: c.src || '', w: c.w, h: c.h, alt: c.alt, m: c.m, hero: !!v.cover.hero }; }
   if (v.video && v.video.src) d.video = v.video;
   const it = v.intro || {};
   d.intro = { lead: lines(v.lead), columns: [textCol(it.text), textCol(it.text2)], at: +it.at || undefined };
