@@ -747,10 +747,11 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   border: 1px solid rgba(10,10,10,.55); border-radius: calc(10 * var(--u)); }
 .uma-project__figure.is-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* десктопный мокап в .screens: рамка дисплея с глубиной (как у телефона / Kurppa Hosk).
-   Размер на подложке прежний (948×u, 2/1) — меняется только рисунок обода.
+/* десктопный мокап в .screens и в паре (.desk): рамка дисплея с глубиной (Kurppa Hosk).
+   Размер на подложке прежний (948×u / 553/764) — меняется только рисунок обода.
    Скругления и безель в px: это «железо», не резина макета. */
-.uma-project__screens > .uma-project__figure.is-frame {
+.uma-project__screens > .uma-project__figure.is-frame,
+.uma-project__desk.is-frame {
   box-sizing: border-box; min-width: 0; overflow: hidden;
   /* размер от картинки + безель; --ar с figure давал щель снизу из‑за padding */
   aspect-ratio: auto;
@@ -766,7 +767,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     0 1px 4px rgba(0, 0, 0, .4),
     0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, .45);
 }
-.uma-project__screens > .uma-project__figure.is-frame video {
+.uma-project__screens > .uma-project__figure.is-frame video,
+.uma-project__desk.is-frame video {
   display: block;
   width: 100%;
   height: 100%;
@@ -775,7 +777,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   background: #fbfbfb;
 }
 /* без #fbfbfb: у PNG с альфой светлый фон давал полоску у нижнего обода */
-.uma-project__screens > .uma-project__figure.is-frame img {
+.uma-project__screens > .uma-project__figure.is-frame img,
+.uma-project__desk.is-frame img {
   display: block;
   width: 100%;
   height: auto;
@@ -1030,39 +1033,43 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   height: 100% !important;
   margin: auto;
 }
-/* Десктоп-мокапы в нижних парах: доля 553/764 × 350/800 от карточки, по центру */
+/* Десктоп-мокапы в нижних парах: обод .desk на плашке, доля 553/764 × 350/800 */
 @media (min-width: 768px) {
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]) img,
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) img {
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
+    overflow: visible;
+  }
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame {
     width: calc(553 / 764 * 100%);
     max-width: calc(553 / 764 * 100%);
-    height: auto !important;
     max-height: calc(350 / 800 * 100%);
-    aspect-ratio: 553 / 350;
-    object-fit: contain !important;
     flex: none;
+    /* тень обода не обрезать плашкой 764/800 */
+    position: relative;
+  }
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame img {
+    width: 100%;
+    height: auto !important;
+    position: relative !important;
+    inset: auto !important;
+    object-fit: contain !important;
   }
 }
-/* Мобильные мокапы mock-home / mock-contacts: ~72% бежевой плашки (доля 553/764), по центру H+V */
+/* Мобильные мокапы в паре: ~72% бежевой плашки (доля 553/764), по центру H+V */
 @media (max-width: 767px) {
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]),
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]),
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]),
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) {
-    aspect-ratio: var(--ar, 1761 / 1176);
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
+    aspect-ratio: 764 / 800;
   }
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-home"]) img,
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mock-contacts"]) img,
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karahome"]) img,
-  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="karacontact"]) img {
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame {
     width: calc(553 / 764 * 100%);
     max-width: calc(553 / 764 * 100%);
-    height: auto !important;
-    max-height: calc(553 / 764 * 100%);
-    object-fit: contain !important;
     flex: none;
+  }
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame img {
+    width: 100%;
+    height: auto !important;
+    position: relative !important;
+    inset: auto !important;
+    object-fit: contain !important;
   }
 }
 /* Первый кадр после обложки: высокий портрет в широком кропе — якорь сверху, глаза в кадре */
