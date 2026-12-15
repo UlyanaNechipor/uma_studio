@@ -692,7 +692,8 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   }
   /* главный: обрезан снизу как ref-5 / magenta на ref-4 (~верх телефона до конца видео) */
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main {
-    --main-pw: min(44vw, calc(156 * var(--u)));
+    /* ~22% уже предыдущего (44vw / 156u) — просьба Арины сузить верх */
+    --main-pw: min(34vw, calc(121 * var(--u)));
     --main-phone-h: calc(var(--main-pw) * 1321 / 629);
     --main-pad-x: calc(48 * var(--u));
     --main-pad-top: calc(40 * var(--u));
