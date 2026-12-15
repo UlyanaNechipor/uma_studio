@@ -359,11 +359,6 @@
   "h": 3200,
   "w": 3056
  },
- "img/projects/kara-fox/shot-quiet-still.png": {
-  "alpha": false,
-  "h": 1086,
-  "w": 1448
- },
  "img/projects/kara-fox/shot-roses.png": {
   "alpha": false,
   "h": 3200,
@@ -373,6 +368,11 @@
   "alpha": false,
   "h": 1448,
   "w": 1086
+ },
+ "img/projects/kara-fox/shot-warm-living.png": {
+  "alpha": false,
+  "h": 941,
+  "w": 1672
  },
  "img/projects/kara-fox/typo-cormorant.png": {
   "alpha": false,
