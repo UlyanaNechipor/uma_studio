@@ -31,11 +31,11 @@
     },
     {
       "type": "shot",
-      "crop": "4632 / 2400",
+      "crop": "1672 / 941",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/kara-fox/shot-quiet-still.png",
-        "alt": "Тихий натюрморт с гранатом и картиной в интерьере"
+        "image": "img/projects/kara-fox/shot-warm-living.png",
+        "alt": "Тёплая гостиная с гранатовым натюрмортом и рамой"
       }
     },
     {
