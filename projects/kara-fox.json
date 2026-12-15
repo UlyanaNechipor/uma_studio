@@ -3,6 +3,7 @@
   "heads": "right",
   "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500&display=swap",
   "cover": {
+    "hero": true,
     "image": "img/projects/kara-fox/cover-1200.webp",
     "mobile": "img/projects/kara-fox/shot-first-block-m-682.webp",
     "alt": "Портрет девушки в белом — обложка кейса Kara Fox"
