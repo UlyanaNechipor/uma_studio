@@ -662,6 +662,33 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     gap: 8px; padding: 24px 16px; align-items: center;
   }
   .uma-project__phones .uma-phone { --pw: calc((100vw - 2 * var(--up-pad) - 32px - 16px) / 3); }
+
+  /* три экрана → два последовательных блока: главный один, затем пара боковых на подложке */
+  .uma-project__phones.is-mobile-split {
+    display: flex; flex-direction: column;
+    gap: var(--up-gap); padding: 0; background: transparent;
+    aspect-ratio: auto; align-items: stretch;
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane {
+    background: var(--up-panel); box-sizing: border-box; min-width: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone {
+    /* крупный одиночный мокап по центру подложки */
+    --pw: min(56vw, calc(100% - 32px));
+  }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px; justify-items: stretch; align-items: center;
+  }
+  /* ширина колонки сетки уже половина подложки — --pw = 100% ячейки, не /2 ещё раз */
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone {
+    --pw: 100%; width: 100%; min-width: 0; justify-self: stretch;
+  }
+  /* в рефе слева крафт (product / is-c), справа редакция (catalog / is-a) */
+  .uma-project__phones.is-mobile-split .uma-phone.is-a { order: 2; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-c { order: 1; }
 }
 
 @media (min-width: 768px) {
@@ -670,6 +697,11 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__phones { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }
   .uma-project__phones .uma-phone { --pw: calc(270 * var(--u)); }
+  /* мобильный split не меняет десктоп: панели прозрачны для сетки, порядок catalog → home → product */
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane { display: contents; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-a { order: 1; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-main { order: 2; }
+  .uma-project__phones.is-mobile-split .uma-phone.is-c { order: 3; }
 }
 
 /* ---------- кейс с заголовками в правой половине ----------
