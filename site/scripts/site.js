@@ -1379,6 +1379,12 @@
         var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
         if (phone.classList.contains('is-play') && Math.abs(prev - dist) < 0.5) return;
         phone.style.setProperty('--scroll-distance', next);
+        if (!phone.classList.contains('is-play')) {
+          requestAnimationFrame(function () {
+            if (phone.isConnected) phone.classList.add('is-play');
+          });
+          return;
+        }
         phone.classList.remove('is-play');
         void img.offsetWidth;
         phone.classList.add('is-play');
