@@ -309,11 +309,6 @@
   "h": 3200,
   "w": 3056
  },
- "img/projects/kara-fox/cover-1200.webp": {
-  "alpha": false,
-  "h": 1066,
-  "w": 2048
- },
  "img/projects/kara-fox/mock-phone-angle.png": {
   "alpha": true,
   "h": 3200,
@@ -347,6 +342,11 @@
  "img/projects/kara-fox/shot-emboss-1920.png": {
   "alpha": false,
   "h": 1865,
+  "w": 3600
+ },
+ "img/projects/kara-fox/shot-first-block-1200.webp": {
+  "alpha": false,
+  "h": 2356,
   "w": 3600
  },
  "img/projects/kara-fox/shot-first-block-m-682.webp": {
