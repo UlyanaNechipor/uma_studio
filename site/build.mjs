@@ -329,6 +329,8 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
     pic = pic.replace(/^<picture>/, '<picture class="tv-l">').replace(/^<img class="/, '<img class="tv-l ');
     return `<figure class="${c}"${ratio}>${pic}${dp}${cap}</figure>`;
   }
+  // десктоп-экран в паре: плашка figure + обод .uma-project__desk (тот же, что у .screens > .is-frame)
+  if (im.frame) pic = `<div class="uma-project__desk is-frame">${pic}</div>`;
   return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
 /* Живой мокап: рамка телефона, внутри — длинный снимок мобильного макета.
@@ -526,6 +528,8 @@ function imgOf(o) {
   if (o.num) r.num = o.num;
   if (o.title) r.title = o.title;
   if (o.text) r.text = o.text;
+  // frame — экран в CSS-ободе (.uma-project__desk.is-frame); в паре — на плашке is-clear
+  if (o.frame) { r.frame = true; r.clear = true; }
   return r;
 }
 function loadProject(file) {
