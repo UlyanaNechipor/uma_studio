@@ -1094,7 +1094,8 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   height: auto !important;
   object-fit: contain !important;
 }
-/* Тройка планшетов в .uma-project__screens: пропорции колонок как у исходных макетов (1829 / 2160 / 1829) */
+/* Тройка планшетов: как live screens-desktop — боковые ~15% обрезаны краем бежевой ленты.
+   В окне видно 0.85+1+0.85 = 2.7 ширины планшета; трек шире ленты, overflow: hidden. */
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair + .uma-project__screens {
     margin-top: var(--gap-12);
@@ -1103,17 +1104,26 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
-    grid-template-columns: minmax(0, 1829fr) minmax(0, 2160fr) minmax(0, 1829fr);
-    aspect-ratio: 1544 / 800;
-    padding-top: 0;
-    padding-bottom: 0;
-    align-content: center;
+    display: flex;
+    justify-content: center;
     align-items: center;
     gap: var(--gap-12);
+    overflow: hidden;
+    aspect-ratio: 1544 / 800;
+    padding: 0;
+    grid-template-columns: none;
   }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame {
+    flex: 0 0 calc((100% - 2 * var(--gap-12)) / 2.7);
+    width: calc((100% - 2 * var(--gap-12)) / 2.7);
     max-width: none;
+    min-width: 0;
+    /* одинаковый обод, как в screens-desktop; экраны разного AR — cover */
+    aspect-ratio: 16 / 10;
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame img {
     width: 100%;
-    justify-self: stretch;
+    height: 100%;
+    object-fit: cover;
   }
 }
