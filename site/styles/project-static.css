@@ -674,18 +674,23 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
     display: flex; align-items: center; justify-content: center;
     padding: 24px 16px;
   }
+  .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main {
+    padding: calc(40 * var(--u)) var(--up-pad);
+  }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-main .uma-phone {
-    /* длина в vw — иначе % в --pw ломает calc(var(--pw)*…) у радиусов/полей */
-    --pw: min(56vw, calc(100vw - 2 * var(--up-pad) - 64px));
+    /* --pw только длина (не %): иначе calc(var(--pw)*…) портит радиусы.
+       Уже главного ~48vw — как в рефе, с воздухом по бокам, силуэт высокий. */
+    --pw: min(48vw, calc(168 * var(--u)));
     width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none;
   }
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px; justify-items: center; align-items: center;
+    display: flex; justify-content: center; align-items: center;
+    gap: calc(24 * var(--u));
+    padding: calc(40 * var(--u)) var(--up-pad);
   }
-  /* --pw только как длина (vw), не %: иначе рамка и скругления выглядят «квадратными» */
+  /* пара уже главного (~0.56×), с зазором и полями — не на всю ширину подложки */
   .uma-project__phones.is-mobile-split .uma-project__phones-pane.is-duo .uma-phone {
-    --pw: calc((100vw - 2 * var(--up-pad) - 32px - 8px) / 2);
+    --pw: min(32vw, calc(112 * var(--u)));
     width: var(--pw); height: auto; aspect-ratio: 629 / 1321; flex: none; min-width: 0;
   }
   /* в рефе слева крафт (product / is-c), справа редакция (catalog / is-a) */
