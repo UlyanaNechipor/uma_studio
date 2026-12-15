@@ -389,6 +389,11 @@
   "h": 1656,
   "w": 3319
  },
+ "img/projects/rosi/Add to bag button.png": {
+  "alpha": false,
+  "h": 416,
+  "w": 1500
+ },
  "img/projects/rosi/catalog-desktop-3600.webp": {
   "alpha": false,
   "h": 2217,
@@ -399,11 +404,6 @@
   "h": 530,
   "w": 1024
  },
- "img/projects/rosi/pdp-long.jpg": {
-  "alpha": false,
-  "h": 1024,
-  "w": 177
- },
  "img/projects/rosi/phones.jpg": {
   "alpha": false,
   "h": 530,
@@ -413,6 +413,11 @@
   "alpha": false,
   "h": 4613,
   "w": 3600
+ },
+ "img/projects/rosi/rosi-scroll-card-mob.png": {
+  "alpha": false,
+  "h": 7191,
+  "w": 1125
  },
  "img/projects/rosi/shot-cafe.jpg": {
   "alpha": false,

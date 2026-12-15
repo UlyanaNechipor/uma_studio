@@ -335,21 +335,21 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
 }
 /* Живой мокап: рамка телефона, внутри — снимок экрана.
    loop — длинная карточка: статус-бар и шапка закреплены, страница едет
-   keyframes внутри скруглённого экрана, «ADD TO CART» стоит у нижнего края.
-   Длину хода считает phoneLoop в site.js, когда картинка уже загружена. */
+   keyframes внутри скруглённого экрана, полоса «ADD TO BAG» лежит поверх.
+   Длину хода считает phoneLoop в site.js, когда картинка уже загружена.
+   Адрес картинки получает ?v= по содержимому, как остальные кадры. */
 function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
   const screenImg = () => img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
-  const mark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h10a1 1 0 0 1 1 1V21l-6-3.4L6 21V4.8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   let phoneCls = 'uma-phone', data = '', inner;
   if (sc.loop && sc.src && sc.w && sc.h) {
-    const head = sc.head || 0, stop = sc.stop || sc.h;
+    const head = sc.head || 0;
     phoneCls += ' is-loop';
-    data = ` data-ih="${sc.h}" data-stop="${stop}" style="--iw:${sc.w};--head:${head}"`;
+    data = ` style="--iw:${sc.w};--head:${head}"`;
     inner = `<div class="uma-phone__reel">${screenImg()}</div>` +
       `<div class="uma-phone__top" aria-hidden="true">${img(sc.src, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` +
-      `<div class="uma-phone__bar" aria-hidden="true"><span class="uma-phone__buy">ADD TO CART</span><span class="uma-phone__mark">${mark}</span></div>`;
+      (sc.bar ? `<div class="uma-phone__bar" aria-hidden="true">${img(sc.bar, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` : '');
   } else {
     inner = sc.video
       ? `<video data-video muted loop playsinline autoplay preload="none"${sc.poster ? ` poster="${esc(sc.poster)}"` : ''}` +
@@ -527,7 +527,7 @@ function screenOf(o) {
   if (!o) return null;
   if (o.video) return { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
   const r = imgOf(o);
-  if (r && o.loop) { r.loop = true; r.head = +o.head || 0; r.stop = +o.stop || r.h || 0; }
+  if (r && o.loop) { r.loop = true; r.head = +o.head || 0; if (o.bar) r.bar = clean(o.bar); }
   return r;
 }
 function imgOf(o) {
@@ -766,7 +766,10 @@ const vOf = (p) => {
 };
 const version = (html) => html
   .replace(/\b(src|href|poster|data-cover|data-src|data-src-m|data-src-webm|data-src-m-webm|data-poster-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
-  .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => { const [p, w] = e.split(' '); return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e; }).join(', ') + '"');
+  .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => {
+    const bits = e.split(' '); const w = bits.pop(); const p = bits.join(' ');
+    return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e;
+  }).join(', ') + '"');
 for (const [f, h] of Object.entries(pages)) writeFileSync(join(OUT, f), version(h));
 const versioned = version(html);
 

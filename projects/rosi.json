@@ -104,11 +104,11 @@
       "type": "mockup",
       "side": "left",
       "screen": {
-        "image": "img/projects/rosi/pdp-long.jpg",
-        "alt": "Карточка товара ROSI: тренч, описание и блок «дополните образ»",
+        "image": "img/projects/rosi/rosi-scroll-card-mob.png",
+        "bar": "img/projects/rosi/Add to bag button.png",
+        "alt": "Карточка товара ROSI: платье, описание и блок «дополните образ»",
         "loop": true,
-        "head": 42,
-        "stop": 984
+        "head": 320
       },
       "image": {
         "image": "img/projects/rosi/shot-striped-bag.jpg",

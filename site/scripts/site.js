@@ -1344,11 +1344,12 @@
   }
 
   /* ---------------- телефон с длинной карточкой ----------------
-     Статус-бар, шапка ROSI и полоса «ADD TO CART» стоят. Картинка на всю ширину
-     стекла, в своей высоте. Ход считает JS после загрузки и на ресайзе:
-     высота картинки минус окно между шапкой и полосой, минус полоска шапки,
-     которая уже закрыта фиксированной шапкой — последний пиксель встаёт
-     вплотную к полосе. Крутит keyframes, не скрипт. */
+     Статус-бар и шапка ROSI стоят. Полоса «ADD TO BAG» лежит поверх низа экрана.
+     Картинка на всю ширину и в своей высоте. Ход, когда обе картинки уже
+     декодированы и при смене размера: высота карточки минус окно между шапкой
+     и полосой, минус высота встроенной кнопки. Своя шапка карточки закрыта
+     фиксированной, поэтому её тоже вычитаем — встроенная кнопка встаёт
+     ровно под накладную, а не второй кнопкой над ней. */
   function phoneLoop(root) {
     if (reduce) return;
     $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
@@ -1356,20 +1357,23 @@
       var img = $('.uma-phone__reel img', phone);
       var screen = $('.uma-phone__screen', phone);
       var bar = $('.uma-phone__bar', phone);
+      var barImg = bar ? $('img', bar) : null;
       var top = $('.uma-phone__top', phone);
-      if (!img || !screen || !bar || !top) return;
+      if (!img || !screen || !bar || !barImg || !top) return;
       phone.__loop = 1;
       function place() {
         if (!phone.isConnected) return;
         var s = screen.getBoundingClientRect();
         var h = top.getBoundingClientRect();
         var b = bar.getBoundingClientRect();
-        if (s.height < 2 || h.height < 1) return;
+        var built = barImg.getBoundingClientRect().height;
+        if (s.height < 2 || h.height < 1 || built < 1) return;
         phone.style.setProperty('--chrome', h.height.toFixed(2) + 'px');
         if (!img.complete || !img.naturalHeight || img.offsetWidth < 2) return;
-        // Картинка сдвинута вверх на высоту шапки и стоит за ней, поэтому ход —
-        // её реальная высота минус путь от верха стекла до полосы.
-        var dist = img.getBoundingClientRect().height - (b.top - s.top);
+        var imgH = img.getBoundingClientRect().height;
+        if (imgH < 2) return;
+        var visible = b.top - h.bottom;
+        var dist = imgH - visible - built - h.height;
         if (dist < 1) return;
         var next = dist.toFixed(2) + 'px';
         var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
@@ -1379,13 +1383,17 @@
         void img.offsetWidth;
         phone.classList.add('is-play');
       }
-      if (img.complete && img.naturalHeight) place();
-      else img.addEventListener('load', place);
+      function arm(el) {
+        var go = function () { if (el.naturalHeight) place(); };
+        if (el.decode) el.decode().then(go, go);
+        if (el.complete && el.naturalHeight) go();
+        else el.addEventListener('load', go);
+      }
+      arm(img); arm(barImg);
       addEventListener('resize', place);
       if (window.ResizeObserver) {
         var ro = new ResizeObserver(place);
-        ro.observe(screen);
-        ro.observe(img);
+        ro.observe(screen); ro.observe(img); ro.observe(barImg);
       }
     });
   }
