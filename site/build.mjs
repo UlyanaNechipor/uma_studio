@@ -758,7 +758,7 @@ const vOf = (p) => {
   return hashes.get(p);
 };
 const version = (html) => html
-  .replace(/\b(src|href|poster|data-cover|data-src|data-src-m|data-poster-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
+  .replace(/\b(src|href|poster|data-cover|data-src|data-src-m|data-src-webm|data-src-m-webm|data-poster-m)="((?:styles|scripts|img|site\/assets\/tilda)\/[^"?#]+)"/g, (m, a, p) => (vOf(p) ? `${a}="${p}?v=${vOf(p)}"` : m))
   .replace(/srcset="([^"]+)"/g, (m, list) => 'srcset="' + list.split(', ').map((e) => { const [p, w] = e.split(' '); return vOf(p) ? `${p}?v=${vOf(p)} ${w}` : e; }).join(', ') + '"');
 for (const [f, h] of Object.entries(pages)) writeFileSync(join(OUT, f), version(h));
 const versioned = version(html);
