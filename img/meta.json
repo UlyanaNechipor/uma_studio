@@ -304,6 +304,11 @@
   "h": 1930,
   "w": 3088
  },
+ "img/projects/kara-fox/3karaphones.png": {
+  "alpha": false,
+  "h": 3200,
+  "w": 3056
+ },
  "img/projects/kara-fox/cover-1200.webp": {
   "alpha": false,
   "h": 1066,
@@ -353,11 +358,6 @@
   "alpha": false,
   "h": 1024,
   "w": 682
- },
- "img/projects/kara-fox/shot-mirror.png": {
-  "alpha": false,
-  "h": 3200,
-  "w": 3056
  },
  "img/projects/kara-fox/shot-quiet-still.png": {
   "alpha": false,
