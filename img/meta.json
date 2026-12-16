@@ -419,6 +419,11 @@
   "h": 7191,
   "w": 1125
  },
+ "img/projects/rosi/rosi-scroll-bar.png": {
+  "alpha": true,
+  "h": 416,
+  "w": 1500
+ },
  "img/projects/rosi/rosi-scroll-gallery.webp": {
   "alpha": false,
   "h": 1060,
