@@ -1273,9 +1273,10 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
 }
 /* Телефон: та же тройка, что на десктопе — один горизонтальный ряд, те же экраны,
    тот же порядок и тот же кроп (боковые ~15% за краем ленты, кадр 16/10, cover).
-   Ряд вписывается в ширину телефона. Зазор и обод — доли ленты 1544, как 40 / 8 / 22 px
-   на макете 1920: мобильный --u от базы 320 раздул бы зазор и обод и сменил бы кроп.
-   Десктопный ряд (min-width: 768) выше не меняется. */
+   Ряд вписывается в ширину телефона. Зазор — доля ленты 1544, как 40 px на макете 1920:
+   мобильный --u от базы 320 раздул бы зазор и сменил бы кроп.
+   Обод только этой тройки — доля ширины её кадра, как 8 / 22 / 14 у десктопного iPad 553,
+   а не те же 8 px и 22 px. Крупные .desk не здесь. */
 @media (max-width: 767px) {
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
     --trio-gap: calc(40 / 1544 * 100%);
@@ -1297,8 +1298,9 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     max-width: none;
     min-width: 0;
     aspect-ratio: 16 / 10;
-    padding: calc(8 / 1544 * 100cqw);
-    border-radius: calc(22 / 1544 * 100cqw);
+    /* кадр = (лента − 2×40/1544) / 2.7; 100cqw — лента. Доля 8/553 и 22/553 самого кадра. */
+    padding: calc(8 / 553 * (1464 / 1544) / 2.7 * 100cqw);
+    border-radius: calc(22 / 553 * (1464 / 1544) / 2.7 * 100cqw);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, .4),
       inset 0 -1px 0 rgba(0, 0, 0, .55),
@@ -1311,8 +1313,22 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     height: 100%;
     object-fit: cover;
     object-position: center;
-    border-radius: calc(14 / 1544 * 100cqw);
+    border-radius: calc(14 / 553 * (1464 / 1544) / 2.7 * 100cqw);
   }
+}
+/* Крупные iPad в парах Kara Fox: тот же обод, что у десктопного кадра 553,
+   но доля ширины этого кадра (он 553/764 плашки), не фиксированные 8 / 22 / 14 px.
+   Ширина 553/764, кроп и тройка выше не меняются. */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
+  container-type: inline-size;
+}
+html [data-case="kara-fox"] .uma-project__desk.is-frame {
+  padding: calc(8 / 764 * 100cqw);
+  border-radius: calc(22 / 764 * 100cqw);
+}
+html [data-case="kara-fox"] .uma-project__desk.is-frame img,
+html [data-case="kara-fox"] .uma-project__desk.is-frame video {
+  border-radius: calc(14 / 764 * 100cqw);
 }
 /* ROSI: обложка на весь первый экран. Кадр шире окна — держим профиль и монограмму RH. */
 html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img {
