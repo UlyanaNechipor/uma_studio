@@ -1692,16 +1692,15 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
   }
 
   /* ---------------- телефон с длинной карточкой ----------------
-     Статус-бар и шапка ROSI стоят. Полоса «ADD TO BAG» лежит поверх низа экрана.
-     Картинка на всю ширину и в своей высоте. Ход, когда обе картинки уже
-     декодированы и при смене размера: высота карточки минус окно между шапкой
-     и полосой, минус высота встроенной кнопки. Своя шапка карточки закрыта
-     фиксированной, поэтому её тоже вычитаем — встроенная кнопка встаёт
-     ровно под накладную, а не второй кнопкой над ней. */
+     ROSI: шапка и крошки стоят, блоки под ними проявляются и едут.
+     «ADD TO BAG» лежит на низу стекла весь цикл.
+     Ход после decode() и при смене размера: высота блоков минус видимая
+     область под шапкой, чтобы низ карточки — и её кнопка — встал под плашку. */
   function phoneLoop(root) {
     if (reduce) return;
     $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
       if (phone.__loop) return;
+      if (phone.classList.contains('is-cascade')) { phoneCascade(phone); return; }
       var img = $('.uma-phone__reel img', phone);
       var screen = $('.uma-phone__screen', phone);
       var bar = $('.uma-phone__bar', phone);
@@ -1750,6 +1749,66 @@ html #allrecords .t396 .t396__artboard { z-index: 15 !important; }
         ro.observe(screen); ro.observe(img); ro.observe(barImg);
       }
     });
+  }
+
+  function phoneCascade(phone) {
+    var reel = $('.uma-phone__reel', phone);
+    var screen = $('.uma-phone__screen', phone);
+    var top = $('.uma-phone__top', phone);
+    var head = top ? $('img', top) : null;
+    var bar = $('.uma-phone__bar img', phone);
+    var blocks = reel ? $$('img', reel) : [];
+    if (!reel || !screen || !top || !head || !blocks.length) return;
+    phone.__loop = 1;
+    function place() {
+      if (!phone.isConnected) return;
+      if (!head.complete || !head.naturalHeight || head.offsetWidth < 2) return;
+      if (bar && (!bar.complete || !bar.naturalHeight || bar.offsetWidth < 2)) return;
+      for (var i = 0; i < blocks.length; i++) {
+        var im = blocks[i];
+        if (!im.complete || !im.naturalHeight || im.offsetWidth < 2) return;
+      }
+      var sH = screen.getBoundingClientRect().height;
+      var hH = top.getBoundingClientRect().height;
+      if (sH < 2 || hH < 1) return;
+      phone.style.setProperty('--chrome', hH.toFixed(2) + 'px');
+      var contentH = 0;
+      for (var j = 0; j < blocks.length; j++) contentH += blocks[j].getBoundingClientRect().height;
+      var visible = sH - hH;
+      var dist = contentH - visible;
+      if (dist < 0) dist = 0;
+      var next = dist.toFixed(2) + 'px';
+      var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
+      if (phone.classList.contains('is-play') && Math.abs(prev - dist) < 0.5) return;
+      phone.style.setProperty('--scroll-distance', next);
+      if (!phone.classList.contains('is-play')) {
+        requestAnimationFrame(function () {
+          if (phone.isConnected) phone.classList.add('is-play');
+        });
+        return;
+      }
+      phone.classList.remove('is-play');
+      void reel.offsetWidth;
+      phone.classList.add('is-play');
+    }
+    function arm(el) {
+      var go = function () { if (el.naturalHeight) place(); };
+      if (el.decode) el.decode().then(go, go);
+      if (el.complete && el.naturalHeight) go();
+      else el.addEventListener('load', go);
+    }
+    blocks.forEach(arm);
+    arm(head);
+    if (bar) arm(bar);
+    addEventListener('resize', place);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(place);
+      ro.observe(screen);
+      ro.observe(reel);
+      blocks.forEach(function (im) { ro.observe(im); });
+      ro.observe(head);
+      if (bar) ro.observe(bar);
+    }
   }
 
   /* ---------------- запуск ---------------- */

@@ -389,11 +389,6 @@
   "h": 1656,
   "w": 3319
  },
- "img/projects/rosi/Add to bag button.png": {
-  "alpha": false,
-  "h": 416,
-  "w": 1500
- },
  "img/projects/rosi/catalog-desktop-3600.webp": {
   "alpha": false,
   "h": 2217,
@@ -414,10 +409,30 @@
   "h": 4613,
   "w": 3600
  },
- "img/projects/rosi/rosi-scroll-card-mob.png": {
+ "img/projects/rosi/rosi-scroll-bar.png": {
+  "alpha": true,
+  "h": 192,
+  "w": 1368
+ },
+ "img/projects/rosi/rosi-scroll-gallery.webp": {
   "alpha": false,
-  "h": 7191,
-  "w": 1125
+  "h": 1060,
+  "w": 750
+ },
+ "img/projects/rosi/rosi-scroll-head.webp": {
+  "alpha": false,
+  "h": 278,
+  "w": 750
+ },
+ "img/projects/rosi/rosi-scroll-info.webp": {
+  "alpha": false,
+  "h": 822,
+  "w": 750
+ },
+ "img/projects/rosi/rosi-scroll-lower.webp": {
+  "alpha": false,
+  "h": 2634,
+  "w": 750
  },
  "img/projects/rosi/shot-cafe.jpg": {
   "alpha": false,
