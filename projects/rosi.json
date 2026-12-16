@@ -104,11 +104,14 @@
       "type": "mockup",
       "side": "left",
       "screen": {
-        "image": "img/projects/rosi/rosi-scroll-card-mob.png",
-        "bar": "img/projects/rosi/Add to bag button.png",
         "alt": "Карточка товара ROSI: платье, описание и блок «дополните образ»",
         "loop": true,
-        "head": 320
+        "headImage": "img/projects/rosi/rosi-scroll-head.webp",
+        "blocks": [
+          "img/projects/rosi/rosi-scroll-gallery.webp",
+          "img/projects/rosi/rosi-scroll-info.webp",
+          "img/projects/rosi/rosi-scroll-lower.webp"
+        ]
       },
       "image": {
         "image": "img/projects/rosi/shot-striped-bag.jpg",
