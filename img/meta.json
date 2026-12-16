@@ -419,6 +419,31 @@
   "h": 7191,
   "w": 1125
  },
+ "img/projects/rosi/rosi-scroll-bar.png": {
+  "alpha": true,
+  "h": 192,
+  "w": 1368
+ },
+ "img/projects/rosi/rosi-scroll-gallery.webp": {
+  "alpha": false,
+  "h": 1060,
+  "w": 750
+ },
+ "img/projects/rosi/rosi-scroll-head.webp": {
+  "alpha": false,
+  "h": 278,
+  "w": 750
+ },
+ "img/projects/rosi/rosi-scroll-info.webp": {
+  "alpha": false,
+  "h": 822,
+  "w": 750
+ },
+ "img/projects/rosi/rosi-scroll-lower.webp": {
+  "alpha": false,
+  "h": 2634,
+  "w": 750
+ },
  "img/projects/rosi/shot-cafe.jpg": {
   "alpha": false,
   "h": 530,

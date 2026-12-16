@@ -334,16 +334,24 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
   return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
 /* Живой мокап: рамка телефона, внутри — снимок экрана.
-   loop — длинная карточка: статус-бар и шапка закреплены, страница едет
-   keyframes внутри скруглённого экрана, полоса «ADD TO BAG» лежит поверх.
-   Длину хода считает phoneLoop в site.js, когда картинка уже загружена.
-   Адрес картинки получает ?v= по содержимому, как остальные кадры. */
+   loop — длинная карточка. Каскад ROSI: шапка и крошки стоят, блоки
+   (галерея, описание, низ) проявляются и едут. Ход считает phoneLoop.
+   Картинки без loading=lazy, адрес с ?v= по содержимому, как у остальных кадров. */
+function phoneStill(src, alt, cls) {
+  return `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" decoding="async">`;
+}
 function phoneMock(slug, sc, label = '') {
   if (!sc) return '';
   const screenImg = () => img(sc.src, sc.alt, '', false, '(max-width: 767px) 56vw, 20vw');
   const btns = ['is-l b1', 'is-l b2', 'is-l b3', 'is-r b4'].map((c) => `<span class="uma-phone__btn ${c}"></span>`).join('');
   let phoneCls = 'uma-phone', data = '', inner;
-  if (sc.loop && sc.src && sc.w && sc.h) {
+  if (sc.loop && sc.headSrc && sc.blocks && sc.blocks.length) {
+    phoneCls += ' is-loop is-cascade';
+    inner = `<div class="uma-phone__reel">${sc.blocks.map((src) => phoneStill(src, '', 'uma-phone__block')).join('')}</div>` +
+      `<div class="uma-phone__top" aria-hidden="true">${phoneStill(sc.headSrc, '', '')}</div>` +
+      `<div class="uma-phone__veil" aria-hidden="true"></div>` +
+      (sc.bar ? `<div class="uma-phone__bar" aria-hidden="true">${phoneStill(sc.bar, '', '')}</div>` : '');
+  } else if (sc.loop && sc.src && sc.w && sc.h) {
     const head = sc.head || 0;
     phoneCls += ' is-loop';
     data = ` style="--iw:${sc.w};--head:${head}"`;
@@ -357,8 +365,13 @@ function phoneMock(slug, sc, label = '') {
         `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
       : screenImg();
   }
-  return `<div class="${phoneCls}"${data}>${btns}<div class="uma-phone__screen">${inner}` +
-    '<span class="uma-phone__island"></span></div>' +
+  const island = '<span class="uma-phone__island"></span>';
+  /* Каскад: стекло, плашка и шапка в одном слое, который режется по внутреннему радиусу.
+     Иначе прямоугольный фон плашки рисуется поверх скругления корпуса. */
+  const screenInner = phoneCls.includes('is-cascade')
+    ? `<div class="uma-phone__glass">${inner}${island}</div>`
+    : `${inner}${island}`;
+  return `<div class="${phoneCls}"${data}>${btns}<div class="uma-phone__screen">${screenInner}</div>` +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)
@@ -527,7 +540,17 @@ function screenOf(o) {
   if (!o) return null;
   if (o.video) return { video: clean(o.video), poster: o.poster ? clean(o.poster) : '', alt: o.alt || '' };
   const r = imgOf(o);
-  if (r && o.loop) { r.loop = true; r.head = +o.head || 0; if (o.bar) r.bar = clean(o.bar); }
+  if (r && o.loop) {
+    r.loop = true;
+    if (o.headImage && Array.isArray(o.blocks) && o.blocks.length) {
+      r.headSrc = clean(o.headImage);
+      r.blocks = o.blocks.map(clean);
+      if (o.bar) r.bar = clean(o.bar);
+    } else {
+      r.head = +o.head || 0;
+      if (o.bar) r.bar = clean(o.bar);
+    }
+  }
   return r;
 }
 function imgOf(o) {
