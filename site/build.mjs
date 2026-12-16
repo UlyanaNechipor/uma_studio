@@ -349,6 +349,7 @@ function phoneMock(slug, sc, label = '') {
     phoneCls += ' is-loop is-cascade';
     inner = `<div class="uma-phone__reel">${sc.blocks.map((src) => phoneStill(src, '', 'uma-phone__block')).join('')}</div>` +
       `<div class="uma-phone__top" aria-hidden="true">${phoneStill(sc.headSrc, '', '')}</div>` +
+      `<div class="uma-phone__veil" aria-hidden="true"></div>` +
       (sc.bar ? `<div class="uma-phone__bar" aria-hidden="true">${phoneStill(sc.bar, '', '')}</div>` : '');
   } else if (sc.loop && sc.src && sc.w && sc.h) {
     const head = sc.head || 0;
