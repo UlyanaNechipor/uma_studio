@@ -682,8 +682,14 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 /* ROSI: шапка и крошки стоят. Галерея, описание и низ проявляются по очереди,
    потом карточка доезжает до своего нижнего края.
    Перезагрузка — сплошной белый экран: вуаль #FFFFFF на 100%, блоки на opacity 0.
-   «ADD TO BAG» один, прибит к низу стекла. Серая подложка плашки — альфа 0.3, кнопка сплошная. */
-.uma-phone.is-loop.is-cascade .uma-phone__screen { overflow: hidden; background: #FFFFFF; }
+   «ADD TO BAG» один, прибит к низу стекла. Плашка сплошная #FFFFFF,
+   поля 16/375 и 40/375 от ширины стекла. Стекло обрезает углы по радиусу корпуса. */
+.uma-phone.is-loop.is-cascade .uma-phone__screen {
+  overflow: hidden;
+  background: #FFFFFF;
+  border-radius: calc(var(--pw) * (.158 - .043));
+  clip-path: inset(0 round calc(var(--pw) * (.158 - .043)));
+}
 .uma-phone.is-loop.is-cascade .uma-phone__veil {
   position: absolute; left: 0; right: 0; top: var(--chrome, 0px); bottom: 0; z-index: 4;
   background: #FFFFFF; opacity: 0; pointer-events: none;
@@ -691,6 +697,15 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-phone.is-loop.is-cascade.is-play .uma-phone__veil {
   animation: uma-rosi-veil 13s infinite both;
   animation-delay: 0s;
+}
+.uma-phone.is-loop.is-cascade .uma-phone__bar {
+  box-sizing: border-box;
+  background: #FFFFFF;
+  opacity: 1;
+  padding-top: 4.27%;
+  padding-right: 4.27%;
+  padding-bottom: 10.67%;
+  padding-left: 4.27%;
 }
 .uma-phone.is-loop.is-cascade .uma-phone__bar,
 .uma-phone.is-loop.is-cascade .uma-phone__bar img {
