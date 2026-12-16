@@ -365,8 +365,13 @@ function phoneMock(slug, sc, label = '') {
         `${sc.alt ? ` aria-label="${esc(sc.alt)}"` : ''}></video>`
       : screenImg();
   }
-  return `<div class="${phoneCls}"${data}>${btns}<div class="uma-phone__screen">${inner}` +
-    '<span class="uma-phone__island"></span></div>' +
+  const island = '<span class="uma-phone__island"></span>';
+  /* Каскад: стекло, плашка и шапка в одном слое, который режется по внутреннему радиусу.
+     Иначе прямоугольный фон плашки рисуется поверх скругления корпуса. */
+  const screenInner = phoneCls.includes('is-cascade')
+    ? `<div class="uma-phone__glass">${inner}${island}</div>`
+    : `${inner}${island}`;
+  return `<div class="${phoneCls}"${data}>${btns}<div class="uma-phone__screen">${screenInner}</div>` +
     (label ? `<p class="uma-phone__cap">${typo(label)}</p>` : '') + '</div>';
 }
 // «Подробнее»: на телефоне длинный текст свёрнут, кнопка раскрывает его (на десктопе кнопки нет, текст целиком)

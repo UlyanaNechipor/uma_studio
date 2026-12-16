@@ -683,12 +683,24 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
    потом карточка доезжает до своего нижнего края.
    Перезагрузка — сплошной белый экран: вуаль #FFFFFF на 100%, блоки на opacity 0.
    «ADD TO BAG» один, прибит к низу стекла. Плашка сплошная #FFFFFF,
-   поля 16/375 и 40/375 от ширины стекла. Стекло обрезает углы по радиусу корпуса. */
-.uma-phone.is-loop.is-cascade .uma-phone__screen {
+   поля 16/375 и 40/375 от ширины стекла.
+   Корпус, стекло и плашка режутся по скруглению: прямоугольник не выходит за безель. */
+.uma-phone.is-loop.is-cascade {
+  overflow: hidden;
+  border-radius: calc(var(--pw) * .158);
+  clip-path: inset(0 round calc(var(--pw) * .158));
+  /* внешняя тень повторяет скругление: clip-path срезает box-shadow */
+  filter: drop-shadow(0 calc(var(--pw) * .03) calc(var(--pw) * .07) rgba(0,0,0,.45));
+}
+.uma-phone.is-loop.is-cascade .uma-phone__screen,
+.uma-phone.is-loop.is-cascade .uma-phone__glass {
   overflow: hidden;
   background: #FFFFFF;
   border-radius: calc(var(--pw) * (.158 - .043));
   clip-path: inset(0 round calc(var(--pw) * (.158 - .043)));
+}
+.uma-phone.is-loop.is-cascade .uma-phone__glass {
+  position: absolute; inset: 0;
 }
 .uma-phone.is-loop.is-cascade .uma-phone__veil {
   position: absolute; left: 0; right: 0; top: var(--chrome, 0px); bottom: 0; z-index: 4;
@@ -702,6 +714,10 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   box-sizing: border-box;
   background: #FFFFFF;
   opacity: 1;
+  overflow: hidden;
+  border-bottom-left-radius: calc(var(--pw) * (.158 - .043));
+  border-bottom-right-radius: calc(var(--pw) * (.158 - .043));
+  clip-path: inset(0 round 0 0 calc(var(--pw) * (.158 - .043)) calc(var(--pw) * (.158 - .043)));
   padding-top: 4.27%;
   padding-right: 4.27%;
   padding-bottom: 10.67%;
