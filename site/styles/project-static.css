@@ -1316,6 +1316,20 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     border-radius: calc(14 / 553 * (1464 / 1544) / 2.7 * 100cqw);
   }
 }
+/* Крупные iPad в парах Kara Fox: тот же обод, что у десктопного кадра 553,
+   но доля ширины этого кадра (он 553/764 плашки), не фиксированные 8 / 22 / 14 px.
+   Ширина 553/764, кроп и тройка выше не меняются. */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
+  container-type: inline-size;
+}
+html [data-case="kara-fox"] .uma-project__desk.is-frame {
+  padding: calc(8 / 764 * 100cqw);
+  border-radius: calc(22 / 764 * 100cqw);
+}
+html [data-case="kara-fox"] .uma-project__desk.is-frame img,
+html [data-case="kara-fox"] .uma-project__desk.is-frame video {
+  border-radius: calc(14 / 764 * 100cqw);
+}
 /* ROSI: обложка на весь первый экран. Кадр шире окна — держим профиль и монограмму RH. */
 html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img {
   object-position: 40% top;
