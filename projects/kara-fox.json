@@ -109,8 +109,8 @@
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/shot-vintage-piano.png",
-        "alt": "Винтажная пианистка в старинной раме"
+        "image": "img/projects/kara-fox/picturewithframe (1).png",
+        "alt": "Рама с размытым портретом, опирающаяся на стену"
       },
       "right": {
         "image": "img/projects/kara-fox/screen-open.png",
@@ -127,8 +127,8 @@
         "frame": true
       },
       "right": {
-        "image": "img/projects/kara-fox/shot-soft-light.png",
-        "alt": "Мягкий свет: деревянная рама с портретом и книги на полке"
+        "image": "img/projects/kara-fox/picframeonthewall (1).png",
+        "alt": "Рама с портретом на стене над полкой с книгами"
       }
     },
     {
