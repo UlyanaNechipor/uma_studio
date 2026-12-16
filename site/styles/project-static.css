@@ -1248,7 +1248,6 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
     --trio-gap: calc(40 * var(--u));
-    container-type: inline-size;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1275,12 +1274,11 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
 /* Телефон: та же тройка, что на десктопе — один горизонтальный ряд, те же экраны,
    тот же порядок и тот же кроп (боковые ~15% за краем ленты, кадр 16/10, cover).
    Ряд вписывается в ширину телефона. Зазор — доля ленты 1544, как 40 px на макете 1920:
-   мобильный --u от базы 320 раздул бы зазор и сменил бы кроп. Обод — общая доля кадра 553
-   ниже, не эти px. Десктопный ряд (min-width: 768) выше не меняется. */
+   мобильный --u от базы 320 раздул бы зазор. Обод не переопределяется: на любой ширине
+   те же 8 px / 22 px / 14 px, что у десктопного кадра. */
 @media (max-width: 767px) {
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
     --trio-gap: calc(40 / 1544 * 100%);
-    container-type: inline-size;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1305,41 +1303,6 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     object-fit: cover;
     object-position: center;
   }
-}
-/* Обод каждого iPad Kara Fox — доля самого кадра, как 8 / 22 / 14 / 1 px на кадре 553.
-   cqw здесь ширина родителя: у пары это плашка (кадр 553/764), у тройки — лента
-   (кадр (лента − 2 зазора) / 2.7). Длина, не процент от высоты: безель ровный,
-   скругление круглое. Ширина 553/764, --u, обложка и ROSI не трогаются.
-   На кадре уже 553 px выходит те же 8 / 22 / 14 / 1, что у десктопного обода. */
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
-  container-type: inline-size;
-}
-html [data-case="kara-fox"] .uma-project__desk.is-frame {
-  --kf-bezel: calc(8 / 764 * 100cqw);
-}
-html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame {
-  /* зазор тройки всегда 40/1544 ленты (на десктопе 40×--u совпадает с этой долей).
-     Только cqw: процент в --trio-gap ломает box-shadow и делает радиус эллипсом. */
-  --kf-bezel: calc(8 / 553 * (1464 / 1544) / 2.7 * 100cqw);
-}
-html [data-case="kara-fox"] .uma-project__desk.is-frame,
-html [data-case="kara-fox"] .uma-project__screens > .uma-project__figure.is-frame {
-  border: 0;
-  border-width: 0;
-  padding: var(--kf-bezel);
-  border-radius: calc(var(--kf-bezel) * 22 / 8);
-  box-shadow:
-    inset 0 calc(var(--kf-bezel) / 8) 0 rgba(255, 255, 255, .4),
-    inset 0 calc(var(--kf-bezel) / -8) 0 rgba(0, 0, 0, .55),
-    0 0 0 calc(var(--kf-bezel) / 8) #0A0A0A,
-    0 calc(var(--kf-bezel) / 8) calc(var(--kf-bezel) / 2) rgba(0, 0, 0, .4),
-    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, .45);
-}
-html [data-case="kara-fox"] .uma-project__desk.is-frame img,
-html [data-case="kara-fox"] .uma-project__desk.is-frame video,
-html [data-case="kara-fox"] .uma-project__screens > .uma-project__figure.is-frame img,
-html [data-case="kara-fox"] .uma-project__screens > .uma-project__figure.is-frame video {
-  border-radius: calc(var(--kf-bezel) * 14 / 8);
 }
 /* ROSI: обложка на весь первый экран. Кадр шире окна — держим профиль и монограмму RH. */
 html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img {
