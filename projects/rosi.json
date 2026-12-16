@@ -107,6 +107,7 @@
         "alt": "Карточка товара ROSI: платье, описание и блок «дополните образ»",
         "loop": true,
         "headImage": "img/projects/rosi/rosi-scroll-head.webp",
+        "bar": "img/projects/rosi/Add to bag button.png",
         "blocks": [
           "img/projects/rosi/rosi-scroll-gallery.webp",
           "img/projects/rosi/rosi-scroll-info.webp",

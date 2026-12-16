@@ -348,7 +348,8 @@ function phoneMock(slug, sc, label = '') {
   if (sc.loop && sc.headSrc && sc.blocks && sc.blocks.length) {
     phoneCls += ' is-loop is-cascade';
     inner = `<div class="uma-phone__reel">${sc.blocks.map((src) => phoneStill(src, '', 'uma-phone__block')).join('')}</div>` +
-      `<div class="uma-phone__top" aria-hidden="true">${phoneStill(sc.headSrc, '', '')}</div>`;
+      `<div class="uma-phone__top" aria-hidden="true">${phoneStill(sc.headSrc, '', '')}</div>` +
+      (sc.bar ? `<div class="uma-phone__bar" aria-hidden="true">${phoneStill(sc.bar, '', '')}</div>` : '');
   } else if (sc.loop && sc.src && sc.w && sc.h) {
     const head = sc.head || 0;
     phoneCls += ' is-loop';
@@ -538,6 +539,7 @@ function screenOf(o) {
     if (o.headImage && Array.isArray(o.blocks) && o.blocks.length) {
       r.headSrc = clean(o.headImage);
       r.blocks = o.blocks.map(clean);
+      if (o.bar) r.bar = clean(o.bar);
     } else {
       r.head = +o.head || 0;
       if (o.bar) r.bar = clean(o.bar);

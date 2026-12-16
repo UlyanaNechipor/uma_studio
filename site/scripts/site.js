@@ -1345,8 +1345,9 @@
 
   /* ---------------- телефон с длинной карточкой ----------------
      ROSI: шапка и крошки стоят, блоки под ними проявляются и едут.
+     «ADD TO BAG» лежит на низу стекла весь цикл.
      Ход после decode() и при смене размера: высота блоков минус видимая
-     область под шапкой, чтобы низ карточки встал на низ стекла. */
+     область под шапкой, чтобы низ карточки — и её кнопка — встал под плашку. */
   function phoneLoop(root) {
     if (reduce) return;
     $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
@@ -1407,12 +1408,14 @@
     var screen = $('.uma-phone__screen', phone);
     var top = $('.uma-phone__top', phone);
     var head = top ? $('img', top) : null;
+    var bar = $('.uma-phone__bar img', phone);
     var blocks = reel ? $$('img', reel) : [];
     if (!reel || !screen || !top || !head || !blocks.length) return;
     phone.__loop = 1;
     function place() {
       if (!phone.isConnected) return;
       if (!head.complete || !head.naturalHeight || head.offsetWidth < 2) return;
+      if (bar && (!bar.complete || !bar.naturalHeight || bar.offsetWidth < 2)) return;
       for (var i = 0; i < blocks.length; i++) {
         var im = blocks[i];
         if (!im.complete || !im.naturalHeight || im.offsetWidth < 2) return;
@@ -1448,6 +1451,7 @@
     }
     blocks.forEach(arm);
     arm(head);
+    if (bar) arm(bar);
     addEventListener('resize', place);
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(place);
@@ -1455,6 +1459,7 @@
       ro.observe(reel);
       blocks.forEach(function (im) { ro.observe(im); });
       ro.observe(head);
+      if (bar) ro.observe(bar);
     }
   }
 

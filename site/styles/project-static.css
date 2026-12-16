@@ -680,8 +680,13 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 }
 .uma-phone.is-loop .uma-phone__island { z-index: 3; }
 /* ROSI: шапка и крошки стоят. Галерея, описание и низ проявляются по очереди,
-   потом карточка доезжает до своего нижнего края и гаснет на светлом экране. */
+   потом карточка доезжает до своего нижнего края и гаснет на светлом экране.
+   «ADD TO BAG» прибит к низу стекла на весь цикл; кнопка в карточке останавливается под ним. */
 .uma-phone.is-loop.is-cascade .uma-phone__screen { overflow: hidden; background: #fff; }
+.uma-phone.is-loop.is-cascade .uma-phone__bar,
+.uma-phone.is-loop.is-cascade .uma-phone__bar img {
+  animation: none; opacity: 1; transform: none;
+}
 .uma-phone.is-loop.is-cascade .uma-phone__top { aspect-ratio: auto; height: auto; }
 .uma-phone.is-loop.is-cascade .uma-phone__reel { top: var(--chrome, 0px); width: 100%; overflow-x: hidden; }
 .uma-phone.is-loop.is-cascade .uma-phone__screen img {
