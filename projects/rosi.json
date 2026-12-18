@@ -19,7 +19,7 @@
       "crop": "2 / 1",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/rosi/shot-cafe.jpg",
+        "image": "img/projects/rosi/hero-desktop 1 (1).png",
         "alt": "Женщина в оранжевом свитере за столиком в кафе"
       }
     },
@@ -157,7 +157,7 @@
       "type": "shot",
       "crop": "1024 / 530",
       "image": {
-        "image": "img/projects/rosi/shot-letters.jpg",
+        "image": "img/projects/rosi/Frame 2087326008 (1).png",
         "alt": "Красные и коричневые вязаные буквы на белом"
       }
     },
@@ -176,7 +176,7 @@
         ]
       },
       "image": {
-        "image": "img/projects/rosi/shot-striped-bag.jpg",
+        "image": "img/projects/rosi/Frame 2087325961 (2).png",
         "alt": "Полосатая рубашка, коричневая плетёная сумка и кремовый картхолдер"
       }
     },
@@ -184,7 +184,7 @@
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/rosi/shot-cream-bag.jpg",
+        "image": "img/projects/rosi/Frame 2087325961 (3).png",
         "alt": "Кремовая плиссированная сумка и красный картхолдер, джинсы"
       },
       "right": {
