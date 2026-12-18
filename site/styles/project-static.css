@@ -84,6 +84,23 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   height: 100% !important;
   object-fit: cover !important;
 }
+/* ролик в той же рамке, что и обложка-герой: абсолютный слой не раздвигает страницу
+   своей натуральной шириной и не показывает панель плеера */
+.uma-project.is-cover-hero > .uma-project__cover video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.uma-project.is-cover-hero > .uma-project__cover video::-webkit-media-controls,
+.uma-project.is-cover-hero > .uma-project__cover video::-webkit-media-controls-enclosure,
+.uma-project.is-cover-hero > .uma-project__cover video::-webkit-media-controls-panel {
+  display: none !important;
+}
 .uma-project.is-cover-hero > .uma-project__cover + .uma-project__top { margin-top: calc(40 * var(--u)); }
 @media (min-width: 768px) {
   .uma-project.is-cover-hero > .uma-project__cover + .uma-project__top { margin-top: var(--up-inner); }

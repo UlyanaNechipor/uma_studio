@@ -309,6 +309,16 @@ const inkFor = (hex) => { const n = parseInt(hex.replace('#', ''), 16), r = n >>
   return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#1a1514' : '#f2efea'; };
 const pad2 = (n) => String(n).padStart(2, '0');
 const arrowSvg = '<svg viewBox="0 0 10 8" aria-hidden="true"><path d="M5 0 10 8H0Z"/></svg>';   // маленький треугольник с острыми углами
+const isClip = (src) => /\.mp4$/i.test(src || '');
+/* Ролик вместо кадра: без панели плеера, без звука, по кругу.
+   Адрес ставит video() в site.js — так же, как у обложки Black Sable. */
+function mediaClip(src, alt, eager) {
+  const lw = lightSrc(src);
+  return `<video data-video muted loop playsinline autoplay disablepictureinpicture tabindex="-1"` +
+    ` preload="${eager ? 'auto' : 'none'}"` +
+    ` data-src="${esc(src)}"${lw ? ` data-src-webm="${esc(lw)}"` : ''}` +
+    `${alt ? ` aria-label="${esc(alt)}"` : ''}></video>`;
+}
 function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 1856px') {
   if (!im) return '';
   // clear — картинка с прозрачным фоном: на телефоне лежит на плашке; mscroll — на телефоне картинка шире экрана в N раз и листается вбок
@@ -328,6 +338,7 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
   const ratio = vars.length ? ` style="${vars.join(';')}"` : '';
   const cap = im.cap ? `<figcaption class="uma-project__cap">${typo(im.cap)}</figcaption>` : '';
   if (!src) return `<figure class="${c} is-empty"${ratio}${im.cap ? '' : ` data-label="${esc(im.alt)}"`}>${cap}</figure>`;
+  if (isClip(src)) return `<figure class="${c}"${ratio}>${mediaClip(src, im.alt, /uma-project__cover/.test(c))}${cap}</figure>`;
   let pic = img(src, im.alt, '', /uma-project__cover/.test(c), sizes);
   if (m) {
     const v = variants(m.src || `img/projects/${slug}/${m.name}-1200.webp`) || [{ path: m.src, w: m.w }];
@@ -571,7 +582,7 @@ function imgOf(o) {
   if (o && !o.image && o.alt) return { src: '', alt: o.alt, cap: o.caption || '', num: o.num || '', title: o.title || '', text: o.text || '', w: +o.w || undefined, h: +o.h || undefined };
   if (!o || !o.image) return null;
   const src = clean(o.image), mt = META[src] || {};
-  const r = { src, w: mt.w, h: mt.h, alt: o.alt || '', clear: !!mt.alpha };
+  const r = { src, w: mt.w || +o.w || undefined, h: mt.h || +o.h || undefined, alt: o.alt || '', clear: !!mt.alpha };
   if (o.mobile) { const ms = clean(o.mobile), mm = META[ms] || {}; r.m = { src: ms, w: mm.w, h: mm.h }; }
   if (o.image_dark) r.dark = { src: clean(o.image_dark), m: o.mobile_dark ? clean(o.mobile_dark) : null };   // вариант для тёмной темы (напр. светлая рамка телефона)
   if (o.plate && o.plate !== 'none') r.panel = o.plate;
@@ -645,6 +656,7 @@ function csFig(slug, im, cls = '') {
   if (!src) { const b = `img/projects/${slug}/${im.name || im.image}`; if (existsSync(join(ROOT, b + '-1200.webp'))) src = b + '-1200.webp'; }
   const ratio = im.w && im.h ? ` style="aspect-ratio:${im.w} / ${im.h}"` : '';
   if (!src) return `<figure class="cs-fig is-empty ${cls}"${ratio} data-label="${esc(im.alt)}"></figure>`;
+  if (isClip(src)) return `<figure class="cs-fig ${cls}"${ratio}>${mediaClip(src, im.alt, cls.includes('cs-cover'))}</figure>`;
   return `<figure class="cs-fig ${cls}"${ratio}>${img(src, im.alt, '', cls.includes('cs-cover'), '(max-width: 1920px) 97vw, 1856px')}</figure>`;
 }
 function caseV2(d) {
