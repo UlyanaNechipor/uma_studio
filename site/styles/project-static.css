@@ -622,7 +622,9 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__mock { display: grid; gap: var(--up-gap); justify-items: stretch; }
 .uma-project__mock > .uma-project__figure { width: 100%; aspect-ratio: 2 / 3; }
 
-.uma-project__clip > .uma-project__video { margin: 0; aspect-ratio: var(--crop-m, 4 / 5) !important; }
+/* клип внутри кейса не берёт высоту ролика-обложки (100svh у .has-m), иначе ширина вылезает за экран */
+.uma-project__clip > .uma-project__video { margin: 0; height: auto; max-width: 100%; aspect-ratio: var(--crop-m, 4 / 5) !important; }
+.uma-project__clip > .uma-project__video video { min-width: 0; max-width: 100%; }
 
 /* Телефон: корпус нарисован кодом, все размеры в долях ширины --pw, поэтому рамка точна на любом масштабе.
    Пропорции сняты с мокапа iPhone 16 Pro: корпус 629 × 1321, скругление .158, поле до стекла .043,
