@@ -459,6 +459,16 @@ html #sos-page .uma-project{
   user-select: none;
   object-fit: fill;
   aspect-ratio: auto;
+}html #sos-page .uma-project__figure > .ipad-mockup > .ipad-mockup__frame{
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  object-fit: fill !important;
+  object-position: center !important;
 }html #sos-page .uma-project__figure.is-clear .ipad-mockup__frame,html #sos-page .uma-project__figure .ipad-mockup__screen :is(img, video){
   aspect-ratio: auto;
 }html #sos-page .uma-project__figure .ipad-mockup__screen :is(img, video, picture){
@@ -470,6 +480,9 @@ html #sos-page .uma-project{
   margin: 0 !important;
   object-fit: contain !important;
   object-position: center !important;
+}html #sos-page .uma-project__screens .ipad-mockup__screen video{
+  object-fit: cover !important;
+  object-position: center center !important;
 }html #sos-page .uma-project__figure.is-frame{
   margin: 0;
   background: none;
