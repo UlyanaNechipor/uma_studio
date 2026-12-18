@@ -1286,6 +1286,15 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) + .uma-project__pair {
     margin-top: 16px;
   }
+  /* Чередование: мокап, фото, мокап. Два фото шли подряд (розы → зеркало),
+     два мокапа — перед тройкой (телефоны → планшеты) и под ней (открытый экран → contact).
+     В паре зеркало|телефоны телефоны встают выше. В паре contact|рама на стене рама встаёт выше. */
+  html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure:has(img[src*="3karaphones"]) {
+    order: -1;
+  }
+  html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure:has(img[src*="picframeonthewall"]) {
+    order: -1;
+  }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
     --trio-gap: calc(40 / 1544 * 100%);
     display: flex;
