@@ -69,6 +69,17 @@ const img = (src, alt = '', cls = '', eager = false, sizes = '100vw') => {
   const main = v ? (v.find((x) => x.w >= 960) || v[v.length - 1]).path : src;
   return `<img class="${cls}" src="${esc(main)}"${set} alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 };
+/* Рамка iPad Pro 13" (portrait). Один файл на десктопе и на телефоне.
+   В сборке для Тильды tools/tilda-embed.mjs подменяет путь на
+   https://cdn.jsdelivr.net/gh/UlyanaNechipor/uma_studio@<commit>/<path>
+   Локальный site/dist отдаёт тот же относительный путь. */
+const IPAD_FRAME = 'img/apple-ipadpro13-spacegrey-portrait.png';
+function ipadMock(inner, extra = '') {
+  return `<div class="ipad-mockup${extra}">` +
+    `<div class="ipad-mockup__screen">${inner}</div>` +
+    `<img class="ipad-mockup__frame" src="${esc(IPAD_FRAME)}" alt="" width="2290" height="2960" loading="lazy" decoding="async" draggable="false">` +
+    `</div>`;
+}
 // подпись работы в «Лаборатории»: на телефоне — номер, название и тег («Название. Тег» делится по первой точке)
 const LAB_M_ORDER = ['a1', 'd2', 'a2', 'c1', 'b', 'c2', 'd1'];
 const labCap = (x) => {
@@ -329,8 +340,8 @@ function projectFigure(slug, im, cls = '', sizes = '(max-width: 1920px) 97vw, 18
     pic = pic.replace(/^<picture>/, '<picture class="tv-l">').replace(/^<img class="/, '<img class="tv-l ');
     return `<figure class="${c}"${ratio}>${pic}${dp}${cap}</figure>`;
   }
-  // десктоп-экран в паре: плашка figure + обод .uma-project__desk (тот же, что у .screens > .is-frame)
-  if (im.frame) pic = `<div class="uma-project__desk is-frame">${pic}</div>`;
+  // экран планшета: тот же PNG-корпус, что у блока screens (класс .uma-project__desk задаёт долю плашки)
+  if (im.frame || /\bis-frame\b/.test(c)) pic = ipadMock(pic, im.frame ? ' uma-project__desk' : '');
   return `<figure class="${c}"${ratio}>${pic}${cap}</figure>`;
 }
 /* Живой мокап: рамка телефона, внутри — снимок экрана.
@@ -448,21 +459,23 @@ function projectPage(d) {
     }
     // два экрана десктопной версии рядом
     if (sec.layout === 'showcase') {
-      const frame = (im, i) => (im.video
-        ? `<figure class="uma-project__figure is-frame is-s${i + 1}"><video data-video muted loop playsinline autoplay preload="none"` +
-          `${im.poster ? ` poster="${esc(im.poster)}"` : ''} data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
-        : `<figure class="uma-project__figure is-frame is-s${i + 1}">${img(im.src, im.alt, '', false, '(max-width: 767px) 92vw, 46vw')}</figure>`);
+      const frame = (im, i) => {
+        const inner = im.video
+          ? `<video data-video muted loop playsinline autoplay preload="none"` +
+            `${im.poster ? ` poster="${esc(im.poster)}"` : ''} data-src="${esc(im.video)}"${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video>`
+          : img(im.src, im.alt, '', false, '(max-width: 767px) 40vw, 24vw');
+        return `<figure class="uma-project__figure is-frame is-s${i + 1}">${ipadMock(inner)}</figure>`;
+      };
       m += '<section class="uma-project__show">' + sec.screens.map(frame).join('') +
         sec.phones.map((sc, i) => phoneMock(s, sc).replace('class="uma-phone"', `class="uma-phone is-p${i + 1}"`)).join('') +
         '</section>'; continue;
     }
     if (sec.layout === 'screens') {
       m += `<section class="uma-project__screens">` + sec.images.map((im) => (im.video
-        ? `<figure class="uma-project__figure is-frame"${im.w && im.h ? ` style="aspect-ratio:${im.w} / ${im.h}"` : ''}>` +
-          `<video data-video muted loop playsinline autoplay preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
+        ? `<figure class="uma-project__figure is-frame">` +
+          ipadMock(`<video data-video muted loop playsinline autoplay preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
           ` data-src="${esc(im.video)}"${lightSrc(im.video) ? ` data-src-webm="${esc(lightSrc(im.video))}"` : ''}` +
-          `${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video></figure>`
-        // статичный десктоп-мокап: та же рамка дисплея (.is-frame), что у видео в этом блоке
+          `${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video>`) + `</figure>`
         : projectFigure(s, im, 'is-frame'))).join('') + '</section>'; continue;
     }
     // телефоны в ряд на подложке (мобилка и десктоп — одна тройка)
@@ -567,7 +580,7 @@ function imgOf(o) {
   if (o.num) r.num = o.num;
   if (o.title) r.title = o.title;
   if (o.text) r.text = o.text;
-  // frame — экран в CSS-ободе (.uma-project__desk.is-frame); в паре — на плашке is-clear
+  // frame — экран внутри PNG-рамки iPad (.ipad-mockup); в паре — на плашке is-clear
   if (o.frame) { r.frame = true; r.clear = true; }
   return r;
 }
