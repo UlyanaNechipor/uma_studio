@@ -944,6 +944,19 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   object-fit: fill;
   aspect-ratio: auto;
 }
+/* .uma-project__figure img ставит height:auto — корпус тогда выше контейнера,
+   и под роликом в стекле остаётся чёрная полоса. Здесь рамка точно по боксу. */
+.uma-project__figure > .ipad-mockup > .ipad-mockup__frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  object-fit: fill !important;
+  object-position: center !important;
+}
 /* прозрачные скрины получают .is-clear: его пропорция картинки не должна сжимать корпус */
 .uma-project__figure.is-clear .ipad-mockup__frame,
 .uma-project__figure .ipad-mockup__screen :is(img, video) {
@@ -959,6 +972,11 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   margin: 0 !important;
   object-fit: contain !important;
   object-position: center !important;
+}
+/* Ролик в финальном планшете закрывает стекло целиком: contain оставлял пустую полосу снизу. */
+.uma-project__screens .ipad-mockup__screen video {
+  object-fit: cover !important;
+  object-position: center center !important;
 }
 
 .uma-project__figure.is-frame {
