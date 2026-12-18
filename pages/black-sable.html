@@ -813,7 +813,11 @@
     min-width: 0;
     aspect-ratio: 2290 / 2960;
   }
-}@media (max-width: 767px){html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child){
+}@media (max-width: 767px){html #sos-page [data-case="kara-fox"] .uma-project__pair{
+    gap: 16px;
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child),html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) + .uma-project__pair{
+    margin-top: 16px;
+  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child){
     --trio-gap: calc(40 / 1544 * 100%);
     display: flex;
     justify-content: center;
