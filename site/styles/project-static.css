@@ -1278,7 +1278,13 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
    Обод только этой тройки — доля ширины её кадра, как 8 / 22 / 14 у десктопного iPad 553,
    а не те же 8 px и 22 px. Крупные .desk не здесь. */
 @media (max-width: 767px) {
-  /* Тройка планшетов → рама ниже: 16px. --up-sec (80×--u) давал чёрный разрыв ~100px. */
+  /* Стопка кадров Kara Fox: один вертикальный шаг 16px.
+     --up-gap (8×--u) давал ~10px между плашками, а стык под тройкой уже был 16px. */
+  html [data-case="kara-fox"] .uma-project__pair {
+    gap: 16px;
+  }
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child),
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) + .uma-project__pair {
     margin-top: 16px;
   }
