@@ -1325,6 +1325,11 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   html [data-case="kara-fox"] .uma-project__pair {
     gap: 16px;
   }
+  /* Пара «планшет слева»: на десктопе iPad | фото, в колонке фото должно идти первым,
+     иначе два планшета стыкуются друг с другом. */
+  html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure.is-clear:first-child {
+    order: 2;
+  }
   html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child),
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) + .uma-project__pair {
