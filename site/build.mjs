@@ -77,7 +77,7 @@ const IPAD_FRAME = 'img/apple-ipadpro13-spacegrey-portrait.png';
 function ipadMock(inner, extra = '') {
   return `<div class="ipad-mockup${extra}">` +
     `<div class="ipad-mockup__screen">${inner}</div>` +
-    `<img class="ipad-mockup__frame" src="${esc(IPAD_FRAME)}" alt="" width="2960" height="2290" loading="lazy" decoding="async" draggable="false">` +
+    `<img class="ipad-mockup__frame" src="${esc(IPAD_FRAME)}" alt="" width="2960" height="1908" loading="lazy" decoding="async" draggable="false">` +
     `</div>`;
 }
 // подпись работы в «Лаборатории»: на телефоне — номер, название и тег («Название. Тег» делится по первой точке)
