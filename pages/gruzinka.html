@@ -562,7 +562,7 @@
   border-radius: calc(var(--pw) * .0423); background: #000;
 }html #sos-page .uma-phone__btn{ position: absolute; width: calc(var(--pw) * .009); border-radius: calc(var(--pw) * .005); background: #3a3a3a; }html #sos-page .uma-phone__btn.is-l{ left: calc(var(--pw) * -.007); }html #sos-page .uma-phone__btn.is-r{ right: calc(var(--pw) * -.007); }html #sos-page .uma-phone__btn.b1{ top: 13.5%; height: 3.6%; }html #sos-page .uma-phone__btn.b2{ top: 20.5%; height: 7.4%; }html #sos-page .uma-phone__btn.b3{ top: 29.5%; height: 7.4%; }html #sos-page .uma-phone__btn.b4{ top: 22.5%; height: 10.5%; }@media (min-width: 768px){html #sos-page .uma-project__shot > .uma-project__figure,html #sos-page .uma-project__row > .uma-project__figure,html #sos-page .uma-project__mock > .uma-project__figure{ aspect-ratio: var(--crop, 2 / 1); }html #sos-page .uma-project__row:not(.at-7){ grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }html #sos-page .uma-project__row > .uma-project__figure{ aspect-ratio: 2 / 3; }html #sos-page .uma-project__shot{ display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }html #sos-page .uma-project__shot > .uma-project__figure{ grid-column: var(--from, 1) / span var(--span, 12); }html #sos-page .uma-project__mock{ grid-template-columns: 1fr 1fr; align-items: stretch; justify-items: stretch; }html #sos-page .uma-project__mock.is-right .uma-phone{ order: 2; }html #sos-page .uma-project__mock{ aspect-ratio: 16 / 10; }html #sos-page .uma-project__mock > .uma-project__figure{ aspect-ratio: auto; height: 100%; }html #sos-page .uma-project__clip > .uma-project__video{ aspect-ratio: var(--crop, 2 / 1) !important; }html #sos-page .uma-phone{ --pw: calc(270 * var(--u)); }
 }html #sos-page .uma-project__screens{ display: grid; grid-template-columns: 1fr; gap: var(--up-gap); margin-top: var(--up-gap);
-  background: var(--up-panel); padding: calc(40 * var(--u)) calc(40 * var(--u)); }html #sos-page .uma-project__screens > .uma-project__figure{ margin: 0; background: none; }html #sos-page .uma-project__screens > .uma-project__figure img{ width: 100%; height: auto; }html #sos-page .uma-project__phones{ margin-top: var(--up-gap); background: var(--up-panel);
+  background: var(--up-panel); padding: calc(40 * var(--u)) calc(40 * var(--u)); }html #sos-page .uma-project__screens > .uma-project__figure{ margin: 0; background: none; }html #sos-page .uma-project__screens > .uma-project__figure img:not(.ipad-mockup__frame){ width: 100%; height: 100%; object-fit: cover; }html #sos-page .uma-project__phones{ margin-top: var(--up-gap); background: var(--up-panel);
   display: grid; grid-template-columns: 1fr; justify-items: center;
   gap: calc(32 * var(--u)); padding: calc(40 * var(--u)) var(--up-pad); }@media (max-width: 767px){html #sos-page .uma-project__phones{
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -584,40 +584,70 @@
 }html #sos-page .uma-project__cap{ margin-top: calc(12 * var(--u)); color: var(--up-muted);
   font-size: var(--up-small); letter-spacing: var(--t-small-ls); line-height: 1.3; }html #sos-page .uma-project__figure.is-empty .uma-project__cap{ position: absolute; left: 0; top: 100%; }html #sos-page .uma-project__row > .uma-project__figure{ position: relative; overflow: visible; }html #sos-page .uma-project__cell{ background: var(--up-panel); display: flex; align-items: center; justify-content: center;
   padding: calc(32 * var(--u)) 0; }@media (min-width: 768px){html #sos-page .uma-project__cell{ height: 100%; padding: calc(48 * var(--u)) 0; }html #sos-page .uma-project__mock.is-right .uma-project__cell{ order: 2; }html #sos-page .uma-project__mock.is-right .uma-phone{ order: 0; }
-}html #sos-page .uma-project__figure.is-frame{ margin: 0; overflow: hidden; background: #fbfbfb;
-  border: 1px solid rgba(10,10,10,.55); border-radius: calc(10 * var(--u)); }html #sos-page .uma-project__figure.is-frame video{ display: block; width: 100%; height: 100%; object-fit: cover; }html #sos-page .uma-project__screens > .uma-project__figure.is-frame,html #sos-page .uma-project__desk.is-frame{
-  box-sizing: border-box; min-width: 0; overflow: hidden;
-  
-  aspect-ratio: auto;
-  background: #0A0A0A;
-  border: 0;
-  border-radius: 22px;
-  padding: 8px;
-  
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .4),
-    inset 0 -1px 0 rgba(0, 0, 0, .55),
-    0 0 0 1px #0A0A0A,
-    0 1px 4px rgba(0, 0, 0, .4),
-    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, .45);
-}html #sos-page .uma-project__screens > .uma-project__figure.is-frame video,html #sos-page .uma-project__desk.is-frame video{
+}html #sos-page .ipad-mockup{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2290 / 2960;
+  flex: none;
+}html #sos-page .ipad-mockup__screen{
+  position: absolute;
+  z-index: 1;
+  top: 3.75%;
+  right: 5.15%;
+  bottom: 3.75%;
+  left: 5.15%;
+  overflow: hidden;
+  border-radius: 0.78% / 0.66%;
+}html #sos-page .ipad-mockup__screen :is(img, video, picture){
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
-  border-radius: 14px;
-  background: #fbfbfb;
-}html #sos-page .uma-project__screens > .uma-project__figure.is-frame img,html #sos-page .uma-project__desk.is-frame img{
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
+  object-position: center top;
+  border-radius: 0;
   background: transparent;
-}html #sos-page .uma-project__row + .uma-project__shot,html #sos-page .uma-project__row + .uma-project__clip,html #sos-page .uma-project__row + .uma-project__screens,html #sos-page .uma-project__row + .uma-project__phones,html #sos-page .uma-project__row + .uma-project__show,html #sos-page .uma-project__row + .uma-project__mock{ margin-top: var(--up-sec); }@media (min-width: 768px){html #sos-page .uma-project__screens > .uma-project__figure.is-frame{ max-width: calc(948 * var(--u)); justify-self: center; width: 100%; }html #sos-page .uma-project__screens:has( > .is-frame:only-child){ aspect-ratio: 2 / 1; padding-top: 0; padding-bottom: 0; align-content: center; }html #sos-page .uma-project__phones{ aspect-ratio: 16 / 10; padding-top: 0; padding-bottom: 0; align-content: center; align-items: center; }
+}html #sos-page .ipad-mockup__frame{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  object-fit: fill;
+  aspect-ratio: auto;
+}html #sos-page .uma-project__figure.is-clear .ipad-mockup__frame,html #sos-page .uma-project__figure .ipad-mockup__screen :is(img, video){
+  aspect-ratio: auto;
+}html #sos-page .uma-project__figure.is-frame{
+  margin: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}html #sos-page .uma-project__screens > .uma-project__figure.is-frame,html #sos-page .uma-project__desk{
+  box-sizing: border-box;
+  min-width: 0;
+  aspect-ratio: 2290 / 2960;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}html #sos-page .uma-project__row + .uma-project__shot,html #sos-page .uma-project__row + .uma-project__clip,html #sos-page .uma-project__row + .uma-project__screens,html #sos-page .uma-project__row + .uma-project__phones,html #sos-page .uma-project__row + .uma-project__show,html #sos-page .uma-project__row + .uma-project__mock{ margin-top: var(--up-sec); }@media (min-width: 768px){html #sos-page .uma-project__screens > .uma-project__figure.is-frame{
+    width: min(100%, calc(470 * var(--u)));
+    max-width: 100%;
+    justify-self: center;
+    align-self: center;
+  }html #sos-page .uma-project__screens:has( > .is-frame:only-child){ aspect-ratio: 2 / 1; padding-top: 0; padding-bottom: 0; align-content: center; }html #sos-page .uma-project__phones{ aspect-ratio: 16 / 10; padding-top: 0; padding-bottom: 0; align-content: center; align-items: center; }
 }html #sos-page .uma-project__show{ margin-top: var(--up-gap); background: var(--up-panel);
   display: block; position: relative; aspect-ratio: 1109 / 644; overflow: hidden;
   --pwpx: calc((100vw - 2 * var(--up-pad)) * .1641); }html #sos-page .uma-project__show > .uma-project__figure{ margin: 0; }html #sos-page .uma-project__show > .uma-project__figure.is-frame{
-  position: absolute; left: 15.24%; top: 13.51%; width: 59.60%; aspect-ratio: 16 / 10; }html #sos-page .uma-project__show .uma-phone{ position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }html #sos-page .uma-project__show .uma-phone{ border-radius: calc(var(--pwpx) * .158); padding: calc(var(--pwpx) * .043); }html #sos-page .uma-project__show .uma-phone__screen{ border-radius: calc(var(--pwpx) * .118); }html #sos-page .uma-project__show .uma-phone__island{ top: calc(var(--pwpx) * .017); width: calc(var(--pwpx) * .293);
+  position: absolute; left: 18%; top: 8%; width: 32%; aspect-ratio: 2290 / 2960; }html #sos-page .uma-project__show .uma-phone{ position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }html #sos-page .uma-project__show .uma-phone{ border-radius: calc(var(--pwpx) * .158); padding: calc(var(--pwpx) * .043); }html #sos-page .uma-project__show .uma-phone__screen{ border-radius: calc(var(--pwpx) * .118); }html #sos-page .uma-project__show .uma-phone__island{ top: calc(var(--pwpx) * .017); width: calc(var(--pwpx) * .293);
   height: calc(var(--pwpx) * .0845); border-radius: calc(var(--pwpx) * .0423); }html #sos-page .uma-project__show .uma-phone__btn{ width: calc(var(--pwpx) * .009); }html #sos-page .uma-project__show .uma-phone__btn.is-l{ left: calc(var(--pwpx) * -.007); }html #sos-page .uma-project__show .uma-phone__btn.is-r{ right: calc(var(--pwpx) * -.007); }@media (min-width: 768px){html #sos-page .uma-project__show{ --pwpx: calc(253 * var(--u)); }
 }@media (min-width: 768px) and (max-width: 1199px){html #sos-page .uma-project .uma-project__intro .uma-project__col.is-single.at-7,html #sos-page .uma-project.is-heads-right .uma-project__intro .uma-project__col.is-single.at-7{ grid-column: 4 / 13; }html #sos-page .uma-project .uma-project__aside,html #sos-page .uma-project .uma-project__intro .uma-project__col.is-single{ grid-column: 5 / 13; }html #sos-page .uma-project .uma-project__aside.at-11,html #sos-page .uma-project .uma-project__intro .uma-project__col.is-single.at-11{ grid-column: 6 / 13; }html #sos-page .uma-project .uma-project__head .uma-project__col:nth-child(1){ grid-column: 5 / 9; }html #sos-page .uma-project .uma-project__head .uma-project__col:nth-child(2){ grid-column: 9 / 13; }html #sos-page .uma-project .uma-phone{ --pw: calc(420 * var(--u)); }html #sos-page .uma-project .uma-project__phones{ gap: calc(24 * var(--u)); padding: calc(48 * var(--u)) calc(32 * var(--u)); }html #sos-page .uma-project .uma-project__screens{ padding: calc(24 * var(--u)); }html #sos-page .uma-project__lead{ grid-column: 1 / 9; }html #sos-page .uma-project__h2{ grid-column: 1 / 5; }
 }@media (min-width: 768px){html #sos-page .uma-project .uma-project__roles{
@@ -717,34 +747,15 @@
   max-width: 100%;
   height: 100% !important;
   margin: auto;
-}@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk){
-    overflow: visible;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame{
-    width: calc(553 / 764 * 100%);
-    max-width: calc(553 / 764 * 100%);
-    max-height: calc(350 / 800 * 100%);
-    flex: none;
-    
-    position: relative;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame img{
-    width: 100%;
-    height: auto !important;
-    position: relative !important;
-    inset: auto !important;
-    object-fit: contain !important;
-  }
+}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk){
+  overflow: visible;
+}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__desk{
+  width: calc(553 / 764 * 100%);
+  max-width: calc(553 / 764 * 100%);
+  flex: none;
+  position: relative;
 }@media (max-width: 767px){html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk){
     aspect-ratio: 764 / 800;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame{
-    width: calc(553 / 764 * 100%);
-    max-width: calc(553 / 764 * 100%);
-    flex: none;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__desk.is-frame img{
-    width: 100%;
-    height: auto !important;
-    position: relative !important;
-    inset: auto !important;
-    object-fit: contain !important;
   }
 }html #sos-page [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure{
   aspect-ratio: var(--crop-m, var(--crop, auto)) !important;
@@ -789,7 +800,7 @@
     align-items: center;
     gap: var(--trio-gap);
     overflow: hidden;
-    aspect-ratio: 1544 / 800;
+    aspect-ratio: auto;
     padding: 0;
     grid-template-columns: none;
   }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame{
@@ -797,22 +808,16 @@
     width: calc((100% - 2 * var(--trio-gap)) / 2.7);
     max-width: none;
     min-width: 0;
-    
-    aspect-ratio: 16 / 10;
-  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    aspect-ratio: 2290 / 2960;
   }
 }@media (max-width: 767px){html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child){
     --trio-gap: calc(40 / 1544 * 100%);
-    container-type: inline-size;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: var(--trio-gap);
     overflow: hidden;
-    aspect-ratio: 1544 / 800;
+    aspect-ratio: auto;
     padding: 0;
     margin-left: 0;
     margin-right: 0;
@@ -822,30 +827,31 @@
     width: calc((100% - 2 * var(--trio-gap)) / 2.7);
     max-width: none;
     min-width: 0;
-    aspect-ratio: 16 / 10;
-    
-    padding: calc(8 / 553 * (1464 / 1544) / 2.7 * 100cqw);
-    border-radius: calc(22 / 553 * (1464 / 1544) / 2.7 * 100cqw);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, .4),
-      inset 0 -1px 0 rgba(0, 0, 0, .55),
-      0 0 0 1px #0A0A0A,
-      0 calc(1 / 1544 * 100cqw) calc(4 / 1544 * 100cqw) rgba(0, 0, 0, .4),
-      0 calc(10 / 1544 * 100cqw) calc(28 / 1544 * 100cqw) rgba(0, 0, 0, .45);
-  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: calc(14 / 553 * (1464 / 1544) / 2.7 * 100cqw);
+    aspect-ratio: 2290 / 2960;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
-}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk){
-  container-type: inline-size;
-}html #sos-page [data-case="kara-fox"] .uma-project__desk.is-frame{
-  padding: calc(8 / 764 * 100cqw);
-  border-radius: calc(22 / 764 * 100cqw);
-}html #sos-page [data-case="kara-fox"] .uma-project__desk.is-frame img,html #sos-page [data-case="kara-fox"] .uma-project__desk.is-frame video{
-  border-radius: calc(14 / 764 * 100cqw);
+}html #sos-page [data-case="kara-fox"] .ipad-mockup__frame{
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}html #sos-page [data-case="kara-fox"] .ipad-mockup__screen :is(img, video){
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 0 !important;
 }html #sos-page [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img{
   object-position: 40% top;
 }
