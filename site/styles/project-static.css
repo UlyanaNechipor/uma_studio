@@ -1274,6 +1274,16 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
 /* Телефон: та же тройка и тот же PNG-корпус, что на десктопе.
    Зазор — доля ленты 1544, как 40 px на макете 1920. */
 @media (max-width: 767px) {
+  /* Стопка кадров Kara Fox: один вертикальный шаг 16px.
+     --up-gap (8×--u) давал ~10px между плашками, а стык под тройкой уже был 16px. */
+  html [data-case="kara-fox"] .uma-project__pair {
+    gap: 16px;
+  }
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child),
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) + .uma-project__pair {
+    margin-top: 16px;
+  }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
     --trio-gap: calc(40 / 1544 * 100%);
     display: flex;
