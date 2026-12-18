@@ -453,7 +453,10 @@ function projectPage(d) {
     if (sec.layout === 'row') {
       const card = (im) => {
         if (!im.num && !im.title && !im.text) return projectFigure(s, im);
-        return `<article class="uma-project__card">${projectFigure(s, im)}` +
+        // У ROSI в «Наша роль» нет фото. Пустую рамку не рисуем — у Black Sable
+        // и Kara Fox в этой ленте остаются только карточки с кадром.
+        const fig = im.src || s !== 'rosi' ? projectFigure(s, im) : '';
+        return `<article class="uma-project__card">${fig}` +
           `<p class="uma-project__card-h">${im.num ? `<span class="uma-project__card-n">${esc(im.num)}</span>` : ''}` +
           `<span class="uma-project__card-t">${typo(im.title || '')}</span></p>` +
           (im.text ? `<p class="uma-project__card-x">${typo(im.text)}</p>` : '') + '</article>';
