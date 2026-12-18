@@ -887,24 +887,24 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   .uma-project__mock.is-right .uma-phone { order: 0; }
 }
 
-/* Планшет: один PNG apple-ipadpro13-spacegrey-portrait.png (2290×2960).
-   Окно стекла снято с альфы: 121,114 — 2168,2845 (2048×2732).
-   Рамка лежит сверху и не перехватывает жест; контент чуть заходит под обод, чтобы не было щели. */
+/* Планшет: тот же PNG, развёрнутый в ландшафт (2960×2290).
+   Камера слева. Окно стекла: 114,121 — 2845,2168 (2732×2048).
+   Рамка сверху и не перехватывает жест; контент чуть заходит под обод, чтобы не было щели. */
 .ipad-mockup {
   position: relative;
   width: 100%;
-  aspect-ratio: 2290 / 2960;
+  aspect-ratio: 2960 / 2290;
   flex: none;
 }
 .ipad-mockup__screen {
   position: absolute;
   z-index: 1;
-  top: 3.75%;
-  right: 5.15%;
-  bottom: 3.75%;
-  left: 5.15%;
+  top: 5.15%;
+  right: 3.75%;
+  bottom: 5.15%;
+  left: 3.75%;
   overflow: hidden;
-  border-radius: 0.78% / 0.66%;
+  border-radius: 0.66% / 0.78%;
 }
 .ipad-mockup__screen :is(img, video, picture) {
   display: block;
@@ -912,7 +912,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
   border-radius: 0;
   background: transparent;
 }
@@ -947,7 +947,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 .uma-project__desk {
   box-sizing: border-box;
   min-width: 0;
-  aspect-ratio: 2290 / 2960;
+  aspect-ratio: 2960 / 2290;
   background: none;
   border: 0;
   padding: 0;
@@ -968,7 +968,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 @media (min-width: 768px) {
   /* одиночный планшет по центру подложки 2:1; ширина даёт ту же высоту, что был ландшафтный кадр 948 */
   .uma-project__screens > .uma-project__figure.is-frame {
-    width: min(100%, calc(470 * var(--u)));
+    width: min(100%, calc(860 * var(--u)));
     max-width: 100%;
     justify-self: center;
     align-self: center;
@@ -986,7 +986,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   --pwpx: calc((100vw - 2 * var(--up-pad)) * .1641); }
 .uma-project__show > .uma-project__figure { margin: 0; }
 .uma-project__show > .uma-project__figure.is-frame {
-  position: absolute; left: 18%; top: 8%; width: 32%; aspect-ratio: 2290 / 2960; }
+  position: absolute; left: 8%; top: 14%; width: 48%; aspect-ratio: 2960 / 2290; }
 .uma-project__show .uma-phone { position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }
 .uma-project__show .uma-phone { border-radius: calc(var(--pwpx) * .158); padding: calc(var(--pwpx) * .043); }
 .uma-project__show .uma-phone__screen { border-radius: calc(var(--pwpx) * .118); }
@@ -1171,8 +1171,8 @@ html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
   padding: 0;
   min-width: 0;
 }
-html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img,
-html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img {
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:not(:has(.ipad-mockup)) img,
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear:not(:has(.ipad-mockup)) img {
   object-fit: contain !important;
   object-position: center;
   position: relative !important;
@@ -1261,7 +1261,7 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     align-items: center;
     gap: var(--trio-gap);
     overflow: hidden;
-    aspect-ratio: auto;
+    aspect-ratio: 1544 / 800;
     padding: 0;
     grid-template-columns: none;
   }
@@ -1270,7 +1270,7 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     width: calc((100% - 2 * var(--trio-gap)) / 2.7);
     max-width: none;
     min-width: 0;
-    aspect-ratio: 2290 / 2960;
+    aspect-ratio: 2960 / 2290;
   }
 }
 /* Телефон: та же тройка и тот же PNG-корпус, что на десктопе.
@@ -1293,7 +1293,7 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     align-items: center;
     gap: var(--trio-gap);
     overflow: hidden;
-    aspect-ratio: auto;
+    aspect-ratio: 1544 / 800;
     padding: 0;
     margin-left: 0;
     margin-right: 0;
@@ -1304,7 +1304,7 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     width: calc((100% - 2 * var(--trio-gap)) / 2.7);
     max-width: none;
     min-width: 0;
-    aspect-ratio: 2290 / 2960;
+    aspect-ratio: 2960 / 2290;
     padding: 0;
     border-radius: 0;
     box-shadow: none;
@@ -1322,7 +1322,8 @@ html [data-case="kara-fox"] .ipad-mockup__frame {
   object-position: center !important;
   border-radius: 0 !important;
 }
-html [data-case="kara-fox"] .ipad-mockup__screen :is(img, video) {
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear .ipad-mockup__screen :is(img, video),
+html [data-case="kara-fox"] .uma-project__screens .ipad-mockup__screen :is(img, video) {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -1330,7 +1331,7 @@ html [data-case="kara-fox"] .ipad-mockup__screen :is(img, video) {
   max-width: none !important;
   margin: 0 !important;
   object-fit: cover !important;
-  object-position: center top !important;
+  object-position: center !important;
   border-radius: 0 !important;
 }
 /* ROSI: обложка на весь первый экран. Кадр шире окна — держим профиль и монограмму RH. */
