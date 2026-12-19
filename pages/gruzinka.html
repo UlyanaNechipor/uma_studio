@@ -900,15 +900,13 @@
   --rosi-bottom: 11.5svh;
   --rosi-left: 6.5vw;
   --rosi-right: max(9.6vw, calc(50vw - 62.8svh));
-  position: sticky;
-  top: var(--rosi-top);
-  z-index: 1;
-  height: calc(100svh - var(--rosi-top) - var(--rosi-bottom));
-  width: calc(100vw - var(--rosi-left) - var(--rosi-right));
+  --rosi-crop-w: calc(100vw - var(--rosi-left) - var(--rosi-right));
+  --rosi-crop-h: calc(100svh - var(--rosi-top) - var(--rosi-bottom));
+  position: relative;
+  width: calc(100% + 2 * var(--up-pad));
   max-width: none;
-  margin-top: var(--rosi-top);
-  margin-left: calc(var(--rosi-left) - var(--up-pad));
-  margin-right: calc(var(--rosi-right) - var(--up-pad));
+  height: 100svh;
+  margin: 0 calc(var(--up-pad) * -1);
   overflow: hidden;
 }@media (min-width: 768px){html #sos-page [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover{
     --rosi-top: max(44px, calc(76.8 * var(--u)));
@@ -916,17 +914,13 @@
 }html #sos-page [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover video{
   position: absolute;
   inset: auto;
-  width: 100vw;
-  height: 100svh;
+  width: calc(100vw * 100vw / var(--rosi-crop-w));
+  height: calc(100svh * 100svh / var(--rosi-crop-h));
   max-width: none;
-  left: calc(-1 * var(--rosi-left));
-  top: calc(-1 * var(--rosi-top));
+  left: calc(-1 * var(--rosi-left) * 100vw / var(--rosi-crop-w));
+  top: calc(-1 * var(--rosi-top) * 100svh / var(--rosi-crop-h));
   object-fit: cover;
   object-position: center center;
-}html #sos-page [data-case="rosi"] .uma-project.is-cover-hero > :not(.uma-project__cover){
-  position: relative;
-  z-index: 2;
-  background: var(--bg);
 }
 </style>
 <style>@media (min-width: 1025px) and (hover: hover){html,html body.t-body,html #sos-page a,html #sos-page button{ cursor: pointer;} }html #sos-page #trail,html #sos-page #wipe{ position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }html #sos-page #trail{ z-index: 0; filter: blur(26px); mix-blend-mode: screen; visibility: hidden; }html.light-theme #sos-page #trail,html.light-theme #sos-page .hd__trail{ mix-blend-mode: multiply; }html #sos-page .hd__trail{ position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 120px);   
