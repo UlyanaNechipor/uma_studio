@@ -314,6 +314,21 @@
   "h": 3200,
   "w": 3056
  },
+ "img/projects/kara-fox/mockup-contact.png": {
+  "alpha": true,
+  "h": 1176,
+  "w": 1761
+ },
+ "img/projects/kara-fox/mockup-open.png": {
+  "alpha": true,
+  "h": 1182,
+  "w": 1767
+ },
+ "img/projects/kara-fox/mockup-trio.png": {
+  "alpha": true,
+  "h": 919,
+  "w": 3600
+ },
  "img/projects/kara-fox/picframeonthewall (1).png": {
   "alpha": false,
   "h": 3200,
@@ -328,31 +343,6 @@
   "alpha": false,
   "h": 877,
   "w": 1600
- },
- "img/projects/kara-fox/screen-contact.png": {
-  "alpha": true,
-  "h": 1011,
-  "w": 1620
- },
- "img/projects/kara-fox/screen-open.png": {
-  "alpha": true,
-  "h": 1355,
-  "w": 2160
- },
- "img/projects/kara-fox/screen-trio-contact.png": {
-  "alpha": true,
-  "h": 1351,
-  "w": 1829
- },
- "img/projects/kara-fox/screen-trio-gallery.png": {
-  "alpha": true,
-  "h": 1353,
-  "w": 1829
- },
- "img/projects/kara-fox/screen-trio-portfolio.png": {
-  "alpha": true,
-  "h": 1353,
-  "w": 2160
  },
  "img/projects/kara-fox/shot-emboss-1920.png": {
   "alpha": false,
