@@ -490,7 +490,7 @@ function projectPage(d) {
           ipadMock(`<video data-video muted loop playsinline autoplay preload="none"${im.poster ? ` poster="${esc(im.poster)}"` : ''}` +
           ` data-src="${esc(im.video)}"${lightSrc(im.video) ? ` data-src-webm="${esc(lightSrc(im.video))}"` : ''}` +
           `${im.alt ? ` aria-label="${esc(im.alt)}"` : ''}></video>`) + `</figure>`
-        : projectFigure(s, im, 'is-frame'))).join('') + '</section>'; continue;
+        : projectFigure(s, im, im.baked ? 'is-baked' : 'is-frame'))).join('') + '</section>'; continue;
     }
     // телефоны в ряд на подложке (мобилка и десктоп — одна тройка)
     if (sec.layout === 'phones') {
@@ -596,6 +596,8 @@ function imgOf(o) {
   if (o.text) r.text = o.text;
   // frame — экран внутри PNG-рамки iPad (.ipad-mockup); в паре — на плашке is-clear
   if (o.frame) { r.frame = true; r.clear = true; }
+  // frame: false — рамка уже нарисована в файле, второй корпус поверх не кладём
+  if (o.frame === false) r.baked = true;
   return r;
 }
 function loadProject(file) {

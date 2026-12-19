@@ -92,16 +92,9 @@
       "type": "screens",
       "images": [
         {
-          "image": "img/projects/kara-fox/screen-trio-contact.png",
-          "alt": "Страница контактов Kara Fox на планшете"
-        },
-        {
-          "image": "img/projects/kara-fox/screen-trio-portfolio.png",
-          "alt": "Портфолио Kara Fox: вступительный экран"
-        },
-        {
-          "image": "img/projects/kara-fox/screen-trio-gallery.png",
-          "alt": "Портфолио Kara Fox: галерея работ"
+          "image": "img/projects/kara-fox/mockup-trio.png",
+          "alt": "Три планшета Kara Fox: контакты, портфолио и галерея",
+          "frame": false
         }
       ]
     },
@@ -113,18 +106,18 @@
         "alt": "Рама с размытым портретом, опирающаяся на стену"
       },
       "right": {
-        "image": "img/projects/kara-fox/screen-open.png",
+        "image": "img/projects/kara-fox/mockup-open.png",
         "alt": "Мокап первого экрана сайта Kara Fox",
-        "frame": true
+        "frame": false
       }
     },
     {
       "type": "pair",
       "gap": false,
       "left": {
-        "image": "img/projects/kara-fox/screen-contact.png",
+        "image": "img/projects/kara-fox/mockup-contact.png",
         "alt": "Мокап страницы контактов с записью через Calendly",
-        "frame": true
+        "frame": false
       },
       "right": {
         "image": "img/projects/kara-fox/picframeonthewall (1).png",

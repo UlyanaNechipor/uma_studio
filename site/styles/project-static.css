@@ -840,6 +840,17 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   background: var(--up-panel); padding: calc(40 * var(--u)) calc(40 * var(--u)); }
 .uma-project__screens > .uma-project__figure { margin: 0; background: none; }
 .uma-project__screens > .uma-project__figure img:not(.ipad-mockup__frame) { width: 100%; height: 100%; object-fit: contain; }
+/* Мокап уже с рамкой в файле: картинка целиком, без второго корпуса и без обрезки. */
+.uma-project__screens > .uma-project__figure.is-baked {
+  width: 100%;
+  aspect-ratio: auto;
+  background: none;
+}
+.uma-project__screens > .uma-project__figure.is-baked img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 
 /* телефоны и экраны лежат на подложке: тон берётся из темы (тёмно-серый в тёмной, светло-серый в светлой) */
 .uma-project__phones { margin-top: var(--up-gap); background: var(--up-panel);
