@@ -1238,6 +1238,29 @@ html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-pro
   height: 100% !important;
   margin: auto;
 }
+/* Готовый мокап с рамкой: корпус 553 из 764 плашки, файл шире корпуса на поля PNG. */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mockup-open"]),
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mockup-contact"]) {
+  aspect-ratio: 764 / 800;
+  overflow: hidden;
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img[src*="mockup-open"],
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img[src*="mockup-open"] {
+  width: calc(553 / 764 * 1767 / 1659 * 100%) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  /* в файле больше поля справа и снизу — сдвигаем, чтобы корпус встал по центру плашки */
+  transform: translate(2.38%, 4.86%);
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img[src*="mockup-contact"],
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img[src*="mockup-contact"] {
+  width: calc(553 / 764 * 1761 / 1653 * 100%) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: translate(2.38%, 4.89%);
+}
 /* Крупные iPad в парах: доля 553/764 плашки, пропорция файла рамки, по центру */
 html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
   overflow: visible;
@@ -1301,12 +1324,38 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
   height: auto !important;
   object-fit: contain !important;
 }
+/* Тройка уже собрана в одном файле: лента 1544×799, планшеты по центру, боковые срезаны краем. */
+html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) {
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1544 / 799;
+  padding: 0;
+  overflow: hidden;
+  background: var(--up-panel);
+}
+html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) > .uma-project__figure.is-baked {
+  width: 100%;
+  margin: 0;
+  /* корпус выше центра файла: снизу в PNG оставлена тень */
+  transform: translateY(4.8%);
+}
+html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) > .uma-project__figure.is-baked img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
+}
 /* Тройка планшетов: три корпуса целиком в бежевой ленте, края страниц не срезаются. */
 @media (min-width: 768px) {
   html [data-case="kara-fox"] .uma-project__pair + .uma-project__screens {
     margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__screens + .uma-project__pair {
+    margin-top: var(--gap-12);
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) + .uma-project__pair {
     margin-top: var(--gap-12);
   }
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
@@ -1342,6 +1391,8 @@ html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
     order: 2;
   }
   html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked),
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) + .uma-project__pair,
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child),
   html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) + .uma-project__pair {
     margin-top: 16px;
