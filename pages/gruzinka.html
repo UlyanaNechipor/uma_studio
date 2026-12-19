@@ -788,6 +788,22 @@
   max-width: 100%;
   height: 100% !important;
   margin: auto;
+}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mockup-open"]),html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mockup-contact"]){
+  aspect-ratio: 764 / 800;
+  overflow: hidden;
+}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img[src*="mockup-open"],html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img[src*="mockup-open"]{
+  width: calc(553 / 764 * 1767 / 1659 * 100%) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  
+  transform: translate(2.38%, 4.86%);
+}html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img[src*="mockup-contact"],html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img[src*="mockup-contact"]{
+  width: calc(553 / 764 * 1761 / 1653 * 100%) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: translate(2.38%, 4.89%);
 }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk){
   overflow: visible;
 }html #sos-page [data-case="kara-fox"] .uma-project__pair .uma-project__desk{
@@ -830,9 +846,30 @@
   max-width: 100%;
   height: auto !important;
   object-fit: contain !important;
+}html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-baked){
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1544 / 799;
+  padding: 0;
+  overflow: hidden;
+  background: var(--up-panel);
+}html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-baked) > .uma-project__figure.is-baked{
+  width: 100%;
+  margin: 0;
+  
+  transform: translateY(4.8%);
+}html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-baked) > .uma-project__figure.is-baked img{
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
 }@media (min-width: 768px){html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__screens{
     margin-top: var(--gap-12);
   }html #sos-page [data-case="kara-fox"] .uma-project__screens + .uma-project__pair{
+    margin-top: var(--gap-12);
+  }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-baked) + .uma-project__pair{
     margin-top: var(--gap-12);
   }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child){
     --trio-gap: calc(40 * var(--u));
@@ -855,7 +892,7 @@
     gap: 16px;
   }html #sos-page [data-case="kara-fox"] .uma-project__pair > .uma-project__figure.is-clear:first-child{
     order: 2;
-  }html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child),html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) + .uma-project__pair{
+  }html #sos-page [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-baked),html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-baked) + .uma-project__pair,html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child),html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child) + .uma-project__pair{
     margin-top: 16px;
   }html #sos-page [data-case="kara-fox"] .uma-project__screens:has( > .is-frame:nth-child(3):last-child){
     --trio-gap: calc(40 / 1544 * 100%);
