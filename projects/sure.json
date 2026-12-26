@@ -101,6 +101,20 @@
       ]
     },
     {
+      "type": "clip",
+      "crop": "16 / 9",
+      "crop_mobile": "4 / 5",
+      "video": {
+        "src": "img/projects/sure/palette.mp4",
+        "poster": "img/projects/sure/palette-poster.webp",
+        "mobile": "img/projects/sure/palette-v.mp4",
+        "mobilePoster": "img/projects/sure/palette-poster-v.webp",
+        "w": 1920,
+        "h": 1080,
+        "alt": "Палитра SURE: цвета, значения и шкала нейтральных оттенков"
+      }
+    },
+    {
       "type": "shot",
       "crop": "3600 / 7865",
       "image": {
@@ -126,20 +140,6 @@
         "image": "img/projects/sure/catalog-3600.webp",
         "alt": "Каталог SURE: десктоп и телефон",
         "mobile": "img/projects/sure/catalog-m-1800.webp"
-      }
-    },
-    {
-      "type": "clip",
-      "crop": "16 / 9",
-      "crop_mobile": "4 / 5",
-      "video": {
-        "src": "img/projects/sure/palette.mp4",
-        "poster": "img/projects/sure/palette-poster.webp",
-        "mobile": "img/projects/sure/palette-v.mp4",
-        "mobilePoster": "img/projects/sure/palette-poster-v.webp",
-        "w": 1920,
-        "h": 1080,
-        "alt": "Палитра SURE: цвета, значения и шкала нейтральных оттенков"
       }
     },
     {
