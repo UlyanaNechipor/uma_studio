@@ -20,11 +20,11 @@
   var ready = [];   // что запустить, когда прелоадер ушёл
 
   /* ================= НАСТРОЙКИ ================= */
-  var PL = { fillDelay: 1000, fill: 1800, flight: 1250 };      // мс: прелоадер
-  var HERO_DELAY = 850;      // мс после вылета логотипа: тексты первого экрана
-  var GALLERY_DELAY = 1250;  // мс после вылета: раскрытие галереи
-  var TITLE_DELAY = 1450;    // мс после вылета: заливка главного заголовка
-  var TITLE_FILL = 1800;     // мс: заливка главного заголовка
+  var PL = { fillDelay: 550, fill: 1200, flight: 1250 };         // мс: прелоадер
+  var HERO_DELAY = 550;      // мс после вылета логотипа: тексты первого экрана
+  var GALLERY_DELAY = 800;   // мс после вылета: раскрытие галереи
+  var TITLE_DELAY = 950;     // мс после вылета: заливка главного заголовка
+  var TITLE_FILL = 1150;     // мс: заливка главного заголовка
   var FEATHER = 0.9;         // мягкий край заливки, в долях кегля
   var LEAD_FILL = 0.12;      // доля заливки заголовка раздела в момент его появления
   var STEP = 140;            // мс: шаг между элементами, появившимися вместе
@@ -76,7 +76,7 @@
       pl.classList.add('is-fly');
       logo.style.transform = 'translate(' + (t.left - innerWidth / 2) + 'px,' + (t.top + t.height / 2 - h * k / 2 - innerHeight / 2) + 'px) scale(' + k + ')';
       setTimeout(function () { html.classList.add('is-docked'); pl.classList.add('is-done', 'is-gone'); release(); }, PL.flight * .8);
-      setTimeout(function () { html.classList.add('hero-in'); }, PL.flight * .8 + 350);
+      setTimeout(function () { html.classList.add('hero-in'); }, PL.flight * .8 + 220);
     }
     var go = function () { start(); go = function () {}; };
     if (document.fonts && document.fonts.load) {
@@ -218,37 +218,12 @@
   }
 
   /* ---------------- появление при прокрутке ---------------- */
-  // кейс на телефоне: длинный текст свёрнут до нескольких строк, «Подробнее» раскрывает его.
-  // Кнопка видна, только если текст правда не помещается (или под ней спрятано «Проект / Задачи»).
+  // кейс на телефоне: текст виден целиком. Сворачивания под «+» на сайте нет —
+  // остался только снос старых классов, если страница пришла из кеша со свёрнутым текстом.
   function caseMore(root) {
     var boxes = $$('.uma-project__intro, .uma-project__head', root);
     if (!boxes.length) return;
-    var mq = matchMedia('(max-width: 767px)');
-    var check = function () {
-      boxes.forEach(function (b) {
-        if (b.classList.contains('is-open')) return;
-        // правило: текст длиннее 4 строк сворачивается целиком под «+» (заголовок виден всегда); 4 строки и меньше — виден, без «+»
-        var t = b.querySelector('.is-m-only.uma-project__aside') || b.querySelector('.uma-project__cols, .uma-project__aside');
-        var full = b.closest && b.closest('.is-palette');   // текст палитры на телефоне всегда целиком
-        b.classList.remove('is-clamped');
-        if (!mq.matches || full || !t) return;
-        var lh = parseFloat(getComputedStyle(t.querySelector('p') || t).lineHeight) || 20;
-        b.classList.toggle('is-clamped', t.scrollHeight > lh * 4 + 2);
-      });
-    };
-    boxes.forEach(function (b) {
-      var btn = b.querySelector('.uma-project__more');
-      if (btn) btn.addEventListener('click', function () {
-        var open = !b.classList.contains('is-open');
-        b.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        var sp = btn.querySelector('span');
-        if (sp) { if (!btn.dataset.label) btn.dataset.label = sp.textContent; sp.textContent = open ? 'Свернуть' : btn.dataset.label; }
-        if (!open) check();
-      });
-    });
-    check();
-    addEventListener('resize', check);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+    boxes.forEach(function (b) { b.classList.remove('is-clamped'); b.classList.remove('is-open'); });
   }
   // образцы шрифтов на телефоне («Aa Bb Cc») — как картинка: ровно во всю ширину колонки, каким бы ни был шрифт
   function fitSamples(root) {
@@ -270,27 +245,50 @@
   function reveal(root) {
     // что появляется: прямые части каждого блока (кроме первого экрана), колонки подвала
     // root — новый кейс в «книге»: появляются только его блоки, наблюдение начинается сразу
-    var items = $$(root ? '.uma-project > :not(.uma-project__section), .uma-project__section > *' : 'main > section:not(.hero) > *, .cs-sheet > :not(.cs-sec):not(.cs-cover), .cs-sec > *, .uma-project > :not(.uma-project__section), .uma-project__section > *, .about__photos > img, .lab__it, .svc, .cta__act > *, .about__act > *, .ft > *', root)
+    // внутри блоков кейса появляется каждый кадр и мокап по очереди, а не блок целиком
+    var INNER = '.uma-project__row > *, .uma-project__pair > *, .uma-project__mock > *, '
+      + '.uma-project__phones > *, .uma-project__screens > *, .uma-project__show > *';
+    var items = $$(root ? '.uma-project > :not(.uma-project__section), .uma-project__section > *, ' + INNER
+      : 'main > section:not(.hero) > *, .cs-sheet > :not(.cs-sec):not(.cs-cover), .cs-sec > *, .uma-project > :not(.uma-project__section), .uma-project__section > *, ' + INNER + ', .about__photos > img, .lab__it, .svc, .cta__act > *, .about__act > *, .ft > *', root)
       .filter(function (el) { return !el.matches('.projects__list, .lab__grid, .about__photos, .about__act, .cta__act'); });
     items.forEach(function (el) { el.classList.add('rv'); });
     // мобилка, услуги: выезжают слева, по очереди
     if (innerWidth < 768) $$('.svc').forEach(function (el) { el.style.setProperty('--rv-x', '-56px'); el.style.setProperty('--rv-y', '0px'); });
     if (reduce || !window.IntersectionObserver) { items.forEach(function (el) { el.classList.add('is-in'); }); return; }
     var queue = [], timer = 0;
+    // картинки внутри кадра: не стартуем opacity-анимацию, пока декод не готов — иначе «дрожит» появление
+    function whenReady(el, done) {
+      var imgs = $$('img', el).filter(function (im) { return !im.complete; });
+      if (!imgs.length) { done(); return; }
+      var left = imgs.length, doneOnce = false;
+      function one() { if (--left <= 0 && !doneOnce) { doneOnce = true; done(); } }
+      imgs.forEach(function (im) {
+        im.addEventListener('load', one, { once: true });
+        im.addEventListener('error', one, { once: true });
+      });
+      setTimeout(function () { if (!doneOnce) { doneOnce = true; done(); } }, 900);
+    }
     function flush() {
       timer = 0;
       queue.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
       queue.forEach(function (el, i) {
         el.style.setProperty('--rv-d', (i * STEP / 1000) + 's');
-        el.classList.add('is-in');
-        if (el.hasAttribute('data-fill')) leadFill(el);
+        whenReady(el, function () {
+          el.classList.add('is-in');
+          if (el.hasAttribute('data-fill')) leadFill(el);
+        });
       });
       queue = [];
     }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        io.unobserve(e.target); queue.push(e.target);
+        // лента «Нашей роли»: плашки за правым краем в кадр не попадают — появляются вместе с первыми,
+        // иначе висят сдвинутыми вниз, распирают ленту и всплывают по одной при листании вбок
+        var rail = e.target.parentNode && e.target.parentNode.matches && e.target.parentNode.matches('.uma-project__roles');
+        (rail ? [].slice.call(e.target.parentNode.children) : [e.target]).forEach(function (el) {
+          if (queue.indexOf(el) < 0 && !el.classList.contains('is-in')) { io.unobserve(el); queue.push(el); }
+        });
       });
       if (queue.length && !timer) timer = setTimeout(flush, 30);
     }, { rootMargin: '0px 0px -12% 0px' });
@@ -302,27 +300,53 @@
     ready.push(function () { setTimeout(function () { items.forEach(function (el) { io.observe(el); }); }, (reduce || !$('#preloader')) ? 0 : HERO_DELAY + 300); });
   }
 
-  /* ---------------- видео-обложка кейса ----------------
-     ролик запускается сразу, как только страница кейса на экране; за кадром встаёт на паузу.
-     На узких экранах берётся облегчённая версия. При «меньше движения» видео не грузится — остаётся постер. */
+  /* ---------------- видео кейса ----------------
+     src ставится только когда ролик близко к экрану (постер до этого).
+     За кадром — пауза. На узких экранах — вертикальная версия, если есть.
+     При «меньше движения» видео не грузится — остаётся постер. */
   function video(root) {
     var list = $$('video[data-video]', root || document); if (!list.length || reduce) return;
     var narrow = innerWidth < 768;   // телефон: вертикальная версия ролика; планшеты и десктоп — горизонтальная
+    var probe = document.createElement('video');
+    // VP9 берём только там, где браузер уверен в нём ('probably'), и не в Safari: Safari иногда отвечает,
+    // что умеет webm, а ролик не декодирует и не сообщает об ошибке — остаётся стоп-кадр. Ему отдаём mp4.
+    var ua = navigator.userAgent, safari = /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua);
+    var vp9 = !safari && !!(probe.canPlayType && probe.canPlayType('video/webm; codecs="vp9"') === 'probably');
+    // один и тот же mp4/webm на странице (мокап + блок телефонов) качаем один раз
+    var shared = Object.create(null);
     function play(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    function start(v) {
-      if (v.dataset.on) { play(v); return; }
+    function load(v) {
+      if (v.dataset.on) return;
       v.dataset.on = '1';
       v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.autoplay = true;
-      // автозапуск может не сработать с первого раза, пока нет данных — пробуем снова, как только они появились
       v.addEventListener('loadeddata', function () { play(v); });
       v.addEventListener('canplay', function () { play(v); });
       if (narrow && v.getAttribute('data-poster-m')) v.poster = v.getAttribute('data-poster-m');
-      v.src = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
+      var heavy = (narrow && v.getAttribute('data-src-m')) || v.getAttribute('data-src');
+      var light = vp9 && ((narrow && v.getAttribute('data-src-m-webm')) || v.getAttribute('data-src-webm'));
+      var pick = light || heavy;
+      function fallback() {
+        if (v.dataset.fallback || !light || !heavy || v.src.indexOf(heavy.split('?')[0]) >= 0) return;
+        v.dataset.fallback = '1'; v.src = heavy; shared[heavy] = v; v.load(); play(v);
+      }
+      v.addEventListener('error', fallback);
+      // повтор того же URL: браузерный HTTP-кэш; src всё равно нужен каждому <video>
+      v.src = pick;
+      if (pick) shared[pick] = v;
       v.load(); play(v);
-      if (!window.IntersectionObserver) return;
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .02 }).observe(v);
+      if (light) setTimeout(function () { if (v.readyState < 2 && v.networkState !== 2) fallback(); }, 8000);
     }
-    list.forEach(start);
+    function bind(v) {
+      if (!window.IntersectionObserver) { load(v); return; }
+      // подгружаем заранее (~экран), чтобы к появлению уже был кадр, но не все ролики сразу
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { load(e.target); play(e.target); }
+          else if (e.target.dataset.on) e.target.pause();
+        });
+      }, { rootMargin: '240px 0px', threshold: 0.02 }).observe(v);
+    }
+    list.forEach(bind);
   }
 
   /* ---------------- тема ---------------- */
@@ -357,22 +381,23 @@
     });
   }
 
-  /* ---------------- фон за курсором ---------------- */
+  /* ---------------- фон за курсором ----------------
+     Физика как на khasiyev.com: ленивый lerp (~0.11), инерция скорости, мягкий длинный шлейф,
+     на hover/click — сильнее «нагрев». Только fine-pointer; на таче выключен. */
   function trail() {
-    if (reduce) return;
+    if (reduce || !mouse) return;
     var cv = $('#trail'), ctx = cv.getContext('2d'), RES = 0.5;
-    // шапка непрозрачная и лежит поверх общего холста — в неё копируется верхняя полоса следа
     var hc = $('.hd__trail'), hctx = hc && hc.getContext('2d'), hd = $('.hd');
-    var off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true }), img = null;   // off — маска мазка (яркость = «нагрев»)
-    /* тон по нагреву: фон как будто сам чувствителен к теплу — след остаётся в тоне самого фона,
-       тёмный (#111211) слегка подсвечивается тем же оттенком, светлый (#fbfbfb) слегка притухает */
+    var off = document.createElement('canvas'), oc = off.getContext('2d', { willReadFrequently: true }), img = null;
     var LUT_L = new Uint8ClampedArray(256), LUT_D = new Uint8ClampedArray(256 * 3);
-    var INK = [17, 18, 17], LIFT = 50;   // пик подсветки тёмной темы, в пропорциях самого фона
+    var INK = [17, 18, 17], LIFT = 50;
     for (var q = 0; q < 256; q++) {
-      var m = q / 255, d = Math.pow(m, .8);
-      LUT_L[q] = 255 - 34 * d;
-      for (var c = 0; c < 3; c++) LUT_D[q * 3 + c] = LIFT * d * INK[c] / 18;
+      var m0 = q / 255, d0 = Math.pow(m0, .8);
+      LUT_L[q] = 255 - 34 * d0;
+      for (var c = 0; c < 3; c++) LUT_D[q * 3 + c] = LIFT * d0 * INK[c] / 18;
     }
+    /* k — доля сглаживания за кадр 60fps; dt мс → независимый от FPS lerp (как lerpK на khasiyev) */
+    function lerpK(k, dtMs) { return 1 - Math.pow(1 - k, 60 * Math.min(64, Math.max(0, dtMs)) / 1000); }
     function size() {
       cv.width = Math.ceil(innerWidth * RES); cv.height = Math.ceil(innerHeight * RES); ctx.setTransform(RES, 0, 0, RES, 0, 0);
       off.width = cv.width; off.height = cv.height; oc.setTransform(RES, 0, 0, RES, 0, 0); img = ctx.createImageData(cv.width, cv.height);
@@ -384,44 +409,71 @@
       hctx.drawImage(cv, 0, 0, cv.width, hc.height, 0, 0, hc.width, hc.height);
     }
     size(); addEventListener('resize', size);
-    /* след как на термочувствительной плёнке: где курсор задержался — «нагрелось» пятно тона темы;
-       быстрый проход оставляет бледный след, задержка — заметнее; пятна медленно остывают и расплываются */
-    var mx = -1000, my = -1000, sx = -1000, sy = -1000, pts = [], MAX = 120, running = false, last = 0;
-    function input(x, y) { mx = x; my = y; if (sx === -1000) { sx = x; sy = y; } wake(); }
-    addEventListener('mousemove', function (e) { input(e.clientX, e.clientY); });
-    addEventListener('touchstart', function (e) { if (e.touches[0]) input(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    addEventListener('touchmove', function (e) { if (e.touches[0]) input(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    function off() { mx = my = -1000; }
-    addEventListener('touchend', off); addEventListener('touchcancel', off); document.addEventListener('mouseleave', off);
+    var mx = -1000, my = -1000, sx = -1000, sy = -1000, vx = 0, vy = 0, spd = 0;
+    var pts = [], MAX = 140, running = false, last = 0, boost = 1, pulse = 0, hot = false;
+    function input(x, y) {
+      if (sx !== -1000) { var dx = x - mx, dy = y - my; spd = Math.min(1, spd + Math.hypot(dx, dy) / 90); }
+      mx = x; my = y; if (sx === -1000) { sx = x; sy = y; } wake();
+    }
+    addEventListener('mousemove', function (e) { input(e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener('mouseleave', function () { mx = my = -1000; hot = false; boost = 1; });
+    document.addEventListener('mouseenter', function (e) { if (e && e.clientX != null) input(e.clientX, e.clientY); });
+    // интерактив: ссылки/кнопки — сильнее след; клик — короткий импульс
+    function isHit(el) { return !!(el && el.closest && el.closest('a, button, [role="button"], .prow, .hd__theme, .btn')); }
+    addEventListener('pointerover', function (e) { if (isHit(e.target)) { hot = true; boost = 1.45; } }, { passive: true });
+    addEventListener('pointerout', function (e) {
+      if (isHit(e.target) && !isHit(e.relatedTarget)) { hot = false; boost = 1; }
+    }, { passive: true });
+    addEventListener('pointerdown', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      // как ReactiveField: snap позиции + burst 1.4
+      pulse = 1.4;
+      if (mx !== -1000) { sx = mx; sy = my; }
+      else if (e.clientX != null) { mx = sx = e.clientX; my = sy = e.clientY; }
+      pts.unshift({ x: sx, y: sy, h: 0.84 * boost, age: 0 });
+      if (pts.length > MAX) pts.length = MAX;
+      wake();
+    }, { passive: true });
     function wake() { if (running) return; running = true; last = performance.now(); cv.style.visibility = 'visible'; if (hc) hc.style.visibility = 'visible'; requestAnimationFrame(frame); }
     function frame(now) {
-      var dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+      var dtMs = Math.min(64, Math.max(0, now - last)); var dt = dtMs / 1000; last = now;
+      var follow = lerpK(0.11, dtMs);   // ReactiveField: lerp 0.11
       ctx.clearRect(0, 0, innerWidth, innerHeight);
+      spd *= Math.pow(0.86, dt * 60);   // speed *= 0.86 / frame
+      pulse *= Math.pow(0.8, dt * 60);  // burst *= 0.8 / frame
       if (mx !== -1000) {
-        sx += (mx - sx) * .55; sy += (my - sy) * .55;   // голова следа идёт почти вплотную за курсором
+        var ox = sx, oy = sy;
+        sx += (mx - sx) * follow; sy += (my - sy) * follow;
+        vx = sx - ox; vy = sy - oy;
         var p0 = pts[0];
         var dd = p0 ? Math.hypot(sx - p0.x, sy - p0.y) : 0;
-        if (!p0) pts.unshift({ x: sx, y: sy, h: .7, age: 0 });
-        else if (dd > 5) {   // резкий рывок — дробим отрезок на частые отпечатки, чтобы мазок оставался сплошным
-          var ns = Math.min(40, Math.ceil(dd / 5));
-          for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: .7, age: 0 });
+        // inject только при движении/burst — на месте не греем (главное правило)
+        var moving = dd > 3 || spd > 0.08;
+        var heat = 0;
+        if (pulse > 0.05) heat = Math.max(heat, 0.9 * pulse * boost);
+        if (moving) heat = Math.max(heat, (0.55 + 0.45 * spd + (hot ? 0.2 : 0)) * boost);
+        if (!p0 && heat > 0.08) pts.unshift({ x: sx, y: sy, h: heat, age: 0 });
+        else if (dd > 3 && heat > 0.08) {
+          var ns = Math.min(36, Math.ceil(dd / 3.5));
+          for (var k = 1; k <= ns; k++) pts.unshift({ x: p0.x + (sx - p0.x) * k / ns, y: p0.y + (sy - p0.y) * k / ns, h: heat * (0.7 + 0.3 * spd), age: 0 });
           if (pts.length > MAX) pts.length = MAX;
         }
-        else p0.h = Math.min(1, p0.h + dt * 1.6);   // курсор стоит — пятно «нагревается»
       } else { sx = sy = -1000; }
-      pts.forEach(function (p, i) { if (i || mx === -1000) p.h -= dt * 1.15; p.age += dt; });   // остывание ~0,9 с — короткий шлейф
+      // остывание всех точек ~1.3 с от полной яркости; на месте — только оно
+      pts.forEach(function (p) { p.h -= dt * 0.75; p.age += dt; });
       pts = pts.filter(function (p) { return p.h > 0; });
-      /* единый мазок: отпечатки складываются по максимуму (lighten), а не накладываются — без бусин в следе;
-         затем маска переводится в тон самой темы: в тёмной подсветка поверх фона (screen), в светлой притухание (multiply) */
       var LT = document.documentElement.classList.contains('light-theme');
       oc.globalCompositeOperation = 'source-over'; oc.fillStyle = '#000'; oc.fillRect(0, 0, innerWidth, innerHeight);
       oc.globalCompositeOperation = 'lighten';
+      var stretch = 1 + Math.min(0.55, Math.hypot(vx, vy) * 0.045);   // растяжение по скорости
       for (var i = pts.length - 1; i >= 0; i--) {
-        var p = pts[i], r = 46 + 18 * Math.min(1, p.age / 1.2), v = Math.round(255 * Math.pow(p.h, .7));
-        oc.save(); oc.translate(p.x, p.y); oc.scale(.78, 1);   // овал, как отпечаток пальца
+        var p = pts[i], r = (50 + 22 * Math.min(1, p.age / 1.4)) * (0.9 + 0.15 * Math.min(1, p.h));
+        var v = Math.round(255 * Math.pow(Math.min(1, p.h), .68));
+        oc.save(); oc.translate(p.x, p.y);
+        if (Math.hypot(vx, vy) > 0.4) oc.rotate(Math.atan2(vy, vx));
+        oc.scale(stretch * 0.72, 1 / Math.sqrt(stretch));
         var g = oc.createRadialGradient(0, 0, 0, 0, 0, r);
-        // яркость красного канала — «нагрев» в этой точке (lighten берёт максимум, поэтому отпечатки не складываются)
-        g.addColorStop(0, 'rgb(' + v + ',0,0)'); g.addColorStop(.5, 'rgb(' + (v * .6 | 0) + ',0,0)'); g.addColorStop(1, '#000');
+        g.addColorStop(0, 'rgb(' + v + ',0,0)'); g.addColorStop(.48, 'rgb(' + (v * .55 | 0) + ',0,0)'); g.addColorStop(1, '#000');
         oc.fillStyle = g; oc.beginPath(); oc.arc(0, 0, r, 0, 6.2832); oc.fill();
         oc.restore();
       }
@@ -434,7 +486,10 @@
       }
       ctx.putImageData(img, 0, 0);
       copyHeader();
-      if (!pts.length && mx === -1000) { running = false; cv.style.visibility = 'hidden'; if (hc) hc.style.visibility = 'hidden'; return; }
+      // останавливаем цикл, когда всё остыло (в т.ч. курсор на месте)
+      if (!pts.length && pulse < 0.02 && spd < 0.02) {
+        running = false; cv.style.visibility = 'hidden'; if (hc) hc.style.visibility = 'hidden'; return;
+      }
       requestAnimationFrame(frame);
     }
   }
@@ -859,12 +914,25 @@
     function hide() { if (hideT) return; hideT = setTimeout(function () { hideT = 0; open = false; root.classList.remove('is-open'); }, 140); }
     function loop() {
       cancelAnimationFrame(raf);
-      (function step() {
-        var dx = (tx - x) * (reduce ? 1 : 0.12); x += dx; y += (ty - y) * (reduce ? 1 : 0.12);
-        vx += (dx - vx) * 0.2; var tilt = reduce ? 0 : clamp(vx * 0.35, -5, 5);
-        root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
-        if (open || Math.abs(tx - x) > .5 || Math.abs(ty - y) > .5) raf = requestAnimationFrame(step);
-      })();
+      var last = performance.now();
+      // физика как IndexList на khasiyev: разные оси, tilt от скорости, lerp независим от FPS
+      function lerpK(k, dtMs) { return 1 - Math.pow(1 - k, 60 * Math.min(64, Math.max(0, dtMs)) / 1000); }
+      (function step(now) {
+        var dtMs = Math.min(64, Math.max(0, now - last)); last = now;
+        if (reduce) { x = tx; y = ty; vx = 0; }
+        else {
+          var lx = x;
+          x += (tx - x) * lerpK(0.16, dtMs);
+          y += (ty - y) * lerpK(0.13, dtMs);
+          var vel = (x - lx) * (1000 / 60) / Math.max(1, dtMs);
+          vx += (vel - vx) * lerpK(0.2, dtMs);
+        }
+        var targetTilt = reduce ? 0 : clamp(0.55 * vx, -12, 12);
+        root._tilt = (root._tilt || 0) + (targetTilt - (root._tilt || 0)) * (reduce ? 1 : lerpK(0.11, dtMs));
+        root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + root._tilt.toFixed(2) + 'deg)';
+        var settled = Math.abs(tx - x) < .2 && Math.abs(ty - y) < .2 && Math.abs(root._tilt) < .05;
+        if (open || !settled) raf = requestAnimationFrame(step);
+      })(last);
     }
     // строка под курсором: полоса во всю ширину списка
     var pend = false;
@@ -1011,7 +1079,7 @@
     function mount(s, shown) {
       var t = tpl(s); pg.innerHTML = ''; pg.appendChild(t.content.cloneNode(true)); pg.setAttribute('data-case', s);
       document.title = t.getAttribute('data-title');
-      [caseMore, fitSamples, reveal, video].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
+      [caseMore, fitSamples, reveal, video, phoneLoop].forEach(function (f) { try { f(pg); } catch (e) { try { console.error('Shape of Sense: book', e); } catch (_) {} } }); watch();
       // после листа первый экран уже показан — его блоки сразу на месте, без повторного появления
       if (window.__sosSyncFloat) window.__sosSyncFloat();
       if (shown) $$('.rv', pg).forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
@@ -1275,6 +1343,126 @@
     upd();
   }
 
+  /* ---------------- телефон с длинной карточкой ----------------
+     ROSI: шапка и крошки стоят, блоки под ними проявляются и едут.
+     «ADD TO BAG» лежит на низу стекла весь цикл.
+     Ход после decode() и при смене размера: высота блоков минус видимая
+     область под шапкой, чтобы низ карточки — и её кнопка — встал под плашку. */
+  function phoneLoop(root) {
+    if (reduce) return;
+    $$('.uma-phone.is-loop', root || document).forEach(function (phone) {
+      if (phone.__loop) return;
+      if (phone.classList.contains('is-cascade')) { phoneCascade(phone); return; }
+      var img = $('.uma-phone__reel img', phone);
+      var screen = $('.uma-phone__screen', phone);
+      var bar = $('.uma-phone__bar', phone);
+      var barImg = bar ? $('img', bar) : null;
+      var top = $('.uma-phone__top', phone);
+      if (!img || !screen || !bar || !barImg || !top) return;
+      phone.__loop = 1;
+      function place() {
+        if (!phone.isConnected) return;
+        var s = screen.getBoundingClientRect();
+        var h = top.getBoundingClientRect();
+        var b = bar.getBoundingClientRect();
+        var built = barImg.getBoundingClientRect().height;
+        if (s.height < 2 || h.height < 1 || built < 1) return;
+        phone.style.setProperty('--chrome', h.height.toFixed(2) + 'px');
+        if (!img.complete || !img.naturalHeight || img.offsetWidth < 2) return;
+        var imgH = img.getBoundingClientRect().height;
+        if (imgH < 2) return;
+        var visible = b.top - h.bottom;
+        var dist = imgH - visible - built - h.height;
+        if (dist < 1) return;
+        var next = dist.toFixed(2) + 'px';
+        var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
+        if (phone.classList.contains('is-play') && Math.abs(prev - dist) < 0.5) return;
+        phone.style.setProperty('--scroll-distance', next);
+        if (!phone.classList.contains('is-play')) {
+          requestAnimationFrame(function () {
+            if (phone.isConnected) phone.classList.add('is-play');
+          });
+          return;
+        }
+        phone.classList.remove('is-play');
+        void img.offsetWidth;
+        phone.classList.add('is-play');
+      }
+      function arm(el) {
+        var go = function () { if (el.naturalHeight) place(); };
+        if (el.decode) el.decode().then(go, go);
+        if (el.complete && el.naturalHeight) go();
+        else el.addEventListener('load', go);
+      }
+      arm(img); arm(barImg);
+      addEventListener('resize', place);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(place);
+        ro.observe(screen); ro.observe(img); ro.observe(barImg);
+      }
+    });
+  }
+
+  function phoneCascade(phone) {
+    var reel = $('.uma-phone__reel', phone);
+    var screen = $('.uma-phone__screen', phone);
+    var top = $('.uma-phone__top', phone);
+    var head = top ? $('img', top) : null;
+    var bar = $('.uma-phone__bar img', phone);
+    var blocks = reel ? $$('img', reel) : [];
+    if (!reel || !screen || !top || !head || !blocks.length) return;
+    phone.__loop = 1;
+    function place() {
+      if (!phone.isConnected) return;
+      if (!head.complete || !head.naturalHeight || head.offsetWidth < 2) return;
+      if (bar && (!bar.complete || !bar.naturalHeight || bar.offsetWidth < 2)) return;
+      for (var i = 0; i < blocks.length; i++) {
+        var im = blocks[i];
+        if (!im.complete || !im.naturalHeight || im.offsetWidth < 2) return;
+      }
+      var sH = screen.getBoundingClientRect().height;
+      var hH = top.getBoundingClientRect().height;
+      if (sH < 2 || hH < 1) return;
+      phone.style.setProperty('--chrome', hH.toFixed(2) + 'px');
+      var contentH = 0;
+      for (var j = 0; j < blocks.length; j++) contentH += blocks[j].getBoundingClientRect().height;
+      var visible = sH - hH;
+      var dist = contentH - visible;
+      if (dist < 0) dist = 0;
+      var next = dist.toFixed(2) + 'px';
+      var prev = parseFloat(phone.style.getPropertyValue('--scroll-distance'));
+      if (phone.classList.contains('is-play') && Math.abs(prev - dist) < 0.5) return;
+      phone.style.setProperty('--scroll-distance', next);
+      if (!phone.classList.contains('is-play')) {
+        requestAnimationFrame(function () {
+          if (phone.isConnected) phone.classList.add('is-play');
+        });
+        return;
+      }
+      phone.classList.remove('is-play');
+      void reel.offsetWidth;
+      phone.classList.add('is-play');
+    }
+    function arm(el) {
+      var go = function () { if (el.naturalHeight) place(); };
+      if (el.decode) el.decode().then(go, go);
+      if (el.complete && el.naturalHeight) go();
+      else el.addEventListener('load', go);
+    }
+    blocks.forEach(arm);
+    arm(head);
+    if (bar) arm(bar);
+    addEventListener('resize', place);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(place);
+      ro.observe(screen);
+      ro.observe(reel);
+      blocks.forEach(function (im) { ro.observe(im); });
+      ro.observe(head);
+      if (bar) ro.observe(bar);
+    }
+  }
+
   /* ---------------- запуск ---------------- */
   function init() {
     window.__umaBoot = 1;   // для страховки в <head>: скрипт запустился
@@ -1315,6 +1503,7 @@
     }, 'scroll');
     safe(theme, 'theme'); safe(trail, 'trail'); safe(gallery, 'gallery'); safe(aside, 'aside');   /* стеклянная форма — mercury(), пока отключена */
     safe(video, 'video'); addEventListener('load', function () { safe(video, 'video'); });   // страховка: содержимое могло появиться позже
+    safe(function () { phoneLoop(); }, 'phoneLoop');
     safe(projects, 'projects'); safe(labZoom, 'labZoom'); safe(caseMore, 'caseMore'); safe(fitSamples, 'fitSamples'); safe(reveal, 'reveal');
     var go = function () {
       safe(fillInit, 'fillInit');

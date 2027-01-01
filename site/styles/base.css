@@ -35,6 +35,9 @@ html.light-theme .ty-grey, html.light-theme .hd__link, html.light-theme .ft__col
 
 /* слова через дефис не рвутся (класс ставит сборка) */
 .nw { white-space: nowrap; }
+/* В подвале колонка узкая: на планшете «Санкт-Петербург» перестаёт помещаться в строку
+   и выталкивает страницу за край экрана, поэтому здесь перенос по дефису разрешён. */
+@media (max-width: 900px) { .ft .nw { white-space: normal; } }
 
 /* ---------- сетка ----------
    мобилка: поля 16, две колонки по 140, шаг 8 (16+140+8+140+16 = 320)
@@ -203,3 +206,11 @@ html.has-sbar::-webkit-scrollbar { display: none; }
   .sbar__t { opacity: 0; }
   .sbar.is-act .sbar__t { opacity: .5; }
 }
+
+/* Видео на сайте — часть картинки, а не плеер: ни кнопки запуска, ни полосы прокрутки.
+   iOS в режиме энергосбережения сам рисует большую кнопку поверх кадра — убираем и её. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-enclosure,
+video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; }
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+video::-internal-media-controls-overlay-cast-button { display: none !important; }

@@ -73,5 +73,10 @@
         "mobile": "img/projects/arine-atelier/tablet-news-m-1694.webp"
       }
     }
-  ]
+  ],
+  "seo": {
+    "title": "Arine Atelier — сайт дизайн-студии",
+    "description": "Сайт студии, которая работает от промышленного дизайна до графики и рекламы: структура показывает разные направления в одном визуальном языке.",
+    "ogImage": "img/og/arine-atelier.jpg"
+  }
 }

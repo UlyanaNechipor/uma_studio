@@ -59,8 +59,52 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 .uma-project__video + .uma-project__top { margin-top: calc(40 * var(--u)); }
 /* на телефоне у ролика своя вертикальная версия — она занимает весь экран */
 @media (max-width: 767px) { .uma-project__video.has-m { aspect-ratio: auto !important; height: 100svh; } }
+/* ролик-обложка занимает весь экран на любой ширине: пропорция файла уступает высоте окна */
+@media (min-width: 768px) { .uma-project > .uma-project__video { aspect-ratio: auto !important; height: 100svh; } }
 @media (min-width: 768px) { .uma-project__video + .uma-project__top { margin-top: var(--up-inner); } }
 .uma-project__cover { margin-top: calc(32 * var(--u)); } @media (min-width: 768px) { .uma-project__cover {margin-top: calc(51.2 * var(--u)); } }
+/* обложка первой в кейсе (перед заголовком) — без лишнего верхнего отступа */
+.uma-project > .uma-project__cover:first-child { margin-top: 0; }
+/* обложка-герой: весь первый экран, во всю ширину (как ролик-обложка); заголовок — под ней */
+.uma-project.is-cover-hero { padding-top: 0; }
+.uma-project.is-cover-hero > .uma-project__cover {
+  width: calc(100% + 2 * var(--up-pad));
+  max-width: none;
+  margin: 0 calc(var(--up-pad) * -1);
+  aspect-ratio: auto !important;
+  height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: var(--up-ph, #111);
+}
+.uma-project.is-cover-hero > .uma-project__cover img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+/* ролик в той же рамке, что и обложка-герой: абсолютный слой не раздвигает страницу
+   своей натуральной шириной и не показывает панель плеера */
+.uma-project.is-cover-hero > .uma-project__cover video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.uma-project.is-cover-hero > .uma-project__cover video::-webkit-media-controls,
+.uma-project.is-cover-hero > .uma-project__cover video::-webkit-media-controls-enclosure,
+.uma-project.is-cover-hero > .uma-project__cover video::-webkit-media-controls-panel {
+  display: none !important;
+}
+.uma-project.is-cover-hero > .uma-project__cover + .uma-project__top { margin-top: calc(40 * var(--u)); }
+@media (min-width: 768px) {
+  .uma-project.is-cover-hero > .uma-project__cover + .uma-project__top { margin-top: var(--up-inner); }
+}
 .uma-project__intro { margin-top: calc(32 * var(--u)); gap: calc(24 * var(--u)); } @media (min-width: 768px) { .uma-project__intro {margin-top: calc(51.2 * var(--u)); gap: calc(38.4 * var(--u)); } }
 .uma-project__cols { gap: 1.4em; }
 .uma-project__head { gap: calc(16 * var(--u)); } @media (min-width: 768px) { .uma-project__head {gap: calc(25.6 * var(--u)); } }
@@ -103,6 +147,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   .uma-project__back { line-height: 1.25;}
 
   .uma-project__cover { margin-top: var(--up-inner);}
+  .uma-project > .uma-project__cover:first-child,
+  .uma-project.is-cover-hero > .uma-project__cover { margin-top: 0; }
 
   /* вступление */
   .uma-project__intro { margin-top: var(--up-inner);}
@@ -120,6 +166,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   /* одиночный текст: средний — с 10-й, короткий — с 11-й */
   .uma-project__aside, .uma-project__intro .uma-project__col.is-single { grid-column: 10 / 13; width: auto; max-width: none; margin-left: 0;}
   .uma-project__aside.at-11, .uma-project__intro .uma-project__col.is-single.at-11 { grid-column: 11 / 13;}
+  /* вступление кейса: один блок текста с 7-й колонки (заголовок и лид — слева, как в дизайн-системе) */
+  .uma-project__intro .uma-project__col.is-single.at-7 { grid-column: 7 / 12;}
   .uma-project__aside p { text-wrap: pretty;}
   .uma-project__section .uma-project__figure + .uma-project__figure { margin-top: var(--up-sec);}
 
@@ -230,22 +278,22 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
    Порядок раздела: заголовок → картинка (палитра, шрифты) → текст → «Подробнее».
    Картинки на прозрачном фоне лежат на плашке; полоса телефонов листается вбок. */
 .uma-project__figure { aspect-ratio: var(--ar, auto); }
-.uma-project__more, .uma-project__meta.is-m { display: none; }
+.uma-project__meta.is-m { display: none; }
 @media (max-width: 767px) {
   .uma-project {
     --up-sec: var(--block-gap, calc(80 * var(--u)));   /* между блоками — как на главной (80) */
     --up-inner: calc(24 * var(--u));
-    --up-panel: #1b1c1b;
+    --up-panel: #1e1f1e;
     --up-body: max(var(--min-body), calc(var(--t-body) * var(--u)));
   }
-  html.light-theme .uma-project { --up-panel: #f0f0f0; }
+  html.light-theme .uma-project { --up-panel: #e1e0e1; }
 
   /* кегли */
   .uma-project__title { font-size: max(var(--min-h1), calc(var(--t-h1) * var(--u))); line-height: var(--t-h1-lh); letter-spacing: var(--t-h1-ls); }
   .uma-project__h2 { font-size: max(var(--min-h2), calc(var(--t-h2) * var(--u))); line-height: var(--t-h2-lh); letter-spacing: var(--t-h2-ls); }
   .uma-project__lead { font-size: var(--up-body); line-height: var(--t-body-lh); letter-spacing: 0; }
   .uma-project__cols, .uma-project__aside, .uma-project__col p, .uma-project__aside p, .uma-project__font-info p,
-  .uma-project__back, .uma-project__more, .uma-project__pager, .uma-project__pager *, .uma-project__count {
+  .uma-project__back, .uma-project__pager, .uma-project__pager *, .uma-project__count {
     font-size: var(--up-body); line-height: var(--t-body-lh); letter-spacing: 0;
   }
   .uma-project p.uma-project__spacer { font-size: var(--up-body); height: calc(var(--t-body-lh) * 1em); }
@@ -254,32 +302,14 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   .uma-project__left { gap: calc(32 * var(--u)); }
   .uma-project__top > .uma-project__meta { display: none; }
   .uma-project__cover { margin-top: var(--up-inner); }
+  .uma-project > .uma-project__cover:first-child,
+  .uma-project.is-cover-hero > .uma-project__cover { margin-top: 0; }
   .uma-project__intro { margin-top: calc(24 * var(--u)); gap: calc(24 * var(--u)); }
 
-  /* свёрнутый текст: вступление — 7 строк, текст раздела — 10; край растворяется */
-  .uma-project__intro:not(.is-open) .uma-project__cols { max-height: calc(var(--t-body-lh) * 7em); overflow: hidden; }
-  .uma-project__head:not(.is-open) > .uma-project__cols,
-  .uma-project__head:not(.is-open) > .uma-project__aside { max-height: calc(var(--t-body-lh) * 10em); overflow: hidden; }
-  .is-clamped:not(.is-open) > .uma-project__cols,
-  .is-clamped:not(.is-open) > .uma-project__aside {
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 3em), transparent); mask-image: linear-gradient(#000 calc(100% - 3em), transparent);
-  }
-  .uma-project__intro.is-open .uma-project__meta.is-m { display: flex; flex-direction: row; gap: var(--up-gap); }
-  .uma-project__more {
-    display: none; align-items: center; justify-content: space-between; width: 100%;
-    margin: calc(24 * var(--u)) 0 0; padding: 0; border: 0; background: none; color: var(--up-text);
-    font-family: inherit; font-weight: var(--w-text); text-align: left; cursor: pointer;
-  }
-  .is-clamped > .uma-project__more, .is-open > .uma-project__more { display: flex; }
-  .uma-project__intro > .uma-project__more { margin-top: 0; }
-  .uma-project__more i { position: relative; width: 18px; height: 18px; flex: none; }
-  .uma-project__more i::before, .uma-project__more i::after {
-    content: ''; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: currentColor; transition: transform var(--m-hover) var(--m-out);
-  }
-  .uma-project__more i::after { transform: rotate(90deg); }
-  .is-open > .uma-project__more i::after { transform: rotate(0deg); }   /* «+» → «−» */
+  /* текст кейса на телефоне виден целиком: сворачивания под «+» нет */
+  .uma-project__meta.is-m { display: flex; flex-direction: row; gap: var(--up-gap); }
 
-  /* раздел: заголовок → картинка → текст → «Подробнее» */
+  /* раздел: заголовок → картинка → текст */
   .uma-project__section { display: flex; flex-direction: column; }
   .uma-project__head { display: contents; }
   .uma-project__h2 { order: 0; }
@@ -289,7 +319,6 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
   .uma-project__section .uma-project__figure + .uma-project__figure { margin-top: var(--up-gap); }
   .uma-project__head > .uma-project__cols,
   .uma-project__head > .uma-project__aside { order: 2; margin-top: calc(16 * var(--u)); }
-  .uma-project__head > .uma-project__more { order: 3; }
   .uma-project__h2 + .uma-project__cols, .uma-project__h2 + .uma-project__aside { margin-top: var(--up-inner); }
   .uma-project__section:has(> .uma-project__figure, > .uma-project__palette, > .uma-project__fonts) .uma-project__h2 + :is(.uma-project__cols, .uma-project__aside) { margin-top: calc(16 * var(--u)); }
 
@@ -324,8 +353,8 @@ html.light-theme .uma-project__count { font-weight: var(--w-head); }
 }
 
 /* ---------- плашка под картинкой на десктопе (Kara Fox): во всю ширину сетки, поля 100 сверху и снизу ---------- */
-.uma-project { --up-panel: #1b1c1b; }
-html.light-theme .uma-project { --up-panel: #f0f0f0; }
+.uma-project { --up-panel: #1e1f1e; }
+html.light-theme .uma-project { --up-panel: #e1e0e1; }
 @media (min-width: 768px) {
   .uma-project__figure.is-panel { aspect-ratio: auto; background: var(--up-panel); padding: calc(160 * var(--u)) 0;}
   .uma-project__figure.is-panel-top { padding-bottom: 0;}
@@ -370,7 +399,7 @@ html.light-theme .uma-project__sw { box-shadow: inset 0 0 0 1px rgba(26, 26, 26,
 }
 
 /* светлая тема: чёрный текст плотнее (w-ink 560), серый — легче (w-text 470), чтобы они явно различались */
-.uma-project__sub, .uma-project__more { font-weight: var(--w-ink); }
+.uma-project__sub { font-weight: var(--w-ink); }
 html.light-theme :is(.uma-project__col p, .uma-project__aside p, .uma-project__meta dd, .uma-project__font-info p:not(.uma-project__sub),
   .uma-project__font-name, .uma-project__num, .uma-project__count span) { font-weight: var(--w-text); }
 
@@ -386,9 +415,6 @@ html.light-theme :is(.uma-project__col p, .uma-project__aside p, .uma-project__m
 @media (max-width: 767px) {
   .uma-project__lead, .uma-project__cols, .uma-project__aside, .uma-project__col p, .uma-project__aside p, .uma-project__font-info p { line-height: 1.45; letter-spacing: 0; }
   .uma-project p.uma-project__spacer { height: 1.45em; }
-  .uma-project__intro:not(.is-open) .uma-project__cols { max-height: calc(1.45 * 7em); }
-  .uma-project__head:not(.is-open) > .uma-project__cols,
-  .uma-project__head:not(.is-open) > .uma-project__aside { max-height: calc(1.45 * 10em); }
 }
 .uma-project__h2 { letter-spacing: 0; }
 /* палитра в рамках: поле внутри рамки — серое (цвет плашек под картинками), светлые квадраты на нём читаются */
@@ -409,13 +435,8 @@ html.light-theme .uma-project__sw { box-shadow: none; }
   .is-d-only { display: none !important; }
   .uma-project__aside.is-m-only { display: block; }
   p.is-m-only { display: block; }
-  /* вступление: свёрнутый текст — 6 строк с многоточием, «Проект / Задачи» на телефоне нет */
-  .uma-project__intro:not(.is-open) .uma-project__cols { max-height: none; -webkit-mask-image: none; mask-image: none;
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
-  .uma-project__intro:not(.is-open) .uma-project__cols > * { display: inline; }
-  .uma-project__intro:not(.is-open) .uma-project__cols p { display: inline; }
-  /* палитра: текст целиком, без «Подробнее» */
-  .is-palette .uma-project__head > :is(.uma-project__cols, .uma-project__aside) { max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  /* вступление: текст виден целиком, «Проект / Задачи» на телефоне нет */
+  .uma-project__intro .uma-project__cols { max-height: none; -webkit-mask-image: none; mask-image: none; }
   .is-palette .uma-project__cols { display: block; }
   .is-palette .uma-project__col + .uma-project__col { margin-top: 1.45em; }
   /* шрифты: маленькое название, крупно «Aa Bb Cc» её шрифтом, линии между; описания — общим текстом ниже */
@@ -462,10 +483,8 @@ html:not(.light-theme) .uma-project__figure picture.tv-d { display: block; }
   .uma-project__intro .uma-project__cols, .uma-project__head > .uma-project__cols, .uma-project__head > .uma-project__aside {
     max-height: none !important; -webkit-mask-image: none !important; mask-image: none !important;
   }
-  .uma-project__intro:not(.is-open) .uma-project__cols { display: block; -webkit-line-clamp: unset; }
-  .uma-project__intro:not(.is-open) .uma-project__cols > *, .uma-project__intro:not(.is-open) .uma-project__cols p { display: block; }
-  .is-clamped:not(.is-open) > .uma-project__cols, .is-clamped:not(.is-open) > .uma-project__aside { display: none !important; }
-  .uma-project__head.is-clamped:not(.is-open) > .uma-project__more { margin-top: calc(16 * var(--u)); }
+  .uma-project__intro .uma-project__cols { display: block; -webkit-line-clamp: unset; }
+  .uma-project__intro .uma-project__cols > *, .uma-project__intro .uma-project__cols p { display: block; }
 }
 
 /* ---------- цифры проекта (Black Sable): 4 значения по 3 колонки, на телефоне — 2 × 2 ----------
@@ -478,15 +497,6 @@ html:not(.light-theme) .uma-project__figure picture.tv-d { display: block; }
 @media (max-width: 767px) {
   .uma-project__section > .uma-project__facts { order: 1; }
   .uma-project__fact-l { font-size: var(--up-body); }
-}
-/* правило «Подробнее» (обновлено): у длинного текста видны первые 4 строки, ниже — «Подробнее +» без дымки;
-   раскрыт — «Свернуть −» */
-@media (max-width: 767px) {
-  .is-clamped:not(.is-open) > .uma-project__cols, .is-clamped:not(.is-open) > .uma-project__aside { display: block !important; }
-  .uma-project__head.is-clamped:not(.is-open) > .is-d-only { display: none !important; }
-  .is-clamped:not(.is-open) > .uma-project__cols, .is-clamped:not(.is-open) > .uma-project__aside {
-    max-height: calc(1.45em * 4) !important; overflow: hidden; }
-  .is-clamped:not(.is-open) > .uma-project__cols .uma-project__col + .uma-project__col { display: none; }
 }
 
 /* название проекта — как написано: заглавная и строчные, без капса */
@@ -522,8 +532,6 @@ html.rm-off .bk-float { transition: none; }
 
 /* ---------- Kara Fox: плашки под картинками — #D2C3AD в обеих темах; палитра по макету —
    ячейки встык с общими тонкими серыми линиями, как все линии сайта, внутри поле 16 и прямоугольник цвета без обводки ---------- */
-html [data-case="kara-fox"] .uma-project,
-html.light-theme [data-case="kara-fox"] .uma-project { --up-panel: #d2c3ad; }
 html [data-case="kara-fox"] .uma-project__palette.is-framed { gap: 0; }
 html [data-case="kara-fox"] .uma-project__palette.is-framed li { border: 1px solid var(--line); }
 html [data-case="kara-fox"] .uma-project__palette.is-framed li + li { border-left: 0; }
@@ -549,14 +557,932 @@ html [data-case="kara-fox"] .uma-project__specimen[style*="--fs"] { line-height:
 .uma-project--soon > .uma-project__pager { display: none !important; }
 
 /* плавающая панель не участвует в появлении блоков при прокрутке (reveal иначе прячет её содержимое) */
-html.js .bk-float .rv { opacity: 1 !important; transform: none !important; }
+html.js .bk-float .rv { opacity: 1 !important; transform: none !important; translate: none !important; }
 
 /* стыковка с кнопками страницы — мгновенно, без проявления */
 .bk-float.is-dock .bk-ink { transition: none; }
-html.js .cs-book__page .uma-project__pager.rv { opacity: 1 !important; transform: none !important; }
+html.js .cs-book__page .uma-project__pager.rv { opacity: 1 !important; transform: none !important; translate: none !important; }
 
 /* счётчик кейсов: цифры одной ширины (tnum), чтобы «06/06» → «01/06» не сдвигало знаки */
 .uma-project__count, .uma-project__count * { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 
 /* счётчик: «06» справа от «/» тем же весом, что и слева (в светлой теме серый текст был плотнее и уже по разрядке) */
 html .uma-project__count span, html.light-theme .uma-project__count span { font-weight: inherit; }
+
+/* ---------- лента кадров кейса: кадр во всю ширину, ряд кадров, живой мокап, ролик ----------
+   Шаг между кадрами — 16 на 1920 (как промежуток сетки), от текста к ленте и обратно — шаг раздела.
+   Пропорция кадра задаётся в projects/*.json полем crop; картинка обрезается по центру. */
+.uma-project__shot, .uma-project__row, .uma-project__mock, .uma-project__clip { margin-top: var(--up-gap); }
+.uma-project__intro + .uma-project__shot,
+.uma-project__intro + .uma-project__row,
+.uma-project__intro + .uma-project__mock,
+.uma-project__intro + .uma-project__clip,
+.uma-project__intro + .uma-project__phones,
+.uma-project__intro + .uma-project__screens { margin-top: var(--up-sec); }
+.uma-project__section + .uma-project__shot,
+.uma-project__section + .uma-project__row,
+.uma-project__section + .uma-project__mock,
+.uma-project__section + .uma-project__clip { margin-top: var(--up-inner); }
+.uma-project__shot + .uma-project__section,
+.uma-project__row + .uma-project__section,
+.uma-project__mock + .uma-project__section,
+.uma-project__clip + .uma-project__section { margin-top: var(--up-sec); }
+
+.uma-project__shot > .uma-project__figure,
+.uma-project__row > .uma-project__figure,
+.uma-project__mock > .uma-project__figure { margin: 0; aspect-ratio: var(--crop-m, var(--crop, 4 / 5)); }
+.uma-project__shot > .uma-project__figure img,
+.uma-project__row > .uma-project__figure img,
+.uma-project__mock > .uma-project__figure img { width: 100%; height: 100%; object-fit: cover; }
+
+.uma-project__row { display: grid; grid-template-columns: 1fr; gap: var(--up-gap); }   /* на телефоне кадры идут один под другим */
+.uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
+
+/* «Наша роль» (.uma-project__roles): общая горизонтальная лента со scroll-snap.
+   Телефон — пропорции как у AKQA ROLE: поле сетки слева, карточка ~85–90% vw,
+   узкий gap, справа выглядывает следующая (~поле), snap к левому гайду. */
+@media (max-width: 767px) {
+  .uma-project__roles {
+    --roles-pad: var(--up-pad);                 /* 16px — поле телефона из дизайн-системы */
+    --roles-gap: var(--up-gap);                 /* ~2.5vw, как gutter между плашками в рефе */
+    --roles-peek: var(--up-pad);                /* выглядывание следующей ≈ левому полю */
+    /* 100vw: одна база для ширины, padding и scroll-padding (не 100% / не 78%) */
+    --roles-card: calc(100vw - var(--roles-pad) - var(--roles-gap) - var(--roles-peek));
+    display: flex; gap: var(--roles-gap);
+    margin-left: calc(-1 * var(--up-pad)); margin-right: calc(-1 * var(--up-pad));
+    padding-left: var(--roles-pad);
+    padding-right: 0;
+    scroll-padding-left: var(--roles-pad);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(40 * var(--u)); scrollbar-width: none;
+  }
+  .uma-project__roles::after {
+    content: '';
+    flex: 0 0 calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-peek));
+    width: calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-peek));
+    min-height: 1px;
+    pointer-events: none;
+    scroll-snap-align: none;
+  }
+  .uma-project__roles::-webkit-scrollbar { display: none; }
+  .uma-project__roles > * {
+    flex: 0 0 var(--roles-card); min-width: 0;
+    scroll-snap-align: start; scroll-snap-stop: normal;
+  }
+  /* кадр ~16/9 как в рефе; --ar с картинки (1600/877) если задан */
+  .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 16 / 9); margin: 0; }
+  .uma-project__roles .uma-project__figure.is-clear { background: none; padding: 0; }
+}
+
+/* на телефоне подложка под мокапом — во всю ширину блока, как соседнее фото, телефон стоит по её центру */
+.uma-project__mock { display: grid; gap: var(--up-gap); justify-items: stretch; }
+.uma-project__mock > .uma-project__figure { width: 100%; aspect-ratio: 2 / 3; }
+
+/* клип внутри кейса не берёт высоту ролика-обложки (100svh у .has-m), иначе ширина вылезает за экран */
+.uma-project__clip > .uma-project__video { margin: 0; height: auto; max-width: 100%; aspect-ratio: var(--crop-m, 4 / 5) !important; }
+.uma-project__clip > .uma-project__video video { min-width: 0; max-width: 100%; }
+
+/* Телефон: корпус нарисован кодом, все размеры в долях ширины --pw, поэтому рамка точна на любом масштабе.
+   Пропорции сняты с мокапа iPhone 16 Pro: корпус 629 × 1321, скругление .158, поле до стекла .043,
+   островок .293 ширины корпуса. Белая полоса под островком живёт внутри макета (statusbar). */
+.uma-phone {
+  --pw: calc(144 * var(--u));   /* телефон занимает ≈45% ширины экрана */
+  position: relative; width: var(--pw); aspect-ratio: 629 / 1321; flex: none;
+  border-radius: calc(var(--pw) * .158);
+  padding: calc(var(--pw) * .043);
+  background: #0a0a0a;
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5),
+              inset 0 0 0 3px rgba(255,255,255,.08),
+              0 calc(var(--pw) * .03) calc(var(--pw) * .07) rgba(0,0,0,.45);
+}
+.uma-phone__screen {
+  position: relative; height: 100%; overflow: hidden; background: #fbfbfb;
+  border-radius: calc(var(--pw) * .118);
+}
+.uma-phone__screen img, .uma-phone__screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Длинная карточка: шапка стоит, страница едет translate3d, «ADD TO BAG» лежит поверх.
+   Картинка на всю ширину стекла и в своей высоте — без cover и без обрезки. */
+.uma-phone.is-loop .uma-phone__screen { background: #fff; }
+.uma-phone.is-loop .uma-phone__reel {
+  position: absolute; left: 0; right: 0; top: var(--chrome, 0px);
+}
+.uma-phone.is-loop .uma-phone__reel img {
+  display: block; width: 100%; height: auto; max-width: none;
+  margin-top: calc(-1 * var(--chrome, 0px));
+  object-fit: fill; object-position: center top;
+  transform: translate3d(0, 0, 0); will-change: transform;
+}
+.uma-phone.is-loop.is-play .uma-phone__reel img {
+  animation-name: uma-phone-scroll;
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+@keyframes uma-phone-scroll {
+  0%, 7% { transform: translate3d(0, 0, 0); }
+  46%, 54% { transform: translate3d(0, calc(-1 * var(--scroll-distance)), 0); }
+  93%, 100% { transform: translate3d(0, 0, 0); }
+}
+.uma-phone.is-loop .uma-phone__top {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  aspect-ratio: var(--iw) / var(--head); overflow: hidden; background: #fff; pointer-events: none;
+}
+.uma-phone.is-loop .uma-phone__top img { width: 100%; height: auto; max-width: none; object-fit: fill; }
+.uma-phone.is-loop .uma-phone__bar {
+  position: absolute; left: 0; bottom: 0; width: 100%; z-index: 5;
+  margin: 0; padding: 0; background: none; pointer-events: none;
+}
+.uma-phone.is-loop .uma-phone__bar img {
+  display: block; width: 100%; height: auto; max-width: none; object-fit: fill;
+}
+.uma-phone.is-loop .uma-phone__island { z-index: 3; }
+/* ROSI: шапка и крошки стоят. Галерея, описание и низ проявляются по очереди,
+   потом карточка доезжает до своего нижнего края.
+   Перезагрузка — сплошной белый экран: вуаль #FFFFFF на 100%, блоки на opacity 0.
+   «ADD TO BAG» один, прибит к низу стекла. Плашка сплошная #FFFFFF,
+   поля 16/375 и 40/375 от ширины стекла.
+   Корпус, стекло и плашка режутся по скруглению: прямоугольник не выходит за безель. */
+.uma-phone.is-loop.is-cascade {
+  overflow: hidden;
+  border-radius: calc(var(--pw) * .158);
+  clip-path: inset(0 round calc(var(--pw) * .158));
+  /* внешняя тень повторяет скругление: clip-path срезает box-shadow */
+  filter: drop-shadow(0 calc(var(--pw) * .03) calc(var(--pw) * .07) rgba(0,0,0,.45));
+}
+.uma-phone.is-loop.is-cascade .uma-phone__screen,
+.uma-phone.is-loop.is-cascade .uma-phone__glass {
+  overflow: hidden;
+  background: #FFFFFF;
+  border-radius: calc(var(--pw) * (.158 - .043));
+  clip-path: inset(0 round calc(var(--pw) * (.158 - .043)));
+}
+.uma-phone.is-loop.is-cascade .uma-phone__glass {
+  position: absolute; inset: 0;
+}
+.uma-phone.is-loop.is-cascade .uma-phone__veil {
+  position: absolute; left: 0; right: 0; top: var(--chrome, 0px); bottom: 0; z-index: 4;
+  background: #FFFFFF; opacity: 0; pointer-events: none;
+}
+.uma-phone.is-loop.is-cascade.is-play .uma-phone__veil {
+  animation: uma-rosi-veil 13s infinite both;
+  animation-delay: 0s;
+}
+.uma-phone.is-loop.is-cascade .uma-phone__bar {
+  box-sizing: border-box;
+  background: #FFFFFF;
+  opacity: 1;
+  overflow: hidden;
+  border-bottom-left-radius: calc(var(--pw) * (.158 - .043));
+  border-bottom-right-radius: calc(var(--pw) * (.158 - .043));
+  clip-path: inset(0 round 0 0 calc(var(--pw) * (.158 - .043)) calc(var(--pw) * (.158 - .043)));
+  padding-top: 4.27%;
+  padding-right: 4.27%;
+  padding-bottom: 10.67%;
+  padding-left: 4.27%;
+}
+.uma-phone.is-loop.is-cascade .uma-phone__bar,
+.uma-phone.is-loop.is-cascade .uma-phone__bar img {
+  animation: none; opacity: 1; transform: none;
+}
+.uma-phone.is-loop.is-cascade .uma-phone__top { aspect-ratio: auto; height: auto; }
+.uma-phone.is-loop.is-cascade .uma-phone__reel { top: var(--chrome, 0px); width: 100%; overflow-x: hidden; }
+.uma-phone.is-loop.is-cascade .uma-phone__screen img {
+  display: block; width: 100%; height: auto; max-width: none; object-fit: fill;
+}
+.uma-phone.is-loop.is-cascade .uma-phone__reel img { margin-top: 0; transform: none; animation: none; }
+.uma-phone.is-loop.is-cascade .uma-phone__block { opacity: 0; transform: translateY(16px); }
+.uma-phone.is-loop.is-cascade.is-play .uma-phone__reel {
+  animation: uma-phone-reel 13s infinite both;
+  animation-delay: 0s;
+}
+.uma-phone.is-loop.is-cascade.is-play .uma-phone__block {
+  animation-duration: 13s;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-delay: 0s;
+}
+.uma-phone.is-loop.is-cascade.is-play .uma-phone__block:nth-child(1) { animation-name: uma-rosi-b1; }
+.uma-phone.is-loop.is-cascade.is-play .uma-phone__block:nth-child(2) { animation-name: uma-rosi-b2; }
+.uma-phone.is-loop.is-cascade.is-play .uma-phone__block:nth-child(3) { animation-name: uma-rosi-b3; }
+@keyframes uma-phone-reel {
+  0%, 22% {
+    transform: translate3d(0, 0, 0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  82%, 91.5% {
+    transform: translate3d(0, calc(-1 * var(--scroll-distance)), 0);
+    animation-timing-function: linear;
+  }
+  100% { transform: translate3d(0, 0, 0); }
+}
+/* 13s: шаг 180мс ≈ 1.385%, появление 400мс ≈ 3.077%, ease-out.
+   90–91.5% контент доходит до opacity 0 на белой вуали и дальше не просвечивает. */
+@keyframes uma-rosi-veil {
+  0%, 90% { opacity: 0; animation-timing-function: linear; }
+  91.5%, 100% { opacity: 1; }
+}
+@keyframes uma-rosi-b1 {
+  0% { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+  3.077% { opacity: 1; transform: translateY(0); animation-timing-function: linear; }
+  90% { opacity: 1; transform: translateY(0); animation-timing-function: linear; }
+  91.5%, 99.9% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+@keyframes uma-rosi-b2 {
+  0%, 1.385% { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+  4.462% { opacity: 1; transform: translateY(0); animation-timing-function: linear; }
+  90% { opacity: 1; transform: translateY(0); animation-timing-function: linear; }
+  91.5%, 99.9% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+@keyframes uma-rosi-b3 {
+  0%, 2.769% { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(0, 0, 0.58, 1); }
+  5.846% { opacity: 1; transform: translateY(0); animation-timing-function: linear; }
+  90% { opacity: 1; transform: translateY(0); animation-timing-function: linear; }
+  91.5%, 99.9% { opacity: 0; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+.uma-phone__island {
+  position: absolute; left: 50%; top: calc(var(--pw) * .017); transform: translateX(-50%);
+  width: calc(var(--pw) * .293); height: calc(var(--pw) * .0845);
+  border-radius: calc(var(--pw) * .0423); background: #000;
+}
+/* кнопки: слева беззвучный режим и громкость, справа питание */
+.uma-phone__btn { position: absolute; width: calc(var(--pw) * .009); border-radius: calc(var(--pw) * .005); background: #3a3a3a; }
+.uma-phone__btn.is-l { left: calc(var(--pw) * -.007); }
+.uma-phone__btn.is-r { right: calc(var(--pw) * -.007); }
+.uma-phone__btn.b1 { top: 13.5%; height: 3.6%; }
+.uma-phone__btn.b2 { top: 20.5%; height: 7.4%; }
+.uma-phone__btn.b3 { top: 29.5%; height: 7.4%; }
+.uma-phone__btn.b4 { top: 22.5%; height: 10.5%; }
+
+@media (min-width: 768px) {
+  .uma-project__shot > .uma-project__figure,
+  .uma-project__row > .uma-project__figure,
+  .uma-project__mock > .uma-project__figure { aspect-ratio: var(--crop, 2 / 1); }
+  .uma-project__row:not(.at-7) { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+  .uma-project__row > .uma-project__figure { aspect-ratio: 2 / 3; }
+  /* кадр не на все 12 колонок: span задаёт ширину в колонках сетки */
+  .uma-project__shot { display: grid; grid-template-columns: var(--grid-12); column-gap: var(--gap-12); }
+  .uma-project__shot > .uma-project__figure { grid-column: var(--from, 1) / span var(--span, 12); }
+  .uma-project__mock { grid-template-columns: 1fr 1fr; align-items: stretch; justify-items: stretch; }
+  .uma-project__mock.is-right .uma-phone { order: 2; }
+  .uma-project__mock { aspect-ratio: 16 / 10; }   /* мокап с фото — 16:10 на всю ширину, как остальные высокие подложки */
+  .uma-project__mock > .uma-project__figure { aspect-ratio: auto; height: 100%; }
+  .uma-project__clip > .uma-project__video { aspect-ratio: var(--crop, 2 / 1) !important; }
+  .uma-phone { --pw: calc(270 * var(--u)); }
+}
+
+/* ---------- два экрана десктопной версии рядом и телефоны в ряд ---------- */
+.uma-project__screens { display: grid; grid-template-columns: 1fr; gap: var(--up-gap); margin-top: var(--up-gap);
+  background: var(--up-panel); padding: calc(40 * var(--u)) calc(40 * var(--u)); }
+.uma-project__screens > .uma-project__figure { margin: 0; background: none; }
+.uma-project__screens > .uma-project__figure img:not(.ipad-mockup__frame) { width: 100%; height: 100%; object-fit: contain; }
+/* Мокап уже с рамкой в файле: картинка целиком, без второго корпуса и без обрезки. */
+.uma-project__screens > .uma-project__figure.is-baked {
+  width: 100%;
+  aspect-ratio: auto;
+  background: none;
+}
+.uma-project__screens > .uma-project__figure.is-baked img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* телефоны и экраны лежат на подложке: тон берётся из темы (тёмно-серый в тёмной, светло-серый в светлой) */
+.uma-project__phones { margin-top: var(--up-gap); background: var(--up-panel);
+  display: grid; grid-template-columns: 1fr; justify-items: center;
+  gap: calc(32 * var(--u)); padding: calc(40 * var(--u)) var(--up-pad); }
+/* на телефоне раскладка та же, что на десктопе: три мокапа в ряд, одного размера.
+   Ширина мокапа считается от экрана за вычетом полей блока и зазоров между телефонами. */
+@media (max-width: 767px) {
+  /* тройка мельче, шире gap; aspect 629/1321 */
+  .uma-project__phones {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px; padding: 52px 40px; align-items: center;
+    justify-items: center; overflow-x: clip;
+  }
+  .uma-project__phones .uma-phone {
+    /* 2×40 pad + 2×20 gap */
+    --pw: calc((100vw - 2 * var(--up-pad) - 80px - 40px) / 3);
+    width: var(--pw); min-width: 0; max-width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .uma-project__screens { grid-template-columns: 1fr 1fr; }
+  .uma-project__screens > :only-child { grid-column: 1 / -1; }
+  .uma-project__phones { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+    gap: calc(48 * var(--u)); padding: calc(96 * var(--u)) calc(64 * var(--u)); }
+  .uma-project__phones .uma-phone { --pw: calc(270 * var(--u)); }
+}
+
+/* ---------- кейс с заголовками в правой половине ----------
+   Раскладка включается в файле кейса ("heads": "right"): название кейса и заголовки разделов
+   встают над своим текстом с 7-й колонки, а не в левой половине. Кегли и шаг — общие. */
+@media (min-width: 768px) {
+  .uma-project.is-heads-right .uma-project__left { grid-column: 7 / 13; }
+  .uma-project.is-heads-right .uma-project__meta { display: none; }
+  .uma-project.is-heads-right .uma-project__h2 { grid-column: 7 / 13; }
+  /* материалы кейса стоят на колонку уже текста: с 2-й по 11-ю.
+     Лента «Наша роль» исключена: ей нужны отрицательные поля до края экрана
+     (иначе inset перебивает .uma-project__roles и ломает snap к 7-й колонке). */
+  .uma-project.is-heads-right :is(.uma-project__shot, .uma-project__row:not(.uma-project__roles), .uma-project__mock,
+    .uma-project__clip, .uma-project__phones, .uma-project__screens, .uma-project__show,
+    .uma-project__pair) {
+    margin-left: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
+    margin-right: calc((100% - 11 * var(--gap-12)) / 12 + var(--gap-12));
+  }
+  .uma-project.is-heads-right .uma-project__aside.at-7,
+  .uma-project.is-heads-right .uma-project__intro .uma-project__col.is-single.at-7 { grid-column: 7 / 12; }
+}
+
+/* подпись под кадром: подписи у заглушек и материалов */
+.uma-project__cap { margin-top: calc(12 * var(--u)); color: var(--up-muted);
+  font-size: var(--up-small); letter-spacing: var(--t-small-ls); line-height: 1.3; }
+.uma-project__figure.is-empty .uma-project__cap { position: absolute; left: 0; top: 100%; }
+.uma-project__row > .uma-project__figure { position: relative; overflow: visible; }
+
+/* ячейка мокапа: телефон стоит на подложке, фото рядом идёт без неё */
+.uma-project__cell { background: var(--up-panel); display: flex; align-items: center; justify-content: center;
+  padding: calc(32 * var(--u)) 0; }
+@media (min-width: 768px) {
+  .uma-project__cell { height: 100%; padding: calc(48 * var(--u)) 0; }
+  .uma-project__mock.is-right .uma-project__cell { order: 2; }
+  .uma-project__mock.is-right .uma-phone { order: 0; }
+}
+
+/* Планшет: PNG 2960×2290, по высоте сжат до стекла 16:10 (макеты 1920×1200).
+   Иначе cover срезает края страницы. Камера слева. Контент целиком, без обрезки. */
+.ipad-mockup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2960 / 1908;
+  flex: none;
+}
+.ipad-mockup__screen {
+  position: absolute;
+  z-index: 1;
+  top: 5.15%;
+  right: 3.75%;
+  bottom: 5.15%;
+  left: 3.75%;
+  overflow: hidden;
+  border-radius: 0.66% / 0.78%;
+}
+.ipad-mockup__screen :is(img, video, picture) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  background: transparent;
+}
+.ipad-mockup__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  object-fit: fill;
+  aspect-ratio: auto;
+}
+/* .uma-project__figure img ставит height:auto — корпус тогда выше контейнера,
+   и под роликом в стекле остаётся чёрная полоса. Здесь рамка точно по боксу. */
+.uma-project__figure > .ipad-mockup > .ipad-mockup__frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  object-fit: fill !important;
+  object-position: center !important;
+}
+/* прозрачные скрины получают .is-clear: его пропорция картинки не должна сжимать корпус */
+.uma-project__figure.is-clear .ipad-mockup__frame,
+.uma-project__figure .ipad-mockup__screen :is(img, video) {
+  aspect-ratio: auto;
+}
+/* Стекло показывает макет целиком: пары и ленты не имеют права вернуть cover. */
+.uma-project__figure .ipad-mockup__screen :is(img, video, picture) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+/* Ролик в финальном планшете закрывает стекло целиком: contain оставлял пустую полосу снизу. */
+.uma-project__screens .ipad-mockup__screen video {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.uma-project__figure.is-frame {
+  margin: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.uma-project__screens > .uma-project__figure.is-frame,
+.uma-project__desk {
+  box-sizing: border-box;
+  min-width: 0;
+  aspect-ratio: 2960 / 1908;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* после ряда карточек с подписями следующий блок отбивается шагом раздела */
+.uma-project__row + .uma-project__shot,
+.uma-project__row + .uma-project__clip,
+.uma-project__row + .uma-project__screens,
+.uma-project__row + .uma-project__phones,
+.uma-project__row + .uma-project__show,
+.uma-project__row + .uma-project__mock { margin-top: var(--up-sec); }
+
+/* 5. мокап десктопа в финале: по центру подложки, вокруг больше воздуха — высота блока та же */
+@media (min-width: 768px) {
+  /* одиночный планшет по центру подложки 2:1; ширина даёт ту же высоту, что был ландшафтный кадр 948 */
+  .uma-project__screens > .uma-project__figure.is-frame {
+    width: min(100%, calc(1000 * var(--u)));
+    max-width: 100%;
+    justify-self: center;
+    align-self: center;
+  }
+  .uma-project__screens:has(> .is-frame:only-child) { aspect-ratio: 2 / 1; padding-top: 0; padding-bottom: 0; align-content: center; }
+  .uma-project__phones { aspect-ratio: 16 / 10; padding-top: 0; padding-bottom: 0; align-content: center; align-items: center; }
+}
+
+/* ---------- витрина: мокап десктопа и телефон на подложке ----------
+   Координаты сняты с шаблона (блок 1109 × 644) и записаны в долях, поэтому раскладка
+   держится на любой ширине — на телефоне она такая же, как на десктопе, только мельче.
+   --pwpx — ширина мокапа телефона в пикселях: от неё считаются поля, скругления и островок. */
+.uma-project__show { margin-top: var(--up-gap); background: var(--up-panel);
+  display: block; position: relative; aspect-ratio: 1109 / 644; overflow: hidden;
+  --pwpx: calc((100vw - 2 * var(--up-pad)) * .1641); }
+.uma-project__show > .uma-project__figure { margin: 0; }
+.uma-project__show > .uma-project__figure.is-frame {
+  position: absolute; left: 8%; top: 14%; width: 48%; aspect-ratio: 2960 / 1908; }
+.uma-project__show .uma-phone { position: absolute; --pw: 16.41%; width: 16.41%; left: 68.08%; top: 27.17%; }
+.uma-project__show .uma-phone { border-radius: calc(var(--pwpx) * .158); padding: calc(var(--pwpx) * .043); }
+.uma-project__show .uma-phone__screen { border-radius: calc(var(--pwpx) * .118); }
+.uma-project__show .uma-phone__island { top: calc(var(--pwpx) * .017); width: calc(var(--pwpx) * .293);
+  height: calc(var(--pwpx) * .0845); border-radius: calc(var(--pwpx) * .0423); }
+.uma-project__show .uma-phone__btn { width: calc(var(--pwpx) * .009); }
+.uma-project__show .uma-phone__btn.is-l { left: calc(var(--pwpx) * -.007); }
+.uma-project__show .uma-phone__btn.is-r { right: calc(var(--pwpx) * -.007); }
+
+@media (min-width: 768px) {
+  /* на десктопе блок занимает колонки со 2-й по 11-ю, поэтому ширина телефона — 253 px макета */
+  .uma-project__show { --pwpx: calc(253 * var(--u)); }
+}
+
+
+/* ---------- планшет: 768–1199 ----------
+   Правила «текст с 7-й колонки» рассчитаны на макет 1920. На планшете та же доля сетки
+   превращается в узкую полосу у правого края: строка короткая, кегль проваливается в минимум.
+   Поэтому здесь текстовые блоки занимают больше колонок, а кегль держится от 16 px. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .uma-project .uma-project__intro .uma-project__col.is-single.at-7,
+  .uma-project.is-heads-right .uma-project__intro .uma-project__col.is-single.at-7 { grid-column: 4 / 13; }
+  .uma-project .uma-project__aside,
+  .uma-project .uma-project__intro .uma-project__col.is-single { grid-column: 5 / 13; }
+  .uma-project .uma-project__aside.at-11,
+  .uma-project .uma-project__intro .uma-project__col.is-single.at-11 { grid-column: 6 / 13; }
+  .uma-project .uma-project__head .uma-project__col:nth-child(1) { grid-column: 5 / 9; }
+  .uma-project .uma-project__head .uma-project__col:nth-child(2) { grid-column: 9 / 13; }
+  /* мокапы: на планшете доля макета даёт телефон в 117 px — экран внутри нечитаем,
+     поэтому здесь он крупнее, а поля и зазоры блока соответственно уже */
+  .uma-project .uma-phone { --pw: calc(420 * var(--u)); }
+  .uma-project .uma-project__phones { gap: calc(24 * var(--u)); padding: calc(48 * var(--u)) calc(32 * var(--u)); }
+  .uma-project .uma-project__screens { padding: calc(24 * var(--u)); }
+  .uma-project__lead { grid-column: 1 / 9; }
+  .uma-project__h2 { grid-column: 1 / 5; }
+}
+
+
+/* ---------- «Наша роль» (.uma-project__roles): лента от 7-й колонки ----------
+   Общий компонент для всех кейсов. Плашки одного размера; 01 садится на левый гайд сетки
+   (scroll-padding-left = inset 7-й колонки). В конце — поле как у страницы, последняя
+   карточка целиком в кадре, не к самому краю экрана. Листается трекпадом / тачем, без стрелок.
+   Важно: --roles-edge / --roles-pad только из 100vw + --u / --content / --gap-12.
+   Нельзя подставлять --up-pad/--pad-x: там есть 100%, и для padding % считается от
+   родителя, а для scroll-padding — от скроллпорта → после листания плашка садится
+   правее гайда «Проекты» / «Наша роль». */
+@media (min-width: 768px) {
+  .uma-project .uma-project__roles {
+    --roles-card: calc(366 * var(--u));
+    /* то же поле, что --pad-x, но на 100vw — одна база для margin, padding и scroll-padding */
+    --roles-edge: max(calc(32 * var(--u)), calc((100vw - var(--content)) / 2));
+    --roles-pad: calc(
+      var(--roles-edge)
+      + 6 * ((100vw - 2 * var(--roles-edge) - 11 * var(--gap-12)) / 12)
+      + 6 * var(--gap-12)
+    );
+    display: flex; gap: var(--up-gap);
+    margin-left: calc(-1 * var(--roles-edge));
+    margin-right: calc(-1 * var(--roles-edge));
+    padding-left: var(--roles-pad);
+    /* padding-right для last-snap ненадёжен (часто не расширяет scrollWidth) —
+       конец ленты — flex::after на ширину «до гайда», плюс небольшой запас. */
+    padding-right: 0;
+    scroll-padding-left: var(--roles-pad);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(24 * var(--u)); scrollbar-width: none;
+  }
+  /* распорка: последняя плашка может доехать до scroll-padding (= гайд 7-й колонки) */
+  .uma-project .uma-project__roles::after {
+    content: '';
+    flex: 0 0 calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-edge));
+    width: calc(100vw - var(--roles-pad) - var(--roles-card) + var(--roles-edge));
+    min-height: 1px;
+    pointer-events: none;
+    /* не snap-точка */
+    scroll-snap-align: none;
+  }
+  .uma-project .uma-project__roles > * {
+    flex: 0 0 var(--roles-card); min-width: 0;
+    scroll-snap-align: start; scroll-snap-stop: normal;
+  }
+  .uma-project .uma-project__roles::-webkit-scrollbar { display: none; }
+  .uma-project .uma-project__roles .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); margin: 0; }
+}
+
+/* на планшете: плашка от гайда до края с peek (как на телефоне), без % — иначе end-padding/snap плывут */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .uma-project .uma-project__roles {
+    --roles-card: calc(100vw - var(--roles-pad) - var(--up-gap) - var(--roles-edge));
+  }
+}
+
+/* плашка: кадр, под ним номер с названием и описание */
+.uma-project__card { display: block; }
+.uma-project__card .uma-project__figure { aspect-ratio: var(--ar, 3 / 2); }
+.uma-project p.uma-project__card-h { display: flex; gap: calc(20 * var(--u));
+  align-items: baseline; margin-top: calc(28 * var(--u)); font-family: 'Forum', Georgia, serif;
+  font-size: max(var(--min-accent), calc(var(--t-accent) * var(--u))); line-height: 1.2; }
+.uma-project__card-n { color: var(--up-muted); }
+.uma-project p.uma-project__card-x { margin-top: calc(14 * var(--u)); color: var(--up-muted); }
+
+@media (max-width: 767px) {
+  .uma-project p.uma-project__card-h { margin-top: 16px; gap: 12px; }
+  .uma-project p.uma-project__card-x { margin-top: 8px; }
+  /* «Наша роль»: ритм как у AKQA ROLE (~4% vw под кадром, плотнее между заголовком и текстом) */
+  .uma-project .uma-project__roles p.uma-project__card-h { margin-top: calc(16 * var(--u)); gap: calc(12 * var(--u)); }
+  .uma-project .uma-project__roles p.uma-project__card-x { margin-top: calc(12 * var(--u)); }
+}
+/* Kara Fox: обложка сверху, как медиа в Black Sable; название — под ней.
+   Подложки мокапов (--up-panel) всегда #D6CEC3, без смены при теме.
+   Размеры из макета 1920 — только через --u / --gap-12 / доли, без жёстких px. */
+html [data-case="kara-fox"] .uma-project,
+html.light-theme [data-case="kara-fox"] .uma-project {
+  --up-panel: #D6CEC3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  padding-top: 0; /* обложка вплотную к верху, как .is-video */
+}
+html [data-case="kara-fox"] .uma-project > *:not(.uma-project__cover) {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  html [data-case="kara-fox"] .uma-project,
+  html.light-theme [data-case="kara-fox"] .uma-project {
+    --up-panel: #D6CEC3;
+  }
+}
+/* Обложка — cover.hero / 100svh. Кадр: длинный shot-first-block + top,
+   чтобы под непрозрачной шапкой оставались лоб и глаза (короткий cover их резал). */
+html [data-case="kara-fox"] .uma-project.is-cover-hero > .uma-project__cover img {
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+/* Карточки пар: пропорция 764:800 с макета; шаг между блоками — gutter сетки */
+html [data-case="kara-fox"] .uma-project__pair {
+  gap: var(--up-gap);
+  min-width: 0;
+}
+html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
+  margin-top: var(--up-gap);
+}
+/* Типографика Cormorant → следующая пара: ровно 16px (макет) */
+html [data-case="kara-fox"] .uma-project__shot:has(img[src*="typo-cormorant"]) + .uma-project__pair {
+  margin-top: 16px;
+}
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap-12);
+    aspect-ratio: auto;
+    align-items: stretch;
+  }
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair {
+    margin-top: var(--gap-12);
+  }
+  html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure {
+    aspect-ratio: 764 / 800 !important;
+    height: auto !important;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure:not(.is-clear) img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+}
+/* Подложки с мокапами — мокап по центру contain */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear {
+  background: var(--up-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-width: 0;
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:not(:has(.ipad-mockup)) img,
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear:not(:has(.ipad-mockup)) img {
+  object-fit: contain !important;
+  object-position: center;
+  position: relative !important;
+  inset: auto !important;
+  width: 100%;
+  max-width: 100%;
+  height: 100% !important;
+  margin: auto;
+}
+/* Готовый мокап с рамкой: корпус 553 из 764 плашки, файл шире корпуса на поля PNG. */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mockup-open"]),
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(img[src*="mockup-contact"]) {
+  aspect-ratio: 764 / 800;
+  overflow: hidden;
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img[src*="mockup-open"],
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img[src*="mockup-open"] {
+  width: calc(553 / 764 * 1767 / 1659 * 100%) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  /* в файле больше поля справа и снизу — сдвигаем, чтобы корпус встал по центру плашки */
+  transform: translate(2.38%, 4.86%);
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear img[src*="mockup-contact"],
+html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure + .uma-project__figure.is-clear img[src*="mockup-contact"] {
+  width: calc(553 / 764 * 1761 / 1653 * 100%) !important;
+  max-width: none !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: translate(2.38%, 4.89%);
+}
+/* Крупные iPad в парах: доля 553/764 плашки, пропорция файла рамки, по центру */
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
+  overflow: visible;
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__desk {
+  width: calc(553 / 764 * 100%);
+  max-width: calc(553 / 764 * 100%);
+  flex: none;
+  position: relative;
+}
+@media (max-width: 767px) {
+  html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear:has(.uma-project__desk) {
+    aspect-ratio: 764 / 800;
+  }
+}
+/* Первый кадр после обложки: высокий портрет в широком кропе — якорь сверху, глаза в кадре */
+html [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure {
+  aspect-ratio: var(--crop-m, var(--crop, auto)) !important;
+  overflow: hidden;
+}
+html [data-case="kara-fox"] .uma-project__shot img[src*="shot-first-block"] {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__shot:has(img[src*="shot-first-block"]) > .uma-project__figure {
+    aspect-ratio: var(--crop, auto) !important;
+  }
+}
+/* Фокус фото в паре: зеркало и картина на стене */
+html [data-case="kara-fox"] .uma-project__pair img[src*="shot-mirror"],
+html [data-case="kara-fox"] .uma-project__pair img[src*="mirrorpic"] {
+  object-position: 35% center !important;
+}
+html [data-case="kara-fox"] .uma-project__pair img[src*="shot-frame-wall"],
+html [data-case="kara-fox"] .uma-project__pair img[src*="picframeonthewall"] {
+  object-position: 20% center !important;
+}
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
+    aspect-ratio: var(--crop, var(--ar, auto));
+  }
+}
+/* Широкие фото-кадры — без серых полей */
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure:not(.is-panel) {
+  background: transparent !important;
+  aspect-ratio: auto !important;
+  min-width: 0;
+}
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure.is-panel {
+  background: var(--up-panel) !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  min-width: 0;
+}
+html [data-case="kara-fox"] .uma-project__shot > .uma-project__figure img {
+  width: 100%;
+  max-width: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+}
+/* Тройка уже собрана в одном файле: лента 1544×799, планшеты по центру, боковые срезаны краем. */
+html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) {
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1544 / 799;
+  padding: 0;
+  overflow: hidden;
+  background: var(--up-panel);
+}
+html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) > .uma-project__figure.is-baked {
+  width: 100%;
+  margin: 0;
+  /* корпус выше центра файла: снизу в PNG оставлена тень */
+  transform: translateY(4.8%);
+}
+html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) > .uma-project__figure.is-baked img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain;
+}
+/* Тройка планшетов: три корпуса целиком в бежевой ленте, края страниц не срезаются. */
+@media (min-width: 768px) {
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__screens {
+    margin-top: var(--gap-12);
+  }
+  html [data-case="kara-fox"] .uma-project__screens + .uma-project__pair {
+    margin-top: var(--gap-12);
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) + .uma-project__pair {
+    margin-top: var(--gap-12);
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
+    --trio-gap: calc(40 * var(--u));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--trio-gap);
+    overflow: hidden;
+    aspect-ratio: 1544 / 800;
+    padding: 0;
+    grid-template-columns: none;
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame {
+    flex: 0 0 calc((100% - 2 * var(--trio-gap)) / 3);
+    width: calc((100% - 2 * var(--trio-gap)) / 3);
+    max-width: none;
+    min-width: 0;
+    aspect-ratio: 2960 / 1908;
+  }
+}
+/* Телефон: та же тройка и тот же PNG-корпус, что на десктопе.
+   Зазор — доля ленты 1544, как 40 px на макете 1920. */
+@media (max-width: 767px) {
+  /* Стопка кадров Kara Fox: один вертикальный шаг 16px.
+     --up-gap (8×--u) давал ~10px между плашками, а стык под тройкой уже был 16px. */
+  html [data-case="kara-fox"] .uma-project__pair {
+    gap: 16px;
+  }
+  /* Пара «планшет слева»: на десктопе iPad | фото, в колонке фото должно идти первым,
+     иначе два планшета стыкуются друг с другом. */
+  html [data-case="kara-fox"] .uma-project__pair > .uma-project__figure.is-clear:first-child {
+    order: 2;
+  }
+  html [data-case="kara-fox"] .uma-project__pair + .uma-project__pair,
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked),
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-baked) + .uma-project__pair,
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child),
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) + .uma-project__pair {
+    margin-top: 16px;
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) {
+    --trio-gap: calc(40 / 1544 * 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--trio-gap);
+    overflow: hidden;
+    aspect-ratio: 1544 / 800;
+    padding: 0;
+    margin-left: 0;
+    margin-right: 0;
+    grid-template-columns: none;
+  }
+  html [data-case="kara-fox"] .uma-project__screens:has(> .is-frame:nth-child(3):last-child) > .uma-project__figure.is-frame {
+    flex: 0 0 calc((100% - 2 * var(--trio-gap)) / 3);
+    width: calc((100% - 2 * var(--trio-gap)) / 3);
+    max-width: none;
+    min-width: 0;
+    aspect-ratio: 2960 / 1908;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+/* Стили плашки не должны снимать рамку с абсолютного слоя и не должны letterbox-ить стекло. */
+html [data-case="kara-fox"] .ipad-mockup__frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
+html [data-case="kara-fox"] .uma-project__pair .uma-project__figure.is-clear .ipad-mockup__screen :is(img, video),
+html [data-case="kara-fox"] .uma-project__screens .ipad-mockup__screen :is(img, video) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+}
+html [data-case="kara-fox"] .ipad-mockup__screen {
+  background: #faf4eb;
+}
+/* ROSI: обложка на весь первый экран. Кадр шире окна — держим профиль и монограмму RH. */
+html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover img {
+  object-position: 40% top;
+}
+/* Первый ролик ROSI: тот же кадр, что прячет Minimax / Hailuo
+   (низ и правый край выше знака). Блок — весь первый экран;
+   обрезанный ролик масштабируется и закрывает блок.
+   Обложка едет вместе со страницей, без закрепления. */
+html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover {
+  --rosi-top: max(44px, calc(48 * var(--u)));
+  --rosi-bottom: 11.5svh;
+  --rosi-left: 6.5vw;
+  --rosi-right: max(9.6vw, calc(50vw - 62.8svh));
+  --rosi-crop-w: calc(100vw - var(--rosi-left) - var(--rosi-right));
+  --rosi-crop-h: calc(100svh - var(--rosi-top) - var(--rosi-bottom));
+  position: relative;
+  width: calc(100% + 2 * var(--up-pad));
+  max-width: none;
+  height: 100svh;
+  margin: 0 calc(var(--up-pad) * -1);
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover {
+    --rosi-top: max(44px, calc(76.8 * var(--u)));
+  }
+}
+html [data-case="rosi"] .uma-project.is-cover-hero > .uma-project__cover video {
+  position: absolute;
+  inset: auto;
+  width: calc(100vw * 100vw / var(--rosi-crop-w));
+  height: calc(100svh * 100svh / var(--rosi-crop-h));
+  max-width: none;
+  left: calc(-1 * var(--rosi-left) * 100vw / var(--rosi-crop-w));
+  top: calc(-1 * var(--rosi-top) * 100svh / var(--rosi-crop-h));
+  object-fit: cover;
+  object-position: center center;
+}

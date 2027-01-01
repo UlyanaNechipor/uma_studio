@@ -59,5 +59,10 @@
         "alt": "Мобильная версия"
       }
     }
-  ]
+  ],
+  "seo": {
+    "title": "Gruzinka — проект Shape of Sense",
+    "description": "Кейс студии Shape of Sense: задача клиента, подход к решению и результат — дизайн и реализация цифрового продукта.",
+    "ogImage": "img/og/gruzinka.jpg"
+  }
 }

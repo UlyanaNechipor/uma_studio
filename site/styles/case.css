@@ -48,6 +48,7 @@
 html.light-theme .cs-sheet { box-shadow: 0 -40px 80px -30px rgba(40, 30, 20, .25); }
 .cs-fig { margin: 0; position: relative; overflow: hidden; background: var(--fill-base, #1c1c1c); max-width: 100%; }
 .cs-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-fig video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: 100%; object-fit: cover; pointer-events: none; }
 .cs-fig.is-empty::after { content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center; color: var(--grey); font-size: var(--sm); }
 .cs-sheet > .cs-cover { padding-inline: 0; margin-inline: var(--pad); }
 

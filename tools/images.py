@@ -38,8 +38,10 @@ def has_alpha(im):
     return False
 
 
-def process_upload(rel):
-    """Исходник → лёгкие версии рядом. Возвращает путь к самой большой версии."""
+def process_source(rel, trim_alpha=False):
+    """Исходник → лёгкие версии рядом (-1200/-2400/-3600.webp).
+    trim_alpha — только для загрузок из админки: режет пустые прозрачные поля сверху/снизу.
+    У картинок кейсов (мокапы с полями в кадре) trim выключен, чтобы не ломать композицию."""
     src = os.path.join(ROOT, rel)
     stem = os.path.splitext(rel)[0]
     done = sorted(glob.glob(os.path.join(ROOT, stem + '-[0-9]*.webp')))
@@ -47,7 +49,7 @@ def process_upload(rel):
         return
     im = Image.open(src); im.load()
     im = im.convert('RGBA') if has_alpha(im) else im.convert('RGB')
-    if im.mode == 'RGBA':                       # прозрачные поля сверху и снизу — прочь
+    if trim_alpha and im.mode == 'RGBA':
         bb = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
         if bb: im = im.crop((0, bb[1], im.size[0], bb[3]))
     w, h = im.size
@@ -55,6 +57,11 @@ def process_upload(rel):
         r = im if x == w else im.resize((x, round(h * x / w)), Image.LANCZOS)
         r.save(os.path.join(ROOT, f'{stem}-{x}.webp'), 'WEBP', quality=84, method=6)
     print('  новые версии:', rel)
+
+
+def process_upload(rel):
+    """Загрузка из админки → лёгкие версии с обрезкой пустых прозрачных полей."""
+    process_source(rel, trim_alpha=True)
 
 
 def main():
@@ -72,6 +79,11 @@ def main():
             big = max(fam, key=lambda f: int(VARIANT.match(f).group(2)))
         elif rel.startswith('img/uploads/'):    # загруженный через админку исходник
             process_upload(rel)
+            fam = glob.glob(os.path.join(ROOT, os.path.splitext(rel)[0] + '-[0-9]*.webp'))
+            big = max(fam, key=lambda f: int(VARIANT.match(f).group(2))) if fam else full
+        elif not VARIANT.match(rel) and rel.startswith('img/projects/'):
+            # исходники кейсов — те же лёгкие webp, без обрезки альфы (поля в мокапах осознанные)
+            process_source(rel, trim_alpha=False)
             fam = glob.glob(os.path.join(ROOT, os.path.splitext(rel)[0] + '-[0-9]*.webp'))
             big = max(fam, key=lambda f: int(VARIANT.match(f).group(2))) if fam else full
         else:                                   # прочие картинки сайта — как есть

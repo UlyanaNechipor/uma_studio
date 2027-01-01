@@ -30,8 +30,10 @@
     { name: 'Black Sable',   file: 'img/covers/black-sable-mockup.webp' },
     { name: 'Arine Atelier', file: 'img/covers/arine-atelier-mockup.webp' }
   ];
-  var FOLLOW    = 0.12;  // насколько быстро окошко догоняет курсор (меньше = ленивее)
-  var TILT_MAX  = 5;     // наклон окошка от скорости движения мыши, градусы (0 = без наклона)
+  var FOLLOW_X  = 0.16;  // khasiyev IndexList: ось X чуть шустрее
+  var FOLLOW_Y  = 0.13;  // ось Y ленивее — лёгкая инерция
+  var TILT_MAX  = 12;    // наклон от скорости (как на khasiyev), градусы
+  var TILT_K    = 0.11;  // сглаживание самого угла
   var HIDE_WAIT = 140;   // мс: пауза перед закрытием, чтобы не мигать в зазоре между строками
   var MIN_WIDTH = 1024;  // px: с мышью на экранах уже эффект выключен
   var FOCUS_Y   = 0.5;   // без мыши: линия фокуса в долях высоты экрана (0.5 — середина)
@@ -192,19 +194,30 @@
       }, HIDE_WAIT);
     }
 
+    function lerpK(k, dtMs) {
+      return 1 - Math.pow(1 - k, 60 * Math.min(64, Math.max(0, dtMs)) / 1000);
+    }
+
     function loop() {
       if (touchMode) return;
       cancelAnimationFrame(raf);
-      (function step() {
-        var dx = (tx - x) * (reduce ? 1 : FOLLOW);
-        x += dx;
-        y += (ty - y) * (reduce ? 1 : FOLLOW);
-        vx += (dx - vx) * 0.2;
-        tilt = reduce ? 0 : Math.max(-TILT_MAX, Math.min(TILT_MAX, vx * 0.35));
+      var last = performance.now();
+      (function step(now) {
+        var dtMs = Math.min(64, Math.max(0, now - last)); last = now;
+        if (reduce) { x = tx; y = ty; vx = 0; tilt = 0; }
+        else {
+          var lx = x;
+          x += (tx - x) * lerpK(FOLLOW_X, dtMs);
+          y += (ty - y) * lerpK(FOLLOW_Y, dtMs);
+          var vel = (x - lx) * (1000 / 60) / Math.max(1, dtMs);
+          vx += (vel - vx) * lerpK(0.2, dtMs);
+          var targetTilt = Math.max(-TILT_MAX, Math.min(TILT_MAX, 0.55 * vx));
+          tilt += (targetTilt - tilt) * lerpK(TILT_K, dtMs);
+        }
         root.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
-        // крутимся, пока окошко открыто или ещё не догнало курсор
-        if (open || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) raf = requestAnimationFrame(step);
-      })();
+        var settled = Math.abs(tx - x) < 0.2 && Math.abs(ty - y) < 0.2 && Math.abs(tilt) < 0.05;
+        if (open || !settled) raf = requestAnimationFrame(step);
+      })(last);
     }
 
     /* ---------- без мыши: по положению карточки на экране ---------- */

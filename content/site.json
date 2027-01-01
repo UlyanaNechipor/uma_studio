@@ -1,10 +1,11 @@
 {
   "brand": "Shape of Sense",
   "lang": "ru",
-  "url": "https://umastudio.tilda.ws/",
+  "url": "https://shapeofsense.com/",
   "seo": {
-    "title": "",
-    "description": ""
+    "title": "Shape of Sense — дизайн сайтов и интернет-магазинов",
+    "description": "Дизайн-студия из Санкт-Петербурга. Проектируем и создаём сайты, интернет-магазины и цифровые интерфейсы для бизнеса и брендов: стратегия, дизайн, реализация.",
+    "ogImage": "img/og/index.jpg"
   },
   "nav": [
     {
