@@ -379,39 +379,49 @@
   "h": 1656,
   "w": 3319
  },
- "img/projects/rosi/Frame 2087325961 (2).png": {
-  "alpha": false,
-  "h": 2652,
-  "w": 2292
- },
- "img/projects/rosi/Frame 2087325961 (3).png": {
-  "alpha": false,
-  "h": 2652,
-  "w": 2292
- },
- "img/projects/rosi/Frame 2087326008 (1).png": {
+ "img/projects/rosi/02-media.png": {
   "alpha": false,
   "h": 1865,
   "w": 3600
  },
- "img/projects/rosi/catalog-desktop-3600.webp": {
-  "alpha": false,
-  "h": 2217,
-  "w": 3600
- },
- "img/projects/rosi/hero-desktop 1 (1).png": {
+ "img/projects/rosi/03-media.png": {
   "alpha": false,
   "h": 1865,
   "w": 3600
  },
- "img/projects/rosi/phones.jpg": {
+ "img/projects/rosi/04-media.png": {
   "alpha": false,
-  "h": 530,
-  "w": 1024
+  "h": 1865,
+  "w": 3600
  },
- "img/projects/rosi/product-3600.webp": {
+ "img/projects/rosi/05-media.png": {
   "alpha": false,
-  "h": 4613,
+  "h": 1865,
+  "w": 3600
+ },
+ "img/projects/rosi/06-split-2.png": {
+  "alpha": false,
+  "h": 2652,
+  "w": 2292
+ },
+ "img/projects/rosi/07-split-1.png": {
+  "alpha": false,
+  "h": 2652,
+  "w": 2292
+ },
+ "img/projects/rosi/07-split-2-scroll-1125.webp": {
+  "alpha": false,
+  "h": 10653,
+  "w": 1125
+ },
+ "img/projects/rosi/08-media.png": {
+  "alpha": false,
+  "h": 1865,
+  "w": 3600
+ },
+ "img/projects/rosi/09-media.png": {
+  "alpha": false,
+  "h": 1865,
   "w": 3600
  },
  "img/projects/rosi/rosi-scroll-bar.png": {
@@ -438,11 +448,6 @@
   "alpha": false,
   "h": 2634,
   "w": 750
- },
- "img/projects/rosi/typography-3600.webp": {
-  "alpha": false,
-  "h": 1695,
-  "w": 3600
  },
  "img/projects/sure/catalog-3600.webp": {
   "alpha": false,

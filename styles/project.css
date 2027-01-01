@@ -307,7 +307,7 @@ html #sos-page .uma-project{
   transform: translate3d(0, 0, 0); will-change: transform;
 }html #sos-page .uma-phone.is-loop.is-play .uma-phone__reel img{
   animation-name: uma-phone-scroll;
-  animation-duration: 14s;
+  animation-duration: var(--dur, 14s);
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
@@ -323,7 +323,10 @@ html #sos-page .uma-project{
   margin: 0; padding: 0; background: none; pointer-events: none;
 }html #sos-page .uma-phone.is-loop .uma-phone__bar img{
   display: block; width: 100%; height: auto; max-width: none; object-fit: fill;
-}html #sos-page .uma-phone.is-loop .uma-phone__island{ z-index: 3; }html #sos-page .uma-phone.is-loop.is-cascade{
+}html #sos-page .uma-phone.is-loop .uma-phone__island{ z-index: 3; }html #sos-page .uma-phone.is-loop.has-head .uma-phone__reel img{ margin-top: 0; }html #sos-page .uma-phone.is-loop.has-head .uma-phone__screen{
+  border-radius: calc(var(--pw) * (.158 - .043));
+  clip-path: inset(0 round calc(var(--pw) * (.158 - .043)));
+}html #sos-page .uma-phone.is-loop.is-cascade{
   overflow: hidden;
   border-radius: calc(var(--pw) * .158);
   clip-path: inset(0 round calc(var(--pw) * .158));
