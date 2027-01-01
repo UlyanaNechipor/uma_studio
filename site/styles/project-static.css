@@ -675,7 +675,7 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
 }
 .uma-phone.is-loop.is-play .uma-phone__reel img {
   animation-name: uma-phone-scroll;
-  animation-duration: 14s;
+  animation-duration: var(--dur, 14s);
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-fill-mode: both;
@@ -698,6 +698,12 @@ html .uma-project__count span, html.light-theme .uma-project__count span { font-
   display: block; width: 100%; height: auto; max-width: none; object-fit: fill;
 }
 .uma-phone.is-loop .uma-phone__island { z-index: 3; }
+/* шапка отдельной картинкой: лента начинается под ней; стекло режется по скруглению, как в каскаде */
+.uma-phone.is-loop.has-head .uma-phone__reel img { margin-top: 0; }
+.uma-phone.is-loop.has-head .uma-phone__screen {
+  border-radius: calc(var(--pw) * (.158 - .043));
+  clip-path: inset(0 round calc(var(--pw) * (.158 - .043)));
+}
 /* ROSI: шапка и крошки стоят. Галерея, описание и низ проявляются по очереди,
    потом карточка доезжает до своего нижнего края.
    Перезагрузка — сплошной белый экран: вуаль #FFFFFF на 100%, блоки на opacity 0.

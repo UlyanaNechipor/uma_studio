@@ -19,7 +19,7 @@
       "crop": "2 / 1",
       "crop_mobile": "2 / 3",
       "image": {
-        "image": "img/projects/rosi/hero-desktop 1 (1).png",
+        "image": "img/projects/rosi/02-media.png",
         "alt": "Женщина в оранжевом свитере за столиком в кафе"
       }
     },
@@ -90,25 +90,25 @@
     },
     {
       "type": "shot",
-      "crop": "16 / 10",
+      "crop": "2 / 1",
       "image": {
-        "image": "img/projects/rosi/typography-3600.webp",
+        "image": "img/projects/rosi/03-media.png",
         "alt": "Типографика ROSI: шрифт Ysabeau Infant"
       }
     },
     {
       "type": "shot",
-      "crop": "16 / 10",
+      "crop": "2 / 1",
       "image": {
-        "image": "img/projects/rosi/catalog-desktop-3600.webp",
-        "alt": "Каталог ROSI на десктопе"
+        "image": "img/projects/rosi/04-media.png",
+        "alt": "Каталог ROSI, коллекция Sunglasses и раздел My Orders на планшете и телефонах"
       }
     },
     {
       "type": "shot",
       "crop": "1024 / 530",
       "image": {
-        "image": "img/projects/rosi/Frame 2087326008 (1).png",
+        "image": "img/projects/rosi/05-media.png",
         "alt": "Красные и коричневые вязаные буквы на белом"
       }
     },
@@ -127,33 +127,40 @@
         ]
       },
       "image": {
-        "image": "img/projects/rosi/Frame 2087325961 (2).png",
-        "alt": "Полосатая рубашка, коричневая плетёная сумка и кремовый картхолдер"
+        "image": "img/projects/rosi/06-split-2.png",
+        "alt": "Портрет: синий сарафан и бусы из голубых и тёмно-синих бусин"
       }
     },
     {
-      "type": "shot",
-      "crop": "2 / 1",
-      "crop_mobile": "2 / 3",
+      "type": "mockup",
+      "side": "right",
       "image": {
-        "image": "img/projects/rosi/Frame 2087325961 (3).png",
-        "alt": "Кремовая плиссированная сумка и красный картхолдер, джинсы"
+        "image": "img/projects/rosi/07-split-1.png",
+        "alt": "Девушка в синем платье с плетёной сумкой и платком на поясе"
+      },
+      "screen": {
+        "image": "img/projects/rosi/07-split-2-scroll-1125.webp",
+        "alt": "Каталог ROSI на телефоне: шерстяные изделия",
+        "loop": true,
+        "headImage": "img/projects/rosi/rosi-scroll-head.webp",
+        "head": 270,
+        "duration": 20
       }
     },
     {
       "type": "shot",
       "crop": "1024 / 530",
       "image": {
-        "image": "img/projects/rosi/phones.jpg",
+        "image": "img/projects/rosi/08-media.png",
         "alt": "Три iPhone: магазин ROSI, модель в полосатом свитере и Holiday Collection ’24"
       }
     },
     {
       "type": "shot",
-      "crop": "16 / 10",
+      "crop": "2 / 1",
       "image": {
-        "image": "img/projects/rosi/product-3600.webp",
-        "alt": "Карточка товара ROSI: десктопная и мобильная версии"
+        "image": "img/projects/rosi/09-media.png",
+        "alt": "Карточка товара ROSI: пальто Double breasted oversize trench coat"
       }
     },
     {

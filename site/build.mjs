@@ -376,9 +376,11 @@ function phoneMock(slug, sc, label = '') {
   } else if (sc.loop && sc.src && sc.w && sc.h) {
     const head = sc.head || 0;
     phoneCls += ' is-loop';
-    data = ` style="--iw:${sc.w};--head:${head}"`;
+    data = ` style="--iw:${sc.w};--head:${head}${sc.dur ? `;--dur:${sc.dur}s` : ''}"`;
+    // headImage без blocks — шапка отдельной картинкой над лентой (у ленты своей шапки нет)
+    if (sc.headTop) phoneCls += ' has-head';
     inner = `<div class="uma-phone__reel">${screenImg()}</div>` +
-      `<div class="uma-phone__top" aria-hidden="true">${img(sc.src, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` +
+      `<div class="uma-phone__top" aria-hidden="true">${img(sc.headTop || sc.src, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` +
       (sc.bar ? `<div class="uma-phone__bar" aria-hidden="true">${img(sc.bar, '', '', false, '(max-width: 767px) 56vw, 20vw')}</div>` : '');
   } else {
     inner = sc.video
@@ -575,6 +577,8 @@ function screenOf(o) {
       if (o.bar) r.bar = clean(o.bar);
     } else {
       r.head = +o.head || 0;
+      if (o.headImage) r.headTop = clean(o.headImage);
+      if (+o.duration) r.dur = +o.duration;
       if (o.bar) r.bar = clean(o.bar);
     }
   }
