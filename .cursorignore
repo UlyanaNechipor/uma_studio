@@ -1,0 +1,17 @@
+node_modules/
+img/
+film/
+tilda/
+.github/
+.tools/
+tools/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+*.mp4
+*.mov
+*.woff
+*.woff2
+package-lock.json
